@@ -1,0 +1,275 @@
+{
+  "radde": "0.1.0",
+  "kurallar": "ornekler/kurallar/demo-tam.yaml",
+  "mod": "duzeltilmis",
+  "yontem": "kod+govde+okuma",
+  "rol_sayisi": [
+    {
+      "rol": 3,
+      "roller": [
+        "musteri",
+        "satici",
+        "admin"
+      ],
+      "kombinasyon": 294,
+      "istek": 2529,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 294,
+      "giris": 5
+    },
+    {
+      "rol": 4,
+      "roller": [
+        "musteri",
+        "satici",
+        "admin",
+        "musteri_2"
+      ],
+      "kombinasyon": 392,
+      "istek": 3368,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 392,
+      "giris": 7
+    },
+    {
+      "rol": 5,
+      "roller": [
+        "musteri",
+        "satici",
+        "admin",
+        "musteri_2",
+        "satici_2"
+      ],
+      "kombinasyon": 490,
+      "istek": 4207,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 490,
+      "giris": 9
+    },
+    {
+      "rol": 6,
+      "roller": [
+        "musteri",
+        "satici",
+        "admin",
+        "musteri_2",
+        "satici_2",
+        "admin_2"
+      ],
+      "kombinasyon": 588,
+      "istek": 5058,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 588,
+      "giris": 10
+    }
+  ],
+  "kural_basina": [
+    {
+      "kural": "siparis.goruntule",
+      "uc": "GET /siparisler/{id}",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 229,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "siparis.fatura",
+      "uc": "GET /siparisler/{id}/fatura",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 229,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "siparis.adres_degistir",
+      "uc": "PATCH /siparisler/{id}/adres",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 209,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "siparis.odeme",
+      "uc": "POST /siparisler/{id}/odeme",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 233,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "siparis.kargola",
+      "uc": "POST /siparisler/{id}/kargo",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 233,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "siparis.teslim",
+      "uc": "POST /siparisler/{id}/teslim",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 233,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "siparis.iptal",
+      "uc": "POST /siparisler/{id}/iptal",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 233,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "uc": "POST /siparisler/{id}/iade",
+      "durum": 5,
+      "kombinasyon": 30,
+      "istek": 209,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 30,
+      "giris": 5
+    },
+    {
+      "kural": "iade.goruntule",
+      "uc": "GET /iadeler/{id}",
+      "durum": 3,
+      "kombinasyon": 18,
+      "istek": 257,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 18,
+      "giris": 5
+    },
+    {
+      "kural": "iade.onayla",
+      "uc": "POST /iadeler/{id}/onay",
+      "durum": 3,
+      "kombinasyon": 18,
+      "istek": 257,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 18,
+      "giris": 5
+    },
+    {
+      "kural": "iade.reddet",
+      "uc": "POST /iadeler/{id}/red",
+      "durum": 3,
+      "kombinasyon": 18,
+      "istek": 257,
+      "bulgu": 0,
+      "denenemedi": 0,
+      "uyumlu": 18,
+      "giris": 5
+    }
+  ],
+  "toplanabilirlik": {
+    "kural_basina_toplam_istek": 2529,
+    "tam_tarama_istek": 2529,
+    "esit": true
+  },
+  "dogru": {
+    "istek_kombinasyon": 8.598,
+    "sabit": -1.2,
+    "en_buyuk_artik": 4.8
+  },
+  "ci": {
+    "sabit_sn": 49,
+    "sabit_sn_ort": 44.6,
+    "istek_basi_sn": 0.1036,
+    "hiz_sinirli_istek_basi_sn": 0.1,
+    "olcumler": [
+      {
+        "calistirma": 51633498751,
+        "olay": "PR #51",
+        "is_sn": 183,
+        "tara_sn": 140
+      },
+      {
+        "calistirma": 51634918765,
+        "olay": "PR #51",
+        "is_sn": 182,
+        "tara_sn": 138
+      },
+      {
+        "calistirma": 51634150540,
+        "olay": "PR #52 (kırmızı)",
+        "is_sn": 191,
+        "tara_sn": 142
+      },
+      {
+        "calistirma": 51643142687,
+        "olay": "main push",
+        "is_sn": 178,
+        "tara_sn": 138
+      },
+      {
+        "calistirma": 51645545406,
+        "olay": "PR #58",
+        "is_sn": 185,
+        "tara_sn": 138
+      }
+    ],
+    "istek": 1370,
+    "hiz": 10,
+    "sinir_sn": 600,
+    "en_fazla_istek": 5318,
+    "hiz_calistirma": 51652766010,
+    "kapasite": [
+      {
+        "hiz": 10,
+        "istek": 2530,
+        "tara_sn": 254,
+        "is_sn": 300,
+        "istek_sn": 10.0,
+        "verim": 100,
+        "en_fazla_istek": 5510
+      },
+      {
+        "hiz": 50,
+        "istek": 2530,
+        "tara_sn": 58,
+        "is_sn": 102,
+        "istek_sn": 44.5,
+        "verim": 89,
+        "en_fazla_istek": 24519
+      },
+      {
+        "hiz": 100,
+        "istek": 2530,
+        "tara_sn": 35,
+        "is_sn": 77,
+        "istek_sn": 74.5,
+        "verim": 74,
+        "en_fazla_istek": 41049
+      }
+    ]
+  }
+}
