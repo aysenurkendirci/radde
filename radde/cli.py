@@ -1,4 +1,8 @@
-"""Komut satırı: ``dogrula``, ``harita``, ``uclar``, ``tara``, ``kesif`` ve ``yoksay``."""
+"""Komut satırı: ``dogrula``, ``harita``, ``uclar``, ``tara``, ``rapor``, ``fark``, ``kesif`` ve ``yoksay``.
+
+Çıkış kodları tüm komutlarda aynıdır (radde/kapi.py): 0 temiz, 1 bulgu, 2 yapılandırma ya da girdi
+hatası (argparse'ın kendi hataları da 2), 3 hedefe ulaşılamadı ya da hiçbir hücre denenemedi.
+"""
 
 from __future__ import annotations
 
@@ -8,14 +12,19 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import httpx
+
 from radde import __version__
 from radde import cikti as cikti_modulu
 from radde import rapor as rapor_modulu
 from radde.harita import tablo, tum_kombinasyonlar
+from radde.istemci import GuvenlikHatasi
+from radde.kapi import CIKIS_AYAR, CIKIS_TEMIZ, CIKIS_ULASILAMADI, hic_denenmedi_mi
 from radde.kural import KuralHatasi, eksik_uclar, yukle
-from radde.openapi import OpenAPIHatasi
+from radde.openapi import OpenAPIHatasi, OpenAPIUlasilamadi
 from radde.openapi import tablo as uc_tablosu
 from radde.openapi import yukle as openapi_yukle
+from radde.oturum import OturumHatasi
 from radde.yapilandirma import YapilandirmaHatasi
 from radde.yapilandirma import yukle as hedef_yukle
 from radde.yoksay import VARSAYILAN_DOSYA, YoksayHatasi, git_kullanicisi, kayit_ekle, parmak_izi_sorunu
@@ -34,7 +43,7 @@ def _dogrula(args: argparse.Namespace) -> int:
             print(f"Hata: OpenAPI şemasında bulunmayan uç(lar) ({args.openapi}):", file=sys.stderr)
             for e in eksikler:
                 print(f"  - {e}", file=sys.stderr)
-            return 1
+            return CIKIS_AYAR
         print(f"Tüm uçlar OpenAPI şemasında var ({args.openapi})")
     return 0
 
@@ -62,6 +71,7 @@ def _tara(args: argparse.Namespace) -> int:
     kurallar = yukle(args.kurallar)
     yoksay_kayitlari = yoksay.yukle(args.yoksay)  # hatalı dosyada taramadan önce dur
     oturumlar = _baglan(args.hedef, kurallar.roller, args.yikici_izin)
+    oturumlar.hepsi_giris()  # yanlış parola: 2, hedef kapalı: 3 (taramadan önce)
 
     def ilerleme(sira, toplam, k):
         if sira == 1 or sira % 20 == 0 or sira == toplam:
@@ -92,7 +102,11 @@ def _tara(args: argparse.Namespace) -> int:
         + f" · {o['bulgu']} bulgu ({o['yok_sayilan']} yok sayıldı) · {rapor['tarama']['istek_sayisi']} istek"
         + f" · {yollar['json']}"
     )
-    return 0
+    if hic_denenmedi_mi(rapor):  # "0 bulgu" bir sonuç değil; rapor yine de yazıldı
+        neden = rapor["harita"][0].get("aciklama", "")
+        print(f"Hata: hiçbir hücre denenemedi, sonuç yok. İlk neden: {neden}", file=sys.stderr)
+        return CIKIS_ULASILAMADI
+    return CIKIS_TEMIZ
 
 
 def _rapor(args: argparse.Namespace) -> int:
@@ -124,6 +138,7 @@ def _kesif(args: argparse.Namespace) -> int:
 
     yapilandirma = hedef_yukle(args.hedef)
     oturumlar = _baglan(args.hedef, None, args.yikici_izin)
+    oturumlar.hepsi_giris()  # hedef kapalıysa şema indirilmeden önce 3
     uclar = openapi_yukle(args.openapi or yapilandirma.openapi_adresi)
     roller = sorted({k.rol for k in yapilandirma.kullanicilar.values()})
     taslak = kesfet(uclar, oturumlar, roller, tum_metotlar=args.tum_metotlar)
@@ -144,12 +159,12 @@ def _yoksay(args: argparse.Namespace) -> int:
     ekleyen = args.ekleyen or git_kullanicisi()
     if not ekleyen:
         print("Hata: --ekleyen verilmedi ve 'git config user.name' tanımlı değil", file=sys.stderr)
-        return 1
+        return CIKIS_AYAR
     if args.kurallar:
         sorun = parmak_izi_sorunu(args.parmak_izi, yukle(args.kurallar))
         if sorun:
             print(f"Hata: {sorun} ({args.kurallar})", file=sys.stderr)
-            return 1
+            return CIKIS_AYAR
     yeni = kayit_ekle(
         args.dosya, args.parmak_izi, args.gerekce, ekleyen, bitis=args.bitis, yenile=args.yenile
     )
@@ -161,14 +176,14 @@ def _harita(args: argparse.Namespace) -> int:
     kurallar = yukle(args.dosya)
     if args.rol and args.rol not in kurallar.roller:
         print(f"Hata: tanımsız rol '{args.rol}'", file=sys.stderr)
-        return 2
+        return CIKIS_AYAR
     secilen = kurallar.kurallar
     if args.kural:
         try:
             secilen = (kurallar.kural(args.kural),)
         except KeyError:
             print(f"Hata: tanımsız kural '{args.kural}'", file=sys.stderr)
-            return 2
+            return CIKIS_AYAR
     roller = [args.rol] if args.rol else list(kurallar.roller)
     print("\n\n".join(tablo(kurallar, k, r) for k in secilen for r in roller))
     return 0
@@ -246,16 +261,29 @@ def main(argv: list[str] | None = None) -> int:
     args = ana.parse_args(argv)
     try:
         return args.isle(args)
+    except (httpx.TransportError, OpenAPIUlasilamadi) as e:  # hiç yanıt gelmedi
+        print(f"Hata: hedefe ulaşılamadı{_adres(e)}: {e}", file=sys.stderr)
+        return CIKIS_ULASILAMADI
     except (
         KuralHatasi,
         OpenAPIHatasi,
         YapilandirmaHatasi,
         YoksayHatasi,
         rapor_modulu.RaporHatasi,
+        OturumHatasi,  # yanlış parola, beklenmeyen giriş yanıtı
+        GuvenlikHatasi,  # izin listesi dışı yönlendirme
         OSError,
     ) as e:
         print(f"Hata: {e}", file=sys.stderr)
-        return 1
+        return CIKIS_AYAR
+
+
+def _adres(e: Exception) -> str:
+    """httpx hatasının istek adresi (varsa), ör. `` (http://localhost:8000/auth/giris)``."""
+    try:
+        return f" ({e.request.url})"  # type: ignore[attr-defined]
+    except (AttributeError, RuntimeError):  # httpx, istek atanmamışsa RuntimeError verir
+        return ""
 
 
 if __name__ == "__main__":

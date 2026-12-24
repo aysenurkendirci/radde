@@ -34,6 +34,24 @@ def test_yanlis_parola_anlasilir_hata(oturumlar):
         oturumlar.token("satici2")
 
 
+def test_hepsi_giris_tarama_oncesi_her_kullaniciyi_hazirlar(oturumlar):
+    """T37: ön denetimden sonra tarama yeniden giriş yapmaz; sıfırlama token'ları ve id'leri bozmaz."""
+    oturumlar.hepsi_giris()
+    assert oturumlar.istemci.istek_sayisi == len(KULLANICILAR)
+    oturumlar.istemci.istek("POST", "/test/sifirla")
+    y = oturumlar.istek("musteri1", "GET", "/siparisler")
+    assert y.basarili
+    assert [oturumlar.kimlik(ad) for ad in KULLANICILAR] == list(range(1, len(KULLANICILAR) + 1))
+    assert oturumlar.istemci.istek_sayisi == len(KULLANICILAR) + 2  # yeni giriş isteği yok
+
+
+def test_hepsi_giris_ilk_yanlis_parolada_durur(oturumlar):
+    oturumlar.yapilandirma.kullanicilar["musteri2"].giris.govde["parola"] = "yanlis"
+    with pytest.raises(OturumHatasi, match="musteri2 giriş yapamadı"):
+        oturumlar.hepsi_giris()
+    assert oturumlar.istemci.istek_sayisi == 2
+
+
 @pytest.mark.parametrize(
     ("kaynak", "durum", "adim_sayisi"),
     [

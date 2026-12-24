@@ -44,6 +44,15 @@ class Oturumlar:
         self._tokenlar[ad] = str(token)
         return self._tokenlar[ad]
 
+    def hepsi_giris(self) -> None:
+        """Tüm test kullanıcılarını giriş yaptırır (tarama öncesi denetim, T37).
+
+        Bir kullanıcı giriş yapamazsa tarama her hücreyi ``denenemedi`` yazıp 0 bulguyla bitmesin ve
+        CI kapısı yanlışlıkla yeşil yanmasın diye en başta ``OturumHatasi`` verir.
+        """
+        for ad in self.yapilandirma.kullanicilar:
+            self.giris(ad)
+
     def token(self, ad: str) -> str:
         return self._tokenlar.get(ad) or self.giris(ad)
 

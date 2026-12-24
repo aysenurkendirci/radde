@@ -99,4 +99,4 @@ def test_cli_uclar(capsys):
     cikti = capsys.readouterr().out
     assert "| PUT | `/kitaplar/{kitap_id}` | kitap_id | var | anahtar |" in cikti
     assert "3 uç" in cikti
-    assert main(["uclar", str(VERI / "yok.json")]) == 1
+    assert main(["uclar", str(VERI / "yok.json")]) == 2

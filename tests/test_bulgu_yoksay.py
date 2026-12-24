@@ -118,5 +118,5 @@ def test_cli_yoksay(tmp_path, capsys):
     pi = KAYIT["parmak_izi"]
     assert main(["yoksay", pi, "--gerekce", "bilerek", "--ekleyen", "ayse", "--dosya", str(dosya)]) == 0
     assert yoksay_yukle(dosya)[0].ekleyen == "ayse"
-    assert main(["yoksay", pi, "--gerekce", " ", "--ekleyen", "ayse", "--dosya", str(dosya)]) == 1
+    assert main(["yoksay", pi, "--gerekce", " ", "--ekleyen", "ayse", "--dosya", str(dosya)]) == 2
     assert "'gerekce' zorunlu" in capsys.readouterr().err

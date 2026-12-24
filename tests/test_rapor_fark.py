@@ -111,4 +111,4 @@ def test_cli_rapor_ve_fark(tmp_path, capsys):
     assert main(["rapor", str(ORNEK_YOLU), "--cikti", str(tmp_path / "r")]) == 0
     assert (tmp_path / "r" / "rapor.html").exists()
     (tmp_path / "bozuk.json").write_text("{", encoding="utf-8")
-    assert main(["rapor", str(tmp_path / "bozuk.json")]) == 1
+    assert main(["rapor", str(tmp_path / "bozuk.json")]) == 2

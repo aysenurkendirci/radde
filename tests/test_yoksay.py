@@ -332,14 +332,14 @@ def test_cli_kural_dosyasinda_olmayan_parmak_izi(tmp_path, capsys):
     kurallar = str(KOK / "ornekler" / "kurallar" / "siparis.yaml")
     pi = "siparis.iptal/kurye/kendisi/odendi"
     argv = ["yoksay", pi, "--gerekce", "x", "--ekleyen", "a", "--dosya", str(yol), "--kurallar", kurallar]
-    assert cli.main(argv) == 1
+    assert cli.main(argv) == 2
     assert "tanımsız rol 'kurye'" in capsys.readouterr().err
     assert not yol.exists()
 
 
 def test_cli_bos_gerekce(tmp_path, capsys):
     yol = tmp_path / ".radde-yoksay.yaml"
-    assert cli.main(["yoksay", PI, "--gerekce", "", "--ekleyen", "a", "--dosya", str(yol)]) == 1
+    assert cli.main(["yoksay", PI, "--gerekce", "", "--ekleyen", "a", "--dosya", str(yol)]) == 2
     assert "gerekce" in capsys.readouterr().err
 
 
@@ -367,7 +367,7 @@ def test_cli_ekleyen_git_kullanicisindan(tmp_path, monkeypatch):
 def test_cli_ekleyen_bulunamazsa_hata(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "git_kullanicisi", lambda: None)
     yol = tmp_path / ".radde-yoksay.yaml"
-    assert cli.main(["yoksay", PI, "--gerekce", "x", "--dosya", str(yol)]) == 1
+    assert cli.main(["yoksay", PI, "--gerekce", "x", "--dosya", str(yol)]) == 2
     assert "--ekleyen" in capsys.readouterr().err
     assert not yol.exists()
 
@@ -379,7 +379,7 @@ def test_cli_yenile(tmp_path, capsys):
         encoding="utf-8",
     )
     argv = ["yoksay", PI, "--gerekce", "yeni", "--ekleyen", "a", "--dosya", str(yol)]
-    assert cli.main(argv) == 1
+    assert cli.main(argv) == 2
     assert "--yenile" in capsys.readouterr().err
     assert cli.main([*argv, "--yenile"]) == 0
     assert f"Yenilendi: {PI}" in capsys.readouterr().out

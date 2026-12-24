@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,6 +22,10 @@ _YOL_PARAMETRESI = re.compile(r"\{[^}]+\}")
 
 class OpenAPIHatasi(ValueError):
     """Şema okunamadı ya da desteklenmiyor."""
+
+
+class OpenAPIUlasilamadi(OpenAPIHatasi):
+    """Şema adresinden hiç yanıt gelmedi (bağlantı, zaman aşımı, DNS); HTTP hata kodu bu değildir."""
 
 
 @dataclass(frozen=True)
@@ -142,8 +147,10 @@ def oku(kaynak: str | Path, zaman_asimi: float = 10.0) -> Any:
         try:
             with urllib.request.urlopen(kaynak, timeout=zaman_asimi) as yanit:  # yalnızca http/https
                 metin = yanit.read().decode("utf-8")
-        except OSError as e:
+        except urllib.error.HTTPError as e:  # sunucu yanıt verdi: adres ya da yol yanlış
             raise OpenAPIHatasi(f"Şema indirilemedi ({kaynak}): {e}") from e
+        except OSError as e:
+            raise OpenAPIUlasilamadi(f"Şema adresine ulaşılamadı ({kaynak}): {e}") from e
     else:
         try:
             metin = Path(kaynak).read_text(encoding="utf-8")

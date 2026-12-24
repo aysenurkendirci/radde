@@ -158,5 +158,5 @@ def test_cli_dogrula_openapi(tmp_path, capsys):
 
     bozuk = tmp_path / "bozuk.yaml"
     bozuk.write_text(yaml.safe_dump(_degistir((*K, "uc"), "DELETE /siparisler/{id}")), encoding="utf-8")
-    assert main(["dogrula", str(bozuk), "--openapi", str(DEMO_SEMA)]) == 1
+    assert main(["dogrula", str(bozuk), "--openapi", str(DEMO_SEMA)]) == 2
     assert "DELETE /siparisler/{id}" in capsys.readouterr().err

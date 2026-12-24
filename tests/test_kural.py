@@ -95,5 +95,5 @@ def test_cli_harita(capsys):
 def test_cli_gecersiz_dosya(tmp_path, capsys):
     dosya = tmp_path / "bozuk.yaml"
     dosya.write_text("roller: [musteri]\n", encoding="utf-8")
-    assert main(["dogrula", str(dosya)]) == 1
+    assert main(["dogrula", str(dosya)]) == 2
     assert "eksik" in capsys.readouterr().err
