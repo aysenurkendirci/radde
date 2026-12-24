@@ -31,10 +31,7 @@ def test_ciftler_hadrian_sirasiyla():
 def test_ciftler_roles_yaml_ile_ayni():
     import yaml
 
-    yol = KOK / "ornekler" / "deney5" / "roles.yaml"
-    if not yol.exists():
-        pytest.skip("roles.yaml #66 ile geliyor")
-    roller = yaml.safe_load(yol.read_text(encoding="utf-8"))["roles"]
+    roller = yaml.safe_load((KOK / "ornekler" / "deney5" / "roles.yaml").read_text(encoding="utf-8"))["roles"]
     assert tuple((r["name"], r["level"]) for r in roller) == d5.ROLLER
     for r in roller:
         if r["name"] in d5.KULLANICILAR:

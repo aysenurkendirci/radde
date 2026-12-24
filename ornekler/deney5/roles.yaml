@@ -1,0 +1,67 @@
+# Deney 5 (T43): Hadrian v1.0.0 için demo API rolleri. Ayrıntı ve gerekçe: docs/deneyler/deney5.md.
+#
+# Hadrian'ın REST şablonları rol çiftlerini yalnızca "level" ile kurar: saldırganın seviyesi kurbanınkinden düşük
+# olmalı. İzinler REST bulgularında kullanılmaz ama uygulamanın yetki modelini belgelemek için yazıldı
+# (docs/demo-api.md). Hadrian yol parametresine 1 koyar; deney5_hazirla.py ile id'si 1 olan kayıtlar:
+#   kullanıcı 1 = musteri1, ürün 1 = satici1'in, sipariş 1 = musteri1'in (odendi), iade 1 = musteri1'in (acildi).
+# Bu yüzden kaydın sahibi (musteri1, satici1) aynı roldeki diğer kullanıcının (musteri2, satici2) üstünde: başka
+# kullanıcının kaydına erişim (BOLA) çiftleri böyle oluşur. admin en üstte, anonim en altta (API2 şablonu).
+# Her kullanıcı ayrı bir Hadrian rolüdür; auth.yaml'da aynı adlarla tokenları var.
+
+objects:
+  - kullanici
+  - urun
+  - siparis
+  - iade
+  - yonetim
+
+roles:
+  - name: anonim
+    level: 0
+    description: "Giriş yapmamış istemci"
+    permissions: []
+
+  - name: musteri2
+    id: "2"
+    username: musteri2
+    level: 10
+    description: "Müşteri; id'si 1 olan kayıtların sahibi değil"
+    permissions: ["read:urun:public", "read:kullanici:own", "write:kullanici:own", "read:siparis:own",
+                  "write:siparis:own", "read:iade:own"]
+
+  - name: satici2
+    id: "4"
+    username: satici2
+    level: 20
+    description: "Satıcı; ürün 1'in ve sipariş 1'in satıcısı değil"
+    permissions: ["read:urun:public", "write:urun:own", "read:kullanici:own", "read:siparis:own",
+                  "write:siparis:own", "read:iade:own", "write:iade:own"]
+
+  - name: musteri1
+    id: "1"
+    username: musteri1
+    level: 30
+    description: "Müşteri; kullanıcı 1, sipariş 1 ve iade 1 onun"
+    permissions: ["read:urun:public", "read:kullanici:own", "write:kullanici:own", "read:siparis:own",
+                  "write:siparis:own", "read:iade:own"]
+
+  - name: satici1
+    id: "3"
+    username: satici1
+    level: 40
+    description: "Satıcı; ürün 1'in, sipariş 1'in ve iade 1'in satıcısı"
+    permissions: ["read:urun:public", "write:urun:own", "read:kullanici:own", "read:siparis:own",
+                  "write:siparis:own", "read:iade:own", "write:iade:own"]
+
+  - name: admin1
+    id: "5"
+    username: admin1
+    level: 100
+    description: "Yönetici"
+    permissions: ["read:*:all", "write:*:all", "delete:kullanici:all", "execute:yonetim:all"]
+
+endpoints:
+  - { path: "/kullanicilar/{id}", object: kullanici, owner_field: id }
+  - { path: "/urunler/{id}", object: urun, owner_field: satici_id }
+  - { path: "/siparisler/{id}", object: siparis, owner_field: musteri_id }
+  - { path: "/iadeler/{id}", object: iade, owner_field: acan_id }

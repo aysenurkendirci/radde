@@ -1,0 +1,17 @@
+# Deney 5 (T43): Hadrian v1.0.0 kimlik doğrulaması. Tokenlar repoda değil: deneyler/deney5_hazirla.py giriş yapıp
+# HADRIAN_TOKEN_<KULLANICI> ortam değişkenlerine yazar (CI'da maskeli). Rol adları roles.yaml ile aynı.
+method: bearer
+
+roles:
+  anonim:
+    no_auth: true
+  musteri1:
+    token: "${HADRIAN_TOKEN_MUSTERI1}"
+  musteri2:
+    token: "${HADRIAN_TOKEN_MUSTERI2}"
+  satici1:
+    token: "${HADRIAN_TOKEN_SATICI1}"
+  satici2:
+    token: "${HADRIAN_TOKEN_SATICI2}"
+  admin1:
+    token: "${HADRIAN_TOKEN_ADMIN1}"
