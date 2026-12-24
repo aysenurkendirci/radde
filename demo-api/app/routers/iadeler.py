@@ -38,8 +38,8 @@ def iade_getir(id: int, k: Aktif, db: Db):
 
 def _karar(db: Session, id: int, k: Kullanici, ad: str) -> Iade:
     islem = IADE[ad]
-    # D-04: açıklı sürümde iadeyi açan müşteri de karar verebilir (görevler ayrılığı yok).
-    ek_izinler = (Izin("musteri", True, frozenset({"acildi"})),) if acik("D-04") else ()
+    # D-04: açıklı sürümde iadeyi açan müşteri kendi iadesini onaylayabilir (görevler ayrılığı yok).
+    ek_izinler = (Izin("musteri", True, frozenset({"acildi"})),) if ad == "onay" and acik("D-04") else ()
     # D-05: açıklı sürümde onaylanmış iade yeniden onaylanabilir (çift iade).
     ek_durumlar = frozenset({"onaylandi"}) if ad == "onay" and acik("D-05") else frozenset()
     rol_denetle(islem, k.rol, ek_izinler)

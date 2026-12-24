@@ -124,3 +124,11 @@ def test_neon_adresi_psycopg_suruculu_olur(monkeypatch):
 
     monkeypatch.setenv("RADDE_DB_URL", "postgresql://k:p@ep-x.neon.tech/radde?sslmode=require")
     assert db._url() == "postgresql+psycopg://k:p@ep-x.neon.tech/radde?sslmode=require"
+
+
+def test_d04_yalnizca_onayda_acik(api, monkeypatch):
+    """D-04 belgedeki gibi yalnızca onayı etkiler: açan kişi kendi iadesini reddedemez."""
+    monkeypatch.setenv("RADDE_DEMO_MOD", "acikli")
+    iid = api.iade()
+    assert api.istek("musteri1", "POST", f"/iadeler/{iid}/red").status_code == 403
+    assert api.istek("musteri1", "POST", f"/iadeler/{iid}/onay").status_code == 200
