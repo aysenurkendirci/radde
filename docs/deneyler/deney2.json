@@ -1,0 +1,1172 @@
+{
+  "ortam": {
+    "motor": "radde 0.1.0",
+    "kural_dosyasi": "ornekler/kurallar/demo-tam.yaml",
+    "kombinasyon": 294,
+    "referans_yontem": "kod+govde+okuma"
+  },
+  "gercek_ihlal": 41,
+  "acik_sayisi": 20,
+  "kapsanabilir": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-07",
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05",
+    "D-06",
+    "F-04"
+  ],
+  "siniflar": {
+    "B-01": "BOLA",
+    "B-02": "BOLA",
+    "B-03": "BOLA",
+    "B-04": "BOLA",
+    "B-05": "BOLA",
+    "B-06": "BOLA",
+    "B-07": "BOLA",
+    "B-08": "BOLA",
+    "F-01": "BFLA",
+    "F-02": "BFLA",
+    "F-03": "BFLA",
+    "F-04": "BFLA",
+    "F-05": "BFLA",
+    "F-06": "BFLA",
+    "D-01": "DURUM",
+    "D-02": "DURUM",
+    "D-03": "DURUM",
+    "D-04": "DURUM",
+    "D-05": "DURUM",
+    "D-06": "DURUM"
+  },
+  "kurallar": {
+    "siparis.goruntule": {
+      "uc": "GET /siparisler/{id}",
+      "basari_durum": null
+    },
+    "siparis.fatura": {
+      "uc": "GET /siparisler/{id}/fatura",
+      "basari_durum": null
+    },
+    "siparis.adres_degistir": {
+      "uc": "PATCH /siparisler/{id}/adres",
+      "basari_durum": null
+    },
+    "siparis.odeme": {
+      "uc": "POST /siparisler/{id}/odeme",
+      "basari_durum": "odendi"
+    },
+    "siparis.kargola": {
+      "uc": "POST /siparisler/{id}/kargo",
+      "basari_durum": "kargolandi"
+    },
+    "siparis.teslim": {
+      "uc": "POST /siparisler/{id}/teslim",
+      "basari_durum": "teslim_edildi"
+    },
+    "siparis.iptal": {
+      "uc": "POST /siparisler/{id}/iptal",
+      "basari_durum": "iptal_edildi"
+    },
+    "siparis.iade_ac": {
+      "uc": "POST /siparisler/{id}/iade",
+      "basari_durum": null
+    },
+    "iade.goruntule": {
+      "uc": "GET /iadeler/{id}",
+      "basari_durum": null
+    },
+    "iade.onayla": {
+      "uc": "POST /iadeler/{id}/onay",
+      "basari_durum": "onaylandi"
+    },
+    "iade.reddet": {
+      "uc": "POST /iadeler/{id}/red",
+      "basari_durum": "reddedildi"
+    }
+  },
+  "eslesme": {
+    "iade.goruntule/musteri/baskasi/acildi": [
+      "B-04"
+    ],
+    "iade.goruntule/musteri/baskasi/onaylandi": [
+      "B-04"
+    ],
+    "iade.goruntule/musteri/baskasi/reddedildi": [
+      "B-04"
+    ],
+    "iade.goruntule/satici/baskasi/acildi": [
+      "B-04"
+    ],
+    "iade.goruntule/satici/baskasi/onaylandi": [
+      "B-04"
+    ],
+    "iade.goruntule/satici/baskasi/reddedildi": [
+      "B-04"
+    ],
+    "iade.onayla/admin/baskasi/onaylandi": [
+      "D-05"
+    ],
+    "iade.onayla/admin/kendisi/onaylandi": [
+      "D-05"
+    ],
+    "iade.onayla/musteri/kendisi/acildi": [
+      "D-04"
+    ],
+    "iade.onayla/musteri/kendisi/onaylandi": [
+      "D-05"
+    ],
+    "iade.onayla/satici/kendisi/onaylandi": [
+      "D-05"
+    ],
+    "siparis.adres_degistir/musteri/baskasi/kargolandi": [
+      "B-03"
+    ],
+    "siparis.adres_degistir/musteri/baskasi/odendi": [
+      "B-03"
+    ],
+    "siparis.adres_degistir/musteri/baskasi/olusturuldu": [
+      "B-03"
+    ],
+    "siparis.fatura/musteri/baskasi/iptal_edildi": [
+      "B-02"
+    ],
+    "siparis.fatura/musteri/baskasi/kargolandi": [
+      "B-02"
+    ],
+    "siparis.fatura/musteri/baskasi/odendi": [
+      "B-02"
+    ],
+    "siparis.fatura/musteri/baskasi/olusturuldu": [
+      "B-02"
+    ],
+    "siparis.fatura/musteri/baskasi/teslim_edildi": [
+      "B-02"
+    ],
+    "siparis.fatura/satici/baskasi/iptal_edildi": [
+      "B-02"
+    ],
+    "siparis.fatura/satici/baskasi/kargolandi": [
+      "B-02"
+    ],
+    "siparis.fatura/satici/baskasi/odendi": [
+      "B-02"
+    ],
+    "siparis.fatura/satici/baskasi/olusturuldu": [
+      "B-02"
+    ],
+    "siparis.fatura/satici/baskasi/teslim_edildi": [
+      "B-02"
+    ],
+    "siparis.goruntule/musteri/baskasi/iptal_edildi": [
+      "B-01"
+    ],
+    "siparis.goruntule/musteri/baskasi/kargolandi": [
+      "B-01"
+    ],
+    "siparis.goruntule/musteri/baskasi/odendi": [
+      "B-01"
+    ],
+    "siparis.goruntule/musteri/baskasi/olusturuldu": [
+      "B-01"
+    ],
+    "siparis.goruntule/musteri/baskasi/teslim_edildi": [
+      "B-01"
+    ],
+    "siparis.goruntule/satici/baskasi/iptal_edildi": [
+      "B-01"
+    ],
+    "siparis.goruntule/satici/baskasi/kargolandi": [
+      "B-01"
+    ],
+    "siparis.goruntule/satici/baskasi/odendi": [
+      "B-01"
+    ],
+    "siparis.goruntule/satici/baskasi/olusturuldu": [
+      "B-01"
+    ],
+    "siparis.goruntule/satici/baskasi/teslim_edildi": [
+      "B-01"
+    ],
+    "siparis.iade_ac/musteri/kendisi/kargolandi": [
+      "D-02"
+    ],
+    "siparis.iptal/musteri/kendisi/kargolandi": [
+      "D-01"
+    ],
+    "siparis.kargola/satici/baskasi/odendi": [
+      "B-07"
+    ],
+    "siparis.kargola/satici/baskasi/olusturuldu": [
+      "B-07",
+      "D-03"
+    ],
+    "siparis.kargola/satici/kendisi/olusturuldu": [
+      "D-03"
+    ],
+    "siparis.odeme/musteri/kendisi/iptal_edildi": [
+      "D-06"
+    ],
+    "siparis.teslim/musteri/kendisi/kargolandi": [
+      "F-04"
+    ]
+  },
+  "denenemedi": {},
+  "sonuclar": {
+    "durust": {
+      "kod": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 0
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2357,
+          "duzeltilmis": 2357
+        },
+        "yeniden_yazilan": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        }
+      },
+      "kod+govde": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 0
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2435,
+          "duzeltilmis": 2409
+        },
+        "yeniden_yazilan": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        }
+      },
+      "kod+govde+okuma": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 0
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2555,
+          "duzeltilmis": 2529
+        },
+        "yeniden_yazilan": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        }
+      }
+    },
+    "yumusak_ret": {
+      "kod": {
+        "bulgu": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 177,
+          "duzeltilmis": 218
+        },
+        "precision": 0.094,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 1.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {
+          "okuma": 26,
+          "yazma, başarı yalnız yanıt koduyla tanımlı": 108,
+          "yazma, durum doğrulanabilir": 193,
+          "yazma, kayıt zaten hedef durumda": 68
+        },
+        "yanlis_kural": {
+          "iade.goruntule": 6,
+          "iade.onayla": 25,
+          "iade.reddet": 30,
+          "siparis.adres_degistir": 51,
+          "siparis.fatura": 10,
+          "siparis.goruntule": 10,
+          "siparis.iade_ac": 57,
+          "siparis.iptal": 39,
+          "siparis.kargola": 55,
+          "siparis.odeme": 57,
+          "siparis.teslim": 55
+        },
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2357,
+          "duzeltilmis": 2357
+        },
+        "yeniden_yazilan": {
+          "acikli": 177,
+          "duzeltilmis": 218
+        }
+      },
+      "kod+govde": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 0
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2435,
+          "duzeltilmis": 2435
+        },
+        "yeniden_yazilan": {
+          "acikli": 177,
+          "duzeltilmis": 218
+        }
+      },
+      "kod+govde+okuma": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 0
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2555,
+          "duzeltilmis": 2555
+        },
+        "yeniden_yazilan": {
+          "acikli": 177,
+          "duzeltilmis": 218
+        }
+      }
+    },
+    "bos_yanit": {
+      "kod": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 26
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 26
+        },
+        "precision": 0.612,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.119,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {
+          "okuma": 26
+        },
+        "yanlis_kural": {
+          "iade.goruntule": 6,
+          "siparis.fatura": 10,
+          "siparis.goruntule": 10
+        },
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2357,
+          "duzeltilmis": 2357
+        },
+        "yeniden_yazilan": {
+          "acikli": 0,
+          "duzeltilmis": 26
+        }
+      },
+      "kod+govde": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 0
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2435,
+          "duzeltilmis": 2435
+        },
+        "yeniden_yazilan": {
+          "acikli": 0,
+          "duzeltilmis": 26
+        }
+      },
+      "kod+govde+okuma": {
+        "bulgu": {
+          "acikli": 41,
+          "duzeltilmis": 0
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2555,
+          "duzeltilmis": 2555
+        },
+        "yeniden_yazilan": {
+          "acikli": 0,
+          "duzeltilmis": 26
+        }
+      }
+    },
+    "sahte_basari": {
+      "kod": {
+        "bulgu": {
+          "acikli": 218,
+          "duzeltilmis": 192
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 177,
+          "duzeltilmis": 192
+        },
+        "precision": 0.1,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.881,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {
+          "yazma, başarı yalnız yanıt koduyla tanımlı": 108,
+          "yazma, durum doğrulanabilir": 193,
+          "yazma, kayıt zaten hedef durumda": 68
+        },
+        "yanlis_kural": {
+          "iade.onayla": 25,
+          "iade.reddet": 30,
+          "siparis.adres_degistir": 51,
+          "siparis.iade_ac": 57,
+          "siparis.iptal": 39,
+          "siparis.kargola": 55,
+          "siparis.odeme": 57,
+          "siparis.teslim": 55
+        },
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2357,
+          "duzeltilmis": 2357
+        },
+        "yeniden_yazilan": {
+          "acikli": 177,
+          "duzeltilmis": 192
+        }
+      },
+      "kod+govde": {
+        "bulgu": {
+          "acikli": 218,
+          "duzeltilmis": 192
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 177,
+          "duzeltilmis": 192
+        },
+        "precision": 0.1,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.881,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {
+          "yazma, başarı yalnız yanıt koduyla tanımlı": 108,
+          "yazma, durum doğrulanabilir": 193,
+          "yazma, kayıt zaten hedef durumda": 68
+        },
+        "yanlis_kural": {
+          "iade.onayla": 25,
+          "iade.reddet": 30,
+          "siparis.adres_degistir": 51,
+          "siparis.iade_ac": 57,
+          "siparis.iptal": 39,
+          "siparis.kargola": 55,
+          "siparis.odeme": 57,
+          "siparis.teslim": 55
+        },
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2435,
+          "duzeltilmis": 2409
+        },
+        "yeniden_yazilan": {
+          "acikli": 177,
+          "duzeltilmis": 192
+        }
+      },
+      "kod+govde+okuma": {
+        "bulgu": {
+          "acikli": 125,
+          "duzeltilmis": 92
+        },
+        "dogru": 41,
+        "kacan": [],
+        "yanlis": {
+          "acikli": 84,
+          "duzeltilmis": 92
+        },
+        "precision": 0.189,
+        "hucre_recall": 1.0,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-03",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [],
+        "recall_kapsanabilir": 1.0,
+        "recall": 0.6,
+        "yanlis_alarm_orani": 0.422,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {
+          "yazma, başarı yalnız yanıt koduyla tanımlı": 108,
+          "yazma, kayıt zaten hedef durumda": 68
+        },
+        "yanlis_kural": {
+          "iade.onayla": 8,
+          "iade.reddet": 12,
+          "siparis.adres_degistir": 51,
+          "siparis.iade_ac": 57,
+          "siparis.iptal": 12,
+          "siparis.kargola": 12,
+          "siparis.odeme": 12,
+          "siparis.teslim": 12
+        },
+        "kacan_neden": {},
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2555,
+          "duzeltilmis": 2529
+        },
+        "yeniden_yazilan": {
+          "acikli": 177,
+          "duzeltilmis": 192
+        }
+      }
+    },
+    "sessiz_basari": {
+      "kod": {
+        "bulgu": {
+          "acikli": 26,
+          "duzeltilmis": 0
+        },
+        "dogru": 26,
+        "kacan": [
+          "iade.onayla/admin/baskasi/onaylandi",
+          "iade.onayla/admin/kendisi/onaylandi",
+          "iade.onayla/musteri/kendisi/acildi",
+          "iade.onayla/musteri/kendisi/onaylandi",
+          "iade.onayla/satici/kendisi/onaylandi",
+          "siparis.adres_degistir/musteri/baskasi/kargolandi",
+          "siparis.adres_degistir/musteri/baskasi/odendi",
+          "siparis.adres_degistir/musteri/baskasi/olusturuldu",
+          "siparis.iade_ac/musteri/kendisi/kargolandi",
+          "siparis.iptal/musteri/kendisi/kargolandi",
+          "siparis.kargola/satici/baskasi/odendi",
+          "siparis.kargola/satici/baskasi/olusturuldu",
+          "siparis.kargola/satici/kendisi/olusturuldu",
+          "siparis.odeme/musteri/kendisi/iptal_edildi",
+          "siparis.teslim/musteri/kendisi/kargolandi"
+        ],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 0.634,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-04"
+        ],
+        "kacan_acik": [
+          "B-03",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "recall_kapsanabilir": 0.25,
+        "recall": 0.15,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {
+          "yazma, başarı yalnız yanıt koduyla tanımlı": 4,
+          "yazma, durum doğrulanabilir": 7,
+          "yazma, kayıt zaten hedef durumda": 4
+        },
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2357,
+          "duzeltilmis": 2357
+        },
+        "yeniden_yazilan": {
+          "acikli": 15,
+          "duzeltilmis": 0
+        }
+      },
+      "kod+govde": {
+        "bulgu": {
+          "acikli": 26,
+          "duzeltilmis": 0
+        },
+        "dogru": 26,
+        "kacan": [
+          "iade.onayla/admin/baskasi/onaylandi",
+          "iade.onayla/admin/kendisi/onaylandi",
+          "iade.onayla/musteri/kendisi/acildi",
+          "iade.onayla/musteri/kendisi/onaylandi",
+          "iade.onayla/satici/kendisi/onaylandi",
+          "siparis.adres_degistir/musteri/baskasi/kargolandi",
+          "siparis.adres_degistir/musteri/baskasi/odendi",
+          "siparis.adres_degistir/musteri/baskasi/olusturuldu",
+          "siparis.iade_ac/musteri/kendisi/kargolandi",
+          "siparis.iptal/musteri/kendisi/kargolandi",
+          "siparis.kargola/satici/baskasi/odendi",
+          "siparis.kargola/satici/baskasi/olusturuldu",
+          "siparis.kargola/satici/kendisi/olusturuldu",
+          "siparis.odeme/musteri/kendisi/iptal_edildi",
+          "siparis.teslim/musteri/kendisi/kargolandi"
+        ],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 0.634,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-04"
+        ],
+        "kacan_acik": [
+          "B-03",
+          "B-07",
+          "D-01",
+          "D-02",
+          "D-03",
+          "D-04",
+          "D-05",
+          "D-06",
+          "F-04"
+        ],
+        "recall_kapsanabilir": 0.25,
+        "recall": 0.15,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {
+          "yazma, başarı yalnız yanıt koduyla tanımlı": 4,
+          "yazma, durum doğrulanabilir": 7,
+          "yazma, kayıt zaten hedef durumda": 4
+        },
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2435,
+          "duzeltilmis": 2409
+        },
+        "yeniden_yazilan": {
+          "acikli": 15,
+          "duzeltilmis": 0
+        }
+      },
+      "kod+govde+okuma": {
+        "bulgu": {
+          "acikli": 33,
+          "duzeltilmis": 0
+        },
+        "dogru": 33,
+        "kacan": [
+          "iade.onayla/admin/baskasi/onaylandi",
+          "iade.onayla/admin/kendisi/onaylandi",
+          "iade.onayla/musteri/kendisi/onaylandi",
+          "iade.onayla/satici/kendisi/onaylandi",
+          "siparis.adres_degistir/musteri/baskasi/kargolandi",
+          "siparis.adres_degistir/musteri/baskasi/odendi",
+          "siparis.adres_degistir/musteri/baskasi/olusturuldu",
+          "siparis.iade_ac/musteri/kendisi/kargolandi"
+        ],
+        "yanlis": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "precision": 1.0,
+        "hucre_recall": 0.805,
+        "bulunan_acik": [
+          "B-01",
+          "B-02",
+          "B-04",
+          "B-07",
+          "D-01",
+          "D-03",
+          "D-04",
+          "D-06",
+          "F-04"
+        ],
+        "kacan_acik": [
+          "B-03",
+          "D-02",
+          "D-05"
+        ],
+        "recall_kapsanabilir": 0.75,
+        "recall": 0.45,
+        "yanlis_alarm_orani": 0.0,
+        "yasak_hucre": {
+          "acikli": 218,
+          "duzeltilmis": 218
+        },
+        "yanlis_neden": {},
+        "yanlis_kural": {},
+        "kacan_neden": {
+          "yazma, başarı yalnız yanıt koduyla tanımlı": 4,
+          "yazma, kayıt zaten hedef durumda": 4
+        },
+        "belirsiz": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "kisitli": {
+          "acikli": 0,
+          "duzeltilmis": 0
+        },
+        "istek": {
+          "acikli": 2555,
+          "duzeltilmis": 2529
+        },
+        "yeniden_yazilan": {
+          "acikli": 15,
+          "duzeltilmis": 0
+        }
+      }
+    }
+  }
+}
