@@ -41,6 +41,22 @@ jobs:
           # Kuraldaki her uç demo API şemasında olmalı
           radde dogrula ornekler/kurallar/siparis.yaml --openapi tests/veri/demo-api-openapi.json
 
+  # ---------- Motor Docker imajı (T36) ----------
+  motor-docker:
+    name: motor (docker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: İmajı derle
+        run: docker build -t radde .
+      - name: İmajı dene
+        run: |
+          docker run --rm radde --version
+          docker run --rm -v "$PWD:/calisma:ro" radde dogrula ornekler/kurallar/siparis.yaml
+          # Konteyner root olmamalı; imajda .env bulunmamalı.
+          test "$(docker run --rm --entrypoint id radde -u)" != "0"
+          test -z "$(docker run --rm --entrypoint sh radde -c 'find / -name ".env*" -not -path "/proc/*" 2>/dev/null')"
+
   # ---------- Demo API ----------
   demo-api:
     name: demo-api (pytest)

@@ -1,0 +1,23 @@
+# Motor imajına yalnızca pyproject.toml, README.md ve radde/ girer (Dockerfile COPY satırları).
+# Gerisi bağlam dışında kalsın: derleme hızlı olsun, gizli dosyalar imaja girmesin.
+.git
+.github
+.env
+.env.*
+!.env.example
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+*.egg-info
+build
+dist
+raporlar
+sonuclar
+panel
+demo-api
+tests
+docs
+ornekler
