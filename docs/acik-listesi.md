@@ -36,7 +36,7 @@ Bu liste gereksinim analizinin **Ek A**'sıyla aynı olmalıdır. Fark çıkarsa
 
 | Kod | Uç | Kombinasyon | Açıklı sürümde | Düzeltilmiş sürümde | Kod yeri |
 |---|---|---|---|---|---|
-| D-01 | `POST /siparisler/{id}/iptal` | musteri / kendisi / kargolandi | Müşteri kargolanmış siparişini iptal eder | `409` | [aciklar.py:3](../demo-api/app/aciklar.py#L3) |
+| D-01 | `POST /siparisler/{id}/iptal` | musteri / kendisi / kargolandi | Müşteri kargolanmış siparişini iptal eder | `409` | [siparisler.py:151](../demo-api/app/routers/siparisler.py#L151) |
 | D-02 | `POST /siparisler/{id}/iade` | musteri / kendisi / kargolandi | Kargolanmış ama teslim edilmemiş sipariş için iade açılır; kontrol "kargoya verildi"yi teslim sayıyor | `409` | [siparisler.py:160](../demo-api/app/routers/siparisler.py#L160) |
 | D-03 | `POST /siparisler/{id}/kargo` | satici / kendisi / olusturuldu | Ödenmemiş sipariş kargolanır | `409` | [siparisler.py:133](../demo-api/app/routers/siparisler.py#L133) |
 | D-04 | `POST /iadeler/{id}/onay` | musteri / kendisi / acildi | İadeyi açan kişi kendi iadesini onaylar (görevler ayrılığı yok) | `403` | [iadeler.py:42](../demo-api/app/routers/iadeler.py#L42) |

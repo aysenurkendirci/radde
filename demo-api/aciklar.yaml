@@ -119,7 +119,7 @@ aciklar:
     sahip: "kendisi"
     durum: "kargolandi"
     duzeltilmis_kod: 409
-    yer: demo-api/app/aciklar.py:3
+    yer: demo-api/app/routers/siparisler.py:151
   - kod: D-02
     sinif: DURUM
     uc: "POST /siparisler/{id}/iade"

@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import ast
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -15,6 +16,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+import aciklar_uret
 from app.aciklar import BILINEN
 
 KOK = Path(__file__).resolve().parents[2]
@@ -184,9 +186,45 @@ def test_her_acik_kodda_isaretli():
         assert f'acik("{kod}")' in kod_metni, kod
 
 
+def _acik_cagrilari(kaynak: str) -> set[tuple[str, int]]:
+    """Koddaki gerçek ``acik("...")`` çağrıları (kod, satır). Belge yorumundaki örnek çağrı değildir."""
+    return {
+        (d.args[0].value, d.lineno)
+        for d in ast.walk(ast.parse(kaynak))
+        if isinstance(d, ast.Call)
+        and getattr(d.func, "id", getattr(d.func, "attr", None)) == "acik"
+        and d.args
+        and isinstance(d.args[0], ast.Constant)
+    }
+
+
 def test_kod_yerleri_guncel():
-    """Satırlar kaydıysa: python demo-api/aciklar_uret.py"""
+    """Her ``yer`` koddaki ``acik("<kod>")`` çağrısını gösterir.
+
+    Satırlar kaydıysa: python demo-api/aciklar_uret.py
+    """
     for a in ACIKLAR_YAML:
         dosya, no = a["yer"].rsplit(":", 1)
-        satir = (KOK / dosya).read_text(encoding="utf-8").splitlines()[int(no) - 1]
-        assert f'acik("{a["kod"]}")' in satir, f"{a['kod']}: {a['yer']} güncel değil"
+        cagrilar = _acik_cagrilari((KOK / dosya).read_text(encoding="utf-8"))
+        assert (a["kod"], int(no)) in cagrilar, f"{a['kod']}: {a['yer']} bir acik(...) çağrısı değil"
+
+
+def test_uretici_belge_yorumundaki_ornegi_saymaz():
+    """D-01 bir kez app/aciklar.py'nin belge yorumundaki örneğe bağlanmıştı (#40)."""
+    kaynak = "\n".join(
+        [
+            '"""Örnek: ``if acik("D-01"): ...``"""',  # belge yorumu
+            '# acik("D-02")',  # yorum satırı
+            "x = \"acik('D-03')\"",  # metin
+            'if acik("D-01"):',  # gerçek çağrı: 4. satır
+            "    pass",
+        ]
+    )
+    assert aciklar_uret.acik_cagrilari(kaynak) == [("D-01", 4)]
+    assert _acik_cagrilari(kaynak) == {("D-01", 4)}
+
+
+def test_uretici_ciktisi_guncel():
+    """aciklar.yaml elle düzenlenmemiş ya da üretici yeniden çalıştırılmış olmalı."""
+    yerler = aciklar_uret.kod_yerleri()
+    assert {a["kod"]: a["yer"] for a in ACIKLAR_YAML} == {k: f"{d}:{n}" for k, (d, n) in yerler.items()}

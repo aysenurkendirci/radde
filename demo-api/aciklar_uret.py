@@ -6,6 +6,7 @@ Açık eklendiğinde ya da kod satırları kaydığında yeniden çalıştırıl
 
 from __future__ import annotations
 
+import ast
 import re
 from pathlib import Path
 
@@ -17,12 +18,27 @@ SATIR = re.compile(
 )
 
 
+def acik_cagrilari(kaynak: str) -> list[tuple[str, int]]:
+    """Koddaki ``acik("B-01")`` çağrıları: (kod, satır), satır sırasıyla.
+
+    Metin değil sözdizimi ağacı taranır; belge yorumu ya da yorum satırındaki örnek sayılmaz.
+    """
+    cagrilar = []
+    for d in ast.walk(ast.parse(kaynak)):
+        if not isinstance(d, ast.Call) or len(d.args) != 1 or not isinstance(d.args[0], ast.Constant):
+            continue
+        ad = d.func.id if isinstance(d.func, ast.Name) else getattr(d.func, "attr", None)
+        if ad == "acik" and isinstance(d.args[0].value, str):
+            cagrilar.append((d.args[0].value, d.lineno))
+    return sorted(cagrilar, key=lambda c: c[1])
+
+
 def kod_yerleri() -> dict[str, tuple[str, int]]:
+    """Her açık kodunun koddaki ilk çağrı yeri (dosya, satır)."""
     yerler: dict[str, tuple[str, int]] = {}
     for dosya in sorted((KOK / "demo-api" / "app").rglob("*.py")):
-        for no, satir in enumerate(dosya.read_text(encoding="utf-8").splitlines(), start=1):
-            for kod in re.findall(r'acik\("([BFD]-\d\d)"\)', satir):
-                yerler.setdefault(kod, (dosya.relative_to(KOK).as_posix(), no))
+        for kod, no in acik_cagrilari(dosya.read_text(encoding="utf-8")):
+            yerler.setdefault(kod, (dosya.relative_to(KOK).as_posix(), no))
     return yerler
 
 
