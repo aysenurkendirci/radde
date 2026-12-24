@@ -36,17 +36,25 @@ def test_siparis_iptal(kurallar, rol, sahip, durum, beklenen):
     assert kurallar.kural("siparis.iptal").izinli_mi(rol, sahip, durum) is beklenen
 
 
-def test_iadeyi_acan_onaylayamaz(kurallar):
+def test_iadeye_ilgili_satici_ya_da_admin_karar_verir(kurallar):
     onayla = kurallar.kural("iade.onayla")
-    assert onayla.izinli_mi("satici", "baskasi", "acildi")
-    assert not onayla.izinli_mi("satici", "kendisi", "acildi")
-    assert not onayla.izinli_mi("satici", "baskasi", "onaylandi")
+    assert onayla.izinli_mi("satici", "kendisi", "acildi")
+    assert onayla.izinli_mi("admin", "baskasi", "acildi")
+    assert not onayla.izinli_mi("satici", "baskasi", "acildi")  # başka satıcının iadesi
+    assert not onayla.izinli_mi("musteri", "kendisi", "acildi")  # açan kişi karar veremez
+    assert not onayla.izinli_mi("satici", "kendisi", "onaylandi")  # çift onay
+
+
+def test_iptal_edilmis_siparis(kurallar):
+    assert not kurallar.kural("siparis.iptal").izinli_mi("admin", "baskasi", "iptal_edildi")
+    assert not kurallar.kural("siparis.odeme").izinli_mi("musteri", "kendisi", "iptal_edildi")  # D-06
+    assert kurallar.kural("siparis.odeme").izinli_mi("musteri", "kendisi", "olusturuldu")
 
 
 def test_kombinasyon_sayisi(kurallar):
-    # 3 rol x 2 sahiplik x 4 durum
-    assert len(kombinasyonlar(kurallar, kurallar.kural("siparis.iptal"))) == 24
-    assert len(tum_kombinasyonlar(kurallar)) == 4 * 24 + 3 * 2 * 3
+    # 3 rol x 2 sahiplik x 5 durum
+    assert len(kombinasyonlar(kurallar, kurallar.kural("siparis.iptal"))) == 30
+    assert len(tum_kombinasyonlar(kurallar)) == 5 * 30 + 3 * 2 * 3
 
 
 def test_kosul_yoksa_varsayilan_ret():

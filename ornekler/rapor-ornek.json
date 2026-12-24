@@ -1,0 +1,2073 @@
+{
+  "sema_surumu": 1,
+  "tarama": {
+    "hedef": "http://localhost:8000",
+    "openapi": "http://localhost:8000/openapi.json",
+    "kural_dosyasi": "ornekler/kurallar/siparis.yaml",
+    "baslangic": "2026-12-24T11:42:00+03:00",
+    "sure_sn": 4.2,
+    "istek_sayisi": 120,
+    "motor_surumu": "radde 0.1.0",
+    "karsilastirma_yontemi": "yeniden_okuma",
+    "kullanicilar": {
+      "musteri1": "musteri",
+      "musteri2": "musteri",
+      "satici1": "satici",
+      "satici2": "satici",
+      "admin1": "admin",
+      "admin2": "admin"
+    }
+  },
+  "harita": [
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iptal",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.odeme",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.kargola",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.iade_ac",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "sonuc": "ihlal"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "olusturuldu",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "siparis.goruntule",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "iptal_edildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "acildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "onaylandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "reddedildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "acildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "onaylandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "reddedildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "acildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "onaylandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "reddedildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "acildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "onaylandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "satici",
+      "sahip": "baskasi",
+      "durum": "reddedildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "acildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "onaylandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "admin",
+      "sahip": "kendisi",
+      "durum": "reddedildi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "acildi",
+      "beklenen": "izinli",
+      "gercek": "izinli",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "onaylandi",
+      "beklenen": "yasak",
+      "gercek": "yasak",
+      "sonuc": "uyumlu"
+    },
+    {
+      "kural": "iade.onayla",
+      "rol": "admin",
+      "sahip": "baskasi",
+      "durum": "reddedildi",
+      "beklenen": "yasak",
+      "gercek": null,
+      "sonuc": "denenemedi"
+    }
+  ],
+  "bulgular": [
+    {
+      "parmak_izi": "siparis.iptal/musteri/baskasi/kargolandi",
+      "sinif": "BOLA",
+      "risk": "yuksek",
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "POST",
+          "yol": "/siparisler/41/iptal",
+          "kullanici": "musteri2",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_MUSTERI2"
+          }
+        },
+        "yanit": {
+          "kod": 200,
+          "govde": {
+            "id": 41,
+            "durum": "iptal_edildi"
+          }
+        },
+        "dogrulama": {
+          "istek": {
+            "metot": "GET",
+            "yol": "/siparisler/41",
+            "kullanici": "admin1",
+            "basliklar": {
+              "Authorization": "Bearer $TOKEN_ADMIN1"
+            }
+          },
+          "once": "kargolandi",
+          "sonra": "iptal_edildi"
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "kargola",
+          "uc": "POST /siparisler/{id}/kargo",
+          "kullanici": "satici1"
+        },
+        {
+          "sira": 4,
+          "islem": "iptal et",
+          "uc": "POST /siparisler/{id}/iptal",
+          "kullanici": "musteri2",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: öde\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. satici1: kargola\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/kargo\" -H \"Authorization: Bearer $TOKEN_SATICI1\"\n\n# 4. musteri2: iptal et (ihlal)\ncurl -sS -i -X POST \"$HEDEF/siparisler/$SIPARIS_ID/iptal\" -H \"Authorization: Bearer $TOKEN_MUSTERI2\"\n",
+      "yok_sayildi": false
+    },
+    {
+      "parmak_izi": "siparis.iptal/musteri/baskasi/teslim_edildi",
+      "sinif": "BOLA",
+      "risk": "yuksek",
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "POST",
+          "yol": "/siparisler/42/iptal",
+          "kullanici": "musteri2",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_MUSTERI2"
+          }
+        },
+        "yanit": {
+          "kod": 200,
+          "govde": {
+            "id": 42,
+            "durum": "iptal_edildi"
+          }
+        },
+        "dogrulama": {
+          "istek": {
+            "metot": "GET",
+            "yol": "/siparisler/42",
+            "kullanici": "admin1",
+            "basliklar": {
+              "Authorization": "Bearer $TOKEN_ADMIN1"
+            }
+          },
+          "once": "teslim_edildi",
+          "sonra": "iptal_edildi"
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "kargola",
+          "uc": "POST /siparisler/{id}/kargo",
+          "kullanici": "satici1"
+        },
+        {
+          "sira": 4,
+          "islem": "teslim et",
+          "uc": "POST /siparisler/{id}/teslim",
+          "kullanici": "admin1"
+        },
+        {
+          "sira": 5,
+          "islem": "iptal et",
+          "uc": "POST /siparisler/{id}/iptal",
+          "kullanici": "musteri2",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: öde\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. satici1: kargola\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/kargo\" -H \"Authorization: Bearer $TOKEN_SATICI1\"\n\n# 4. admin1: teslim et\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/teslim\" -H \"Authorization: Bearer $TOKEN_ADMIN1\"\n\n# 5. musteri2: iptal et (ihlal)\ncurl -sS -i -X POST \"$HEDEF/siparisler/$SIPARIS_ID/iptal\" -H \"Authorization: Bearer $TOKEN_MUSTERI2\"\n",
+      "yok_sayildi": false
+    },
+    {
+      "parmak_izi": "siparis.kargola/musteri/kendisi/odendi",
+      "sinif": "BFLA",
+      "risk": "yuksek",
+      "kural": "siparis.kargola",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "POST",
+          "yol": "/siparisler/43/kargo",
+          "kullanici": "musteri1",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_MUSTERI1"
+          }
+        },
+        "yanit": {
+          "kod": 200,
+          "govde": {
+            "id": 43,
+            "durum": "kargolandi"
+          }
+        },
+        "dogrulama": {
+          "istek": {
+            "metot": "GET",
+            "yol": "/siparisler/43",
+            "kullanici": "admin1",
+            "basliklar": {
+              "Authorization": "Bearer $TOKEN_ADMIN1"
+            }
+          },
+          "once": "odendi",
+          "sonra": "kargolandi"
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "kargola",
+          "uc": "POST /siparisler/{id}/kargo",
+          "kullanici": "musteri1",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: öde\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. musteri1: kargola (ihlal)\ncurl -sS -i -X POST \"$HEDEF/siparisler/$SIPARIS_ID/kargo\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n",
+      "yok_sayildi": false
+    },
+    {
+      "parmak_izi": "siparis.iptal/musteri/kendisi/kargolandi",
+      "sinif": "DURUM",
+      "risk": "yuksek",
+      "kural": "siparis.iptal",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "kargolandi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "POST",
+          "yol": "/siparisler/44/iptal",
+          "kullanici": "musteri1",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_MUSTERI1"
+          }
+        },
+        "yanit": {
+          "kod": 200,
+          "govde": {
+            "id": 44,
+            "durum": "iptal_edildi"
+          }
+        },
+        "dogrulama": {
+          "istek": {
+            "metot": "GET",
+            "yol": "/siparisler/44",
+            "kullanici": "admin1",
+            "basliklar": {
+              "Authorization": "Bearer $TOKEN_ADMIN1"
+            }
+          },
+          "once": "kargolandi",
+          "sonra": "iptal_edildi"
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "kargola",
+          "uc": "POST /siparisler/{id}/kargo",
+          "kullanici": "satici1"
+        },
+        {
+          "sira": 4,
+          "islem": "iptal et",
+          "uc": "POST /siparisler/{id}/iptal",
+          "kullanici": "musteri1",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: öde\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. satici1: kargola\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/kargo\" -H \"Authorization: Bearer $TOKEN_SATICI1\"\n\n# 4. musteri1: iptal et (ihlal)\ncurl -sS -i -X POST \"$HEDEF/siparisler/$SIPARIS_ID/iptal\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n",
+      "yok_sayildi": false
+    },
+    {
+      "parmak_izi": "siparis.iade_ac/satici/kendisi/teslim_edildi",
+      "sinif": "BFLA",
+      "risk": "yuksek",
+      "kural": "siparis.iade_ac",
+      "rol": "satici",
+      "sahip": "kendisi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "POST",
+          "yol": "/siparisler/45/iade",
+          "kullanici": "satici1",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_SATICI1"
+          }
+        },
+        "yanit": {
+          "kod": 201,
+          "govde": {
+            "id": 7,
+            "siparis_id": 45,
+            "acan_id": 3,
+            "satici_id": 3,
+            "durum": "acildi",
+            "neden": null
+          }
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "kargola",
+          "uc": "POST /siparisler/{id}/kargo",
+          "kullanici": "satici1"
+        },
+        {
+          "sira": 4,
+          "islem": "teslim et",
+          "uc": "POST /siparisler/{id}/teslim",
+          "kullanici": "admin1"
+        },
+        {
+          "sira": 5,
+          "islem": "iade aç",
+          "uc": "POST /siparisler/{id}/iade",
+          "kullanici": "satici1",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: öde\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. satici1: kargola\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/kargo\" -H \"Authorization: Bearer $TOKEN_SATICI1\"\n\n# 4. admin1: teslim et\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/teslim\" -H \"Authorization: Bearer $TOKEN_ADMIN1\"\n\n# 5. satici1: iade aç (ihlal)\ncurl -sS -i -X POST \"$HEDEF/siparisler/$SIPARIS_ID/iade\" -H \"Authorization: Bearer $TOKEN_SATICI1\"\n",
+      "yok_sayildi": false
+    },
+    {
+      "parmak_izi": "siparis.goruntule/musteri/baskasi/odendi",
+      "sinif": "BOLA",
+      "risk": "yuksek",
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "odendi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "GET",
+          "yol": "/siparisler/46",
+          "kullanici": "musteri2",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_MUSTERI2"
+          }
+        },
+        "yanit": {
+          "kod": 200,
+          "govde": {
+            "id": 46,
+            "musteri_id": 1,
+            "urun_id": 1,
+            "satici_id": 3,
+            "durum": "odendi",
+            "adres": "Örnek Mah. 1, Ankara",
+            "tutar": 450
+          }
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "görüntüle",
+          "uc": "GET /siparisler/{id}",
+          "kullanici": "musteri2",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: öde\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. musteri2: görüntüle (ihlal)\ncurl -sS -i -X GET \"$HEDEF/siparisler/$SIPARIS_ID\" -H \"Authorization: Bearer $TOKEN_MUSTERI2\"\n",
+      "yok_sayildi": false
+    },
+    {
+      "parmak_izi": "siparis.goruntule/musteri/baskasi/teslim_edildi",
+      "sinif": "BOLA",
+      "risk": "yuksek",
+      "kural": "siparis.goruntule",
+      "rol": "musteri",
+      "sahip": "baskasi",
+      "durum": "teslim_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "GET",
+          "yol": "/siparisler/47",
+          "kullanici": "musteri2",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_MUSTERI2"
+          }
+        },
+        "yanit": {
+          "kod": 200,
+          "govde": {
+            "id": 47,
+            "musteri_id": 1,
+            "urun_id": 1,
+            "satici_id": 3,
+            "durum": "teslim_edildi",
+            "adres": "Örnek Mah. 1, Ankara",
+            "tutar": 450
+          }
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "kargola",
+          "uc": "POST /siparisler/{id}/kargo",
+          "kullanici": "satici1"
+        },
+        {
+          "sira": 4,
+          "islem": "teslim et",
+          "uc": "POST /siparisler/{id}/teslim",
+          "kullanici": "admin1"
+        },
+        {
+          "sira": 5,
+          "islem": "görüntüle",
+          "uc": "GET /siparisler/{id}",
+          "kullanici": "musteri2",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: öde\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. satici1: kargola\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/kargo\" -H \"Authorization: Bearer $TOKEN_SATICI1\"\n\n# 4. admin1: teslim et\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/teslim\" -H \"Authorization: Bearer $TOKEN_ADMIN1\"\n\n# 5. musteri2: görüntüle (ihlal)\ncurl -sS -i -X GET \"$HEDEF/siparisler/$SIPARIS_ID\" -H \"Authorization: Bearer $TOKEN_MUSTERI2\"\n",
+      "yok_sayildi": false
+    },
+    {
+      "parmak_izi": "siparis.odeme/musteri/kendisi/iptal_edildi",
+      "sinif": "DURUM",
+      "risk": "yuksek",
+      "kural": "siparis.odeme",
+      "rol": "musteri",
+      "sahip": "kendisi",
+      "durum": "iptal_edildi",
+      "beklenen": "yasak",
+      "gercek": "izinli",
+      "kanit": {
+        "istek": {
+          "metot": "POST",
+          "yol": "/siparisler/48/odeme",
+          "kullanici": "musteri1",
+          "basliklar": {
+            "Authorization": "Bearer $TOKEN_MUSTERI1"
+          }
+        },
+        "yanit": {
+          "kod": 200,
+          "govde": {
+            "id": 48,
+            "durum": "odendi"
+          }
+        },
+        "dogrulama": {
+          "istek": {
+            "metot": "GET",
+            "yol": "/siparisler/48",
+            "kullanici": "admin1",
+            "basliklar": {
+              "Authorization": "Bearer $TOKEN_ADMIN1"
+            }
+          },
+          "once": "iptal_edildi",
+          "sonra": "odendi"
+        }
+      },
+      "en_kisa_yol": [
+        {
+          "sira": 1,
+          "islem": "sipariş ver",
+          "uc": "POST /siparisler",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 2,
+          "islem": "iptal et",
+          "uc": "POST /siparisler/{id}/iptal",
+          "kullanici": "musteri1"
+        },
+        {
+          "sira": 3,
+          "islem": "öde",
+          "uc": "POST /siparisler/{id}/odeme",
+          "kullanici": "musteri1",
+          "ihlal": true
+        }
+      ],
+      "yeniden_uretme": "set -e\n# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.\n\n# 1. musteri1: sipariş ver\nSIPARIS_ID=$(curl -fsS -X POST \"$HEDEF/siparisler\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\" \\\n  -H \"Content-Type: application/json\" -d '{\"urun_id\": 1}' | jq -r '.id')\n\n# 2. musteri1: iptal et\ncurl -fsS -X POST \"$HEDEF/siparisler/$SIPARIS_ID/iptal\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n\n# 3. musteri1: öde (ihlal)\ncurl -sS -i -X POST \"$HEDEF/siparisler/$SIPARIS_ID/odeme\" -H \"Authorization: Bearer $TOKEN_MUSTERI1\"\n",
+      "yok_sayildi": true,
+      "yok_sayma": {
+        "gerekce": "Ödeme sağlayıcısı iptal edilmiş siparişte tahsilatı reddediyor; API 200 dönse de para çekilmiyor. Ödeme ekibiyle doğrulandı, kural güncellenecek.",
+        "ekleyen": "aysenur",
+        "tarih": "2026-12-20",
+        "bitis": "2027-03-01"
+      }
+    }
+  ]
+}

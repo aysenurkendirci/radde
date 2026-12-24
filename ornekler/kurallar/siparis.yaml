@@ -1,16 +1,16 @@
-# Demo e-ticaret API'si için örnek kurallar.
-# "sahip": müşteri için siparişi veren, satıcı için siparişteki ürünün satıcısı.
+# Demo e-ticaret API'si için örnek kurallar. Uçlar ve yetkiler: docs/demo-api.md.
+# "sahip": müşteri için siparişi (ya da iadeyi) açan, satıcı için siparişteki ürünün satıcısı.
 
 roller: [musteri, satici, admin]
 
 kaynaklar:
   siparis:
-    durumlar: [olusturuldu, odendi, kargolandi, teslim_edildi]
+    durumlar: [olusturuldu, odendi, kargolandi, teslim_edildi, iptal_edildi]
   iade:
     durumlar: [acildi, onaylandi, reddedildi]
 
 kurallar:
-  # Müşteri kendi siparişini kargolanmadan önce iptal edebilir. Admin her zaman.
+  # Müşteri kendi siparişini kargolanmadan önce iptal edebilir. Admin, iptal edilmiş olan dışında her siparişi.
   - kaynak: siparis
     islem: iptal
     izin:
@@ -18,6 +18,15 @@ kurallar:
         sahip: kendisi
         durum: [olusturuldu, odendi]
       - rol: admin
+        durum: [olusturuldu, odendi, kargolandi, teslim_edildi]
+
+  # Müşteri yalnızca kendi siparişini, yalnızca oluşturulmuşken öder.
+  - kaynak: siparis
+    islem: odeme
+    izin:
+      rol: musteri
+      sahip: kendisi
+      durum: olusturuldu
 
   # Satıcı yalnızca kendi ürününün ödenmiş siparişini kargolar.
   - kaynak: siparis
@@ -43,10 +52,13 @@ kurallar:
         sahip: kendisi
       - rol: admin
 
-  # İadeyi açan kişi onu onaylayamaz (görevler ayrılığı); onay yalnızca açık iadede yapılır.
+  # İadeye ilgili satıcı ya da admin karar verir; açan müşteri karar veremez (görevler ayrılığı:
+  # müşteri rolünün bu işlemde hiç izni yok). Karar yalnızca açık iadede verilir.
   - kaynak: iade
     islem: onayla
     izin:
-      rol: [satici, admin]
-      sahip: baskasi
-      durum: acildi
+      - rol: satici
+        sahip: kendisi
+        durum: acildi
+      - rol: admin
+        durum: acildi

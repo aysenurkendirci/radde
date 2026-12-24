@@ -72,6 +72,7 @@ API'nin **olması gereken** yetkileriyle **gerçekte verdiği** yetkileri aşama
 | Ödendi | İzinli | İzinli | ✅ |
 | Kargolandı | Yasak | İzinli | 🔴 Açık |
 | Teslim edildi | Yasak | Yasak | ✅ |
+| İptal edildi | Yasak | Yasak | ✅ |
 
 Haritayı iki parça tamamlar:
 
@@ -133,6 +134,8 @@ Sonuçlar `docs/` altına deney bazında yazılır ve bu bölüm gerçek sayıla
 - [Yapılacaklar listesi ve iş bölümü](docs/YAPILACAKLAR.md)
 - [Gereksinim analizi](docs/gereksinim-analizi/)
 - [Mimari kararlar](docs/MIMARI-KARARLAR.md)
+- [Sözleşmeler: kural ve rapor biçimi](docs/sozlesmeler.md)
+- [Demo API sözleşmesi](docs/demo-api.md) ve [açık listesi](docs/acik-listesi.md)
 - [GitHub kurulumu (dal koruma)](docs/github-kurulumu.md)
 - [Katkı ve çalışma kuralları](CONTRIBUTING.md)
 - [Güvenlik ve kapsam](SECURITY.md)
