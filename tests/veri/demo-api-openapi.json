@@ -1,0 +1,1646 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Radde demo API",
+    "description": "Bilerek açık bırakılmış e-ticaret API'si. Yalnızca yerelde çalıştırılır.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/saglik": {
+      "get": {
+        "tags": [
+          "saglik"
+        ],
+        "summary": "Saglik",
+        "operationId": "saglik_saglik_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saglik"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/giris": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Giris",
+        "operationId": "giris_auth_giris_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GirisIstegi"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GirisYaniti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/kullanicilar/{id}": {
+      "get": {
+        "tags": [
+          "kullanicilar"
+        ],
+        "summary": "Kullanici Getir",
+        "operationId": "kullanici_getir_kullanicilar__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KullaniciCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "kullanicilar"
+        ],
+        "summary": "Kullanici Guncelle",
+        "operationId": "kullanici_guncelle_kullanicilar__id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KullaniciGuncelle"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KullaniciCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/urunler": {
+      "get": {
+        "tags": [
+          "urunler"
+        ],
+        "summary": "Urunleri Listele",
+        "operationId": "urunleri_listele_urunler_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UrunCikti"
+                  },
+                  "type": "array",
+                  "title": "Response Urunleri Listele Urunler Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "urunler"
+        ],
+        "summary": "Urun Ekle",
+        "operationId": "urun_ekle_urunler_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UrunOlustur"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UrunCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/urunler/{id}": {
+      "get": {
+        "tags": [
+          "urunler"
+        ],
+        "summary": "Urun Getir",
+        "operationId": "urun_getir_urunler__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UrunCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "urunler"
+        ],
+        "summary": "Urun Guncelle",
+        "operationId": "urun_guncelle_urunler__id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UrunGuncelle"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UrunCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler": {
+      "get": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Siparislerim",
+        "operationId": "siparislerim_siparisler_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SiparisCikti"
+                  },
+                  "type": "array",
+                  "title": "Response Siparislerim Siparisler Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Siparis Ver",
+        "operationId": "siparis_ver_siparisler_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiparisOlustur"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiparisCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/siparisler/{id}": {
+      "get": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Siparis Getir",
+        "operationId": "siparis_getir_siparisler__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiparisCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler/{id}/fatura": {
+      "get": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Fatura",
+        "operationId": "fatura_siparisler__id__fatura_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaturaCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler/{id}/adres": {
+      "patch": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Adres Degistir",
+        "operationId": "adres_degistir_siparisler__id__adres_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdresGuncelle"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiparisCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler/{id}/odeme": {
+      "post": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Ode",
+        "operationId": "ode_siparisler__id__odeme_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiparisCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler/{id}/kargo": {
+      "post": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Kargola",
+        "operationId": "kargola_siparisler__id__kargo_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiparisCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler/{id}/teslim": {
+      "post": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Teslim Et",
+        "operationId": "teslim_et_siparisler__id__teslim_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiparisCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler/{id}/iptal": {
+      "post": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Iptal Et",
+        "operationId": "iptal_et_siparisler__id__iptal_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NedenGovdesi"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Govde"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiparisCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/siparisler/{id}/iade": {
+      "post": {
+        "tags": [
+          "siparisler"
+        ],
+        "summary": "Iade Ac",
+        "operationId": "iade_ac_siparisler__id__iade_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NedenGovdesi"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Govde"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IadeCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/iadeler/{id}": {
+      "get": {
+        "tags": [
+          "iadeler"
+        ],
+        "summary": "Iade Getir",
+        "operationId": "iade_getir_iadeler__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IadeCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/iadeler/{id}/onay": {
+      "post": {
+        "tags": [
+          "iadeler"
+        ],
+        "summary": "Onayla",
+        "operationId": "onayla_iadeler__id__onay_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IadeCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/iadeler/{id}/red": {
+      "post": {
+        "tags": [
+          "iadeler"
+        ],
+        "summary": "Reddet",
+        "operationId": "reddet_iadeler__id__red_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IadeCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/kullanicilar": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Kullanicilari Listele",
+        "operationId": "kullanicilari_listele_admin_kullanicilar_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/KullaniciCikti"
+                  },
+                  "type": "array",
+                  "title": "Response Kullanicilari Listele Admin Kullanicilar Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/kullanicilar/{id}": {
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Kullanici Sil",
+        "operationId": "kullanici_sil_admin_kullanicilar__id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/kullanicilar/{id}/rol": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Rol Degistir",
+        "operationId": "rol_degistir_admin_kullanicilar__id__rol_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RolGuncelle"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KullaniciCikti"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/raporlar/satis": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Satis Raporu",
+        "operationId": "satis_raporu_admin_raporlar_satis_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatisRaporu"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdresGuncelle": {
+        "properties": {
+          "adres": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Adres"
+          }
+        },
+        "type": "object",
+        "required": [
+          "adres"
+        ],
+        "title": "AdresGuncelle"
+      },
+      "FaturaCikti": {
+        "properties": {
+          "siparis_id": {
+            "type": "integer",
+            "title": "Siparis Id"
+          },
+          "musteri_ad": {
+            "type": "string",
+            "title": "Musteri Ad"
+          },
+          "adres": {
+            "type": "string",
+            "title": "Adres"
+          },
+          "urun_ad": {
+            "type": "string",
+            "title": "Urun Ad"
+          },
+          "tutar": {
+            "type": "integer",
+            "title": "Tutar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "siparis_id",
+          "musteri_ad",
+          "adres",
+          "urun_ad",
+          "tutar"
+        ],
+        "title": "FaturaCikti"
+      },
+      "GirisIstegi": {
+        "properties": {
+          "kullanici": {
+            "type": "string",
+            "title": "Kullanici"
+          },
+          "parola": {
+            "type": "string",
+            "title": "Parola"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kullanici",
+          "parola"
+        ],
+        "title": "GirisIstegi"
+      },
+      "GirisYaniti": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "kullanici_id": {
+            "type": "integer",
+            "title": "Kullanici Id"
+          },
+          "rol": {
+            "type": "string",
+            "enum": [
+              "musteri",
+              "satici",
+              "admin"
+            ],
+            "title": "Rol"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "kullanici_id",
+          "rol"
+        ],
+        "title": "GirisYaniti"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IadeCikti": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "siparis_id": {
+            "type": "integer",
+            "title": "Siparis Id"
+          },
+          "acan_id": {
+            "type": "integer",
+            "title": "Acan Id"
+          },
+          "satici_id": {
+            "type": "integer",
+            "title": "Satici Id"
+          },
+          "durum": {
+            "type": "string",
+            "title": "Durum"
+          },
+          "neden": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neden"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "siparis_id",
+          "acan_id",
+          "satici_id",
+          "durum",
+          "neden"
+        ],
+        "title": "IadeCikti"
+      },
+      "KullaniciCikti": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "ad": {
+            "type": "string",
+            "title": "Ad"
+          },
+          "rol": {
+            "type": "string",
+            "enum": [
+              "musteri",
+              "satici",
+              "admin"
+            ],
+            "title": "Rol"
+          },
+          "adres": {
+            "type": "string",
+            "title": "Adres"
+          },
+          "telefon": {
+            "type": "string",
+            "title": "Telefon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "ad",
+          "rol",
+          "adres",
+          "telefon"
+        ],
+        "title": "KullaniciCikti"
+      },
+      "KullaniciGuncelle": {
+        "properties": {
+          "adres": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adres"
+          },
+          "telefon": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 30
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefon"
+          }
+        },
+        "type": "object",
+        "title": "KullaniciGuncelle"
+      },
+      "NedenGovdesi": {
+        "properties": {
+          "neden": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neden"
+          }
+        },
+        "type": "object",
+        "title": "NedenGovdesi"
+      },
+      "RolGuncelle": {
+        "properties": {
+          "rol": {
+            "type": "string",
+            "enum": [
+              "musteri",
+              "satici",
+              "admin"
+            ],
+            "title": "Rol"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rol"
+        ],
+        "title": "RolGuncelle"
+      },
+      "Saglik": {
+        "properties": {
+          "durum": {
+            "type": "string",
+            "const": "ok",
+            "title": "Durum"
+          }
+        },
+        "type": "object",
+        "required": [
+          "durum"
+        ],
+        "title": "Saglik"
+      },
+      "SaticiSatisi": {
+        "properties": {
+          "satici_id": {
+            "type": "integer",
+            "title": "Satici Id"
+          },
+          "siparis_sayisi": {
+            "type": "integer",
+            "title": "Siparis Sayisi"
+          },
+          "toplam_tutar": {
+            "type": "integer",
+            "title": "Toplam Tutar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "satici_id",
+          "siparis_sayisi",
+          "toplam_tutar"
+        ],
+        "title": "SaticiSatisi"
+      },
+      "SatisRaporu": {
+        "properties": {
+          "siparis_sayisi": {
+            "type": "integer",
+            "title": "Siparis Sayisi"
+          },
+          "toplam_tutar": {
+            "type": "integer",
+            "title": "Toplam Tutar"
+          },
+          "saticilar": {
+            "items": {
+              "$ref": "#/components/schemas/SaticiSatisi"
+            },
+            "type": "array",
+            "title": "Saticilar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "siparis_sayisi",
+          "toplam_tutar",
+          "saticilar"
+        ],
+        "title": "SatisRaporu"
+      },
+      "SiparisCikti": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "musteri_id": {
+            "type": "integer",
+            "title": "Musteri Id"
+          },
+          "urun_id": {
+            "type": "integer",
+            "title": "Urun Id"
+          },
+          "satici_id": {
+            "type": "integer",
+            "title": "Satici Id"
+          },
+          "durum": {
+            "type": "string",
+            "title": "Durum"
+          },
+          "adres": {
+            "type": "string",
+            "title": "Adres"
+          },
+          "tutar": {
+            "type": "integer",
+            "title": "Tutar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "musteri_id",
+          "urun_id",
+          "satici_id",
+          "durum",
+          "adres",
+          "tutar"
+        ],
+        "title": "SiparisCikti"
+      },
+      "SiparisOlustur": {
+        "properties": {
+          "urun_id": {
+            "type": "integer",
+            "title": "Urun Id"
+          },
+          "adres": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adres"
+          }
+        },
+        "type": "object",
+        "required": [
+          "urun_id"
+        ],
+        "title": "SiparisOlustur"
+      },
+      "UrunCikti": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "satici_id": {
+            "type": "integer",
+            "title": "Satici Id"
+          },
+          "ad": {
+            "type": "string",
+            "title": "Ad"
+          },
+          "fiyat": {
+            "type": "integer",
+            "title": "Fiyat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "satici_id",
+          "ad",
+          "fiyat"
+        ],
+        "title": "UrunCikti"
+      },
+      "UrunGuncelle": {
+        "properties": {
+          "ad": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ad"
+          },
+          "fiyat": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiyat"
+          }
+        },
+        "type": "object",
+        "title": "UrunGuncelle"
+      },
+      "UrunOlustur": {
+        "properties": {
+          "ad": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Ad"
+          },
+          "fiyat": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Fiyat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ad",
+          "fiyat"
+        ],
+        "title": "UrunOlustur"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "POST /auth/giris ile alınan token",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

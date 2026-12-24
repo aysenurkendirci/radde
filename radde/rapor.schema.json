@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aysenurkendirci/radde/blob/main/docs/rapor.schema.json",
+  "$id": "https://github.com/aysenurkendirci/radde/blob/main/radde/rapor.schema.json",
   "title": "Radde tarama raporu",
   "description": "radde tara komutunun ürettiği rapor.json. Ayrıntı: docs/sozlesmeler.md",
   "type": "object",
@@ -58,7 +58,8 @@
         "durum": { "$ref": "#/$defs/ad" },
         "beklenen": { "$ref": "#/$defs/karar" },
         "gercek": { "oneOf": [{ "$ref": "#/$defs/karar" }, { "type": "null" }] },
-        "sonuc": { "enum": ["uyumlu", "ihlal", "denenemedi"] }
+        "sonuc": { "enum": ["uyumlu", "ihlal", "kisitli", "belirsiz", "denenemedi"] },
+        "aciklama": { "type": "string", "description": "denenemedi ya da belirsiz ise nedeni" }
       }
     },
     "istek": {

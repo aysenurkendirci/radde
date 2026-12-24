@@ -1,0 +1,22 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Eski", "version": "1" },
+  "securityDefinitions": { "jeton": { "type": "apiKey", "in": "header", "name": "Authorization" } },
+  "security": [{ "jeton": [] }],
+  "paths": {
+    "/kullanicilar/{ad}": {
+      "delete": {
+        "parameters": [{ "name": "ad", "in": "path", "required": true, "type": "string" }],
+        "responses": { "204": { "description": "ok" } }
+      },
+      "patch": {
+        "parameters": [
+          { "name": "ad", "in": "path", "required": true, "type": "string" },
+          { "name": "govde", "in": "body", "schema": { "$ref": "#/definitions/Profil" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    }
+  },
+  "definitions": { "Profil": { "type": "object", "properties": { "eposta": { "type": "string" } } } }
+}

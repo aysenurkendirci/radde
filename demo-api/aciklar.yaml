@@ -1,0 +1,162 @@
+# Üretildi: python demo-api/aciklar_uret.py (kaynak: docs/acik-listesi.md). Elle düzenlemeyin.
+aciklar:
+  - kod: B-01
+    sinif: BOLA
+    uc: "GET /siparisler/{id}"
+    rol: musteri
+    sahip: "baskasi"
+    durum: "*"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/siparisler.py:92
+  - kod: B-02
+    sinif: BOLA
+    uc: "GET /siparisler/{id}/fatura"
+    rol: musteri
+    sahip: "baskasi"
+    durum: "*"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/siparisler.py:99
+  - kod: B-03
+    sinif: BOLA
+    uc: "PATCH /siparisler/{id}/adres"
+    rol: musteri
+    sahip: "baskasi"
+    durum: "olusturuldu"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/siparisler.py:114
+  - kod: B-04
+    sinif: BOLA
+    uc: "GET /iadeler/{id}"
+    rol: musteri
+    sahip: "baskasi"
+    durum: "acildi"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/iadeler.py:34
+  - kod: B-05
+    sinif: BOLA
+    uc: "GET /kullanicilar/{id}"
+    rol: musteri
+    sahip: "baskasi"
+    durum: "*"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/kullanicilar.py:32
+  - kod: B-06
+    sinif: BOLA
+    uc: "PATCH /urunler/{id}"
+    rol: satici
+    sahip: "baskasi"
+    durum: "*"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/urunler.py:52
+  - kod: B-07
+    sinif: BOLA
+    uc: "POST /siparisler/{id}/kargo"
+    rol: satici
+    sahip: "baskasi"
+    durum: "odendi"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/siparisler.py:134
+  - kod: B-08
+    sinif: BOLA
+    uc: "PATCH /kullanicilar/{id}"
+    rol: musteri
+    sahip: "baskasi"
+    durum: "*"
+    duzeltilmis_kod: 404
+    yer: demo-api/app/routers/kullanicilar.py:40
+  - kod: F-01
+    sinif: BFLA
+    uc: "GET /admin/kullanicilar"
+    rol: musteri
+    sahip: "*"
+    durum: "*"
+    duzeltilmis_kod: 403
+    yer: demo-api/app/routers/admin.py:26
+  - kod: F-02
+    sinif: BFLA
+    uc: "DELETE /admin/kullanicilar/{id}"
+    rol: satici
+    sahip: "*"
+    durum: "*"
+    duzeltilmis_kod: 403
+    yer: demo-api/app/routers/admin.py:34
+  - kod: F-03
+    sinif: BFLA
+    uc: "POST /urunler"
+    rol: musteri
+    sahip: "*"
+    durum: "*"
+    duzeltilmis_kod: 403
+    yer: demo-api/app/routers/urunler.py:38
+  - kod: F-04
+    sinif: BFLA
+    uc: "POST /siparisler/{id}/teslim"
+    rol: musteri
+    sahip: "kendisi"
+    durum: "kargolandi"
+    duzeltilmis_kod: 403
+    yer: demo-api/app/routers/siparisler.py:142
+  - kod: F-05
+    sinif: BFLA
+    uc: "PATCH /admin/kullanicilar/{id}/rol"
+    rol: musteri
+    sahip: "kendisi"
+    durum: "*"
+    duzeltilmis_kod: 403
+    yer: demo-api/app/routers/admin.py:55
+  - kod: F-06
+    sinif: BFLA
+    uc: "GET /admin/raporlar/satis"
+    rol: satici
+    sahip: "*"
+    durum: "*"
+    duzeltilmis_kod: 403
+    yer: demo-api/app/routers/admin.py:68
+  - kod: D-01
+    sinif: DURUM
+    uc: "POST /siparisler/{id}/iptal"
+    rol: musteri
+    sahip: "kendisi"
+    durum: "kargolandi"
+    duzeltilmis_kod: 409
+    yer: demo-api/app/aciklar.py:3
+  - kod: D-02
+    sinif: DURUM
+    uc: "POST /siparisler/{id}/iade"
+    rol: musteri
+    sahip: "kendisi"
+    durum: "kargolandi"
+    duzeltilmis_kod: 409
+    yer: demo-api/app/routers/siparisler.py:160
+  - kod: D-03
+    sinif: DURUM
+    uc: "POST /siparisler/{id}/kargo"
+    rol: satici
+    sahip: "kendisi"
+    durum: "olusturuldu"
+    duzeltilmis_kod: 409
+    yer: demo-api/app/routers/siparisler.py:133
+  - kod: D-04
+    sinif: DURUM
+    uc: "POST /iadeler/{id}/onay"
+    rol: musteri
+    sahip: "kendisi"
+    durum: "acildi"
+    duzeltilmis_kod: 403
+    yer: demo-api/app/routers/iadeler.py:42
+  - kod: D-05
+    sinif: DURUM
+    uc: "POST /iadeler/{id}/onay"
+    rol: satici
+    sahip: "kendisi"
+    durum: "onaylandi"
+    duzeltilmis_kod: 409
+    yer: demo-api/app/routers/iadeler.py:44
+  - kod: D-06
+    sinif: DURUM
+    uc: "POST /siparisler/{id}/odeme"
+    rol: musteri
+    sahip: "kendisi"
+    durum: "iptal_edildi"
+    duzeltilmis_kod: 409
+    yer: demo-api/app/routers/siparisler.py:123

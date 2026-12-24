@@ -9,10 +9,11 @@ from pathlib import Path
 import jsonschema
 import pytest
 
+from radde.bulgu import parmak_izi, risk_hesapla, siniflandir
 from radde.kural import yukle
 
 KOK = Path(__file__).resolve().parents[1]
-SEMA = json.loads((KOK / "docs" / "rapor.schema.json").read_text(encoding="utf-8"))
+SEMA = json.loads((KOK / "radde" / "rapor.schema.json").read_text(encoding="utf-8"))
 ORNEK_YOLU = KOK / "ornekler" / "rapor-ornek.json"
 ORNEK = json.loads(ORNEK_YOLU.read_text(encoding="utf-8"))
 KURALLAR = yukle(KOK / "ornekler" / "kurallar" / "siparis.yaml")
@@ -23,14 +24,8 @@ def karar(izinli: bool) -> str:
 
 
 def sinif(kural: str, rol: str, sahip: str) -> str:
-    """K-04 / T26 sınıf önceliği: BFLA -> BOLA -> DURUM."""
-    k = KURALLAR.kural(kural)
-    durumlar = KURALLAR.kaynaklar[k.kaynak]
-    if not any(k.izinli_mi(rol, s, d) for s in ("kendisi", "baskasi") for d in durumlar):
-        return "BFLA"
-    if sahip == "baskasi" and not any(k.izinli_mi(rol, "baskasi", d) for d in durumlar):
-        return "BOLA"
-    return "DURUM"
+    """K-04 sınıf önceliği; motorun kullandığı fonksiyonun kendisi (radde/bulgu.py, T26)."""
+    return siniflandir(KURALLAR, KURALLAR.kural(kural), rol, sahip)
 
 
 def test_sema_gecerli():
@@ -114,8 +109,9 @@ def test_her_ihlal_bir_bulgu():
 
 @pytest.mark.parametrize("bulgu", ORNEK["bulgular"], ids=lambda b: b["parmak_izi"])
 def test_bulgu_k04_kurallarina_uyuyor(bulgu):
-    assert bulgu["parmak_izi"] == f"{bulgu['kural']}/{bulgu['rol']}/{bulgu['sahip']}/{bulgu['durum']}"
+    assert bulgu["parmak_izi"] == parmak_izi(bulgu["kural"], bulgu["rol"], bulgu["sahip"], bulgu["durum"])
     assert bulgu["sinif"] == sinif(bulgu["kural"], bulgu["rol"], bulgu["sahip"])
+    assert bulgu["risk"] == risk_hesapla(KURALLAR.kural(bulgu["kural"]), bulgu["kanit"]["yanit"].get("govde"))
     assert bulgu["en_kisa_yol"][-1].get("ihlal") is True
     kullanicilar = ORNEK["tarama"]["kullanicilar"]
     assert kullanicilar[bulgu["kanit"]["istek"]["kullanici"]] == bulgu["rol"]

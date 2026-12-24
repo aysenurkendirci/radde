@@ -1,0 +1,231 @@
+# Üretildi: radde kesif --hedef ornekler/hedef-demo.yaml (demo API açıklı modda).
+# Taslaktır: 'izinli' hücreleri gözden geçir, doğru olanları kural dosyasına dönüştür.
+aciklama: 'Radde keşif taslağı: uçların her rolle denenmesinden çıkarıldı. Düzeltip
+  kural dosyasına dönüştür.'
+uclar:
+- uc: GET /saglik
+  guvenlik: []
+  yuksek_riskli: true
+  roller:
+    musteri:
+      karar: izinli
+      kod: 200
+    satici:
+      karar: izinli
+      kod: 200
+    admin:
+      karar: izinli
+      kod: 200
+- uc: POST /auth/giris
+  guvenlik: []
+  yuksek_riskli: true
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /kullanicilar/{id}
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller:
+    musteri:
+      karar: izinli
+      kod: 200
+    satici:
+      karar: izinli
+      kod: 200
+    admin:
+      karar: izinli
+      kod: 200
+- uc: PATCH /kullanicilar/{id}
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /urunler
+  guvenlik: []
+  yuksek_riskli: true
+  roller:
+    musteri:
+      karar: izinli
+      kod: 200
+    satici:
+      karar: izinli
+      kod: 200
+    admin:
+      karar: izinli
+      kod: 200
+- uc: POST /urunler
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /urunler/{id}
+  guvenlik: []
+  yuksek_riskli: true
+  roller:
+    musteri:
+      karar: izinli
+      kod: 200
+    satici:
+      karar: izinli
+      kod: 200
+    admin:
+      karar: izinli
+      kod: 200
+- uc: PATCH /urunler/{id}
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /siparisler
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller:
+    musteri:
+      karar: izinli
+      kod: 200
+    satici:
+      karar: yasak
+      kod: 403
+    admin:
+      karar: yasak
+      kod: 403
+- uc: POST /siparisler
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /siparisler/{id}
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller:
+    musteri:
+      karar: yasak
+      kod: 404
+    satici:
+      karar: yasak
+      kod: 404
+    admin:
+      karar: yasak
+      kod: 404
+- uc: GET /siparisler/{id}/fatura
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller:
+    musteri:
+      karar: yasak
+      kod: 404
+    satici:
+      karar: yasak
+      kod: 404
+    admin:
+      karar: yasak
+      kod: 404
+- uc: PATCH /siparisler/{id}/adres
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: POST /siparisler/{id}/odeme
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: POST /siparisler/{id}/kargo
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: POST /siparisler/{id}/teslim
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: POST /siparisler/{id}/iptal
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: POST /siparisler/{id}/iade
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /iadeler/{id}
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller:
+    musteri:
+      karar: yasak
+      kod: 404
+    satici:
+      karar: yasak
+      kod: 404
+    admin:
+      karar: yasak
+      kod: 404
+- uc: POST /iadeler/{id}/onay
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: POST /iadeler/{id}/red
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: false
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /admin/kullanicilar
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: true
+  roller:
+    musteri:
+      karar: izinli
+      kod: 200
+    satici:
+      karar: izinli
+      kod: 200
+    admin:
+      karar: izinli
+      kod: 200
+- uc: DELETE /admin/kullanicilar/{id}
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: true
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: PATCH /admin/kullanicilar/{id}/rol
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: true
+  roller: {}
+  denenmedi: güvenli olmayan metot (--tum-metotlar ile denenir)
+- uc: GET /admin/raporlar/satis
+  guvenlik:
+  - HTTPBearer
+  yuksek_riskli: true
+  roller:
+    musteri:
+      karar: yasak
+      kod: 403
+    satici:
+      karar: izinli
+      kod: 200
+    admin:
+      karar: izinli
+      kod: 200

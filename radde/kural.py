@@ -16,17 +16,27 @@ Bir kural dosyası üç bölümden oluşur:
 
 Bir istek, ``izin`` altındaki koşullardan **en az biri** sağlanıyorsa izinlidir; hiçbiri
 sağlanmıyorsa yasaktır (varsayılan ret).
+
+Motorun kaynağı API üzerinden hazırlayabilmesi için isteğe bağlı alanlar (T18, docs/sozlesmeler.md):
+kaynakta ``sahipler``, ``olustur``, ``oku``, ``gecisler``; kuralda ``uc``, ``govde``, ``basari``, ``risk``.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import re
+from collections import deque
+from collections.abc import Iterable
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 import yaml
 
 SAHIPLIKLER = ("kendisi", "baskasi", "herhangi")
+RISKLER = ("yuksek", "orta", "dusuk")
+_UC = re.compile(r"^(GET|POST|PUT|PATCH|DELETE) /\S*$")
+_KURAL_ALANLARI = {"kaynak", "islem", "izin", "uc", "govde", "basari", "risk"}
+_KAYNAK_ALANLARI = {"durumlar", "sahipler", "olustur", "oku", "gecisler"}
 
 
 class KuralHatasi(ValueError):
@@ -48,10 +58,22 @@ class Kosul:
 
 
 @dataclass(frozen=True)
+class Basari:
+    """İşlemin gerçekleştiğinin işareti: yeniden okumada ``durum`` ya da yanıt ``kodlar``ı."""
+
+    durum: str | None = None
+    kodlar: tuple[int, ...] | None = None
+
+
+@dataclass(frozen=True)
 class Kural:
     kaynak: str
     islem: str
     kosullar: tuple[Kosul, ...]
+    uc: str | None = None
+    govde: dict | None = None
+    basari: Basari | None = None
+    risk: str | None = None
 
     @property
     def ad(self) -> str:
@@ -62,10 +84,54 @@ class Kural:
 
 
 @dataclass(frozen=True)
+class Once:
+    """Kaynak oluşturulmadan önce hazırlanacak üst kaynak (ör. iade için teslim edilmiş sipariş)."""
+
+    kaynak: str
+    durum: str
+    parametre: str  # üst kaynağın id'sinin yoldaki adı
+
+
+@dataclass(frozen=True)
+class Olustur:
+    uc: str
+    rol: str
+    id: str  # yanıtta kaynak id'sinin JSON yolu
+    govde: dict | None = None
+    once: Once | None = None
+
+
+@dataclass(frozen=True)
+class Oku:
+    uc: str
+    rol: str
+    durum_alani: str
+
+
+@dataclass(frozen=True)
+class Gecis:
+    hedef: str
+    onceki: str
+    uc: str
+    rol: str
+    sahip: str = "herhangi"
+
+
+@dataclass(frozen=True)
+class KaynakTanimi:
+    durumlar: tuple[str, ...]
+    sahipler: dict[str, str] = field(default_factory=dict)  # rol -> sahip id'sinin JSON yolu
+    olustur: Olustur | None = None
+    oku: Oku | None = None
+    gecisler: dict[str, Gecis] = field(default_factory=dict)  # hedef durum -> geçiş
+
+
+@dataclass(frozen=True)
 class KuralSeti:
     roller: tuple[str, ...]
     kaynaklar: dict[str, tuple[str, ...]]  # kaynak -> durumlar (sıralı)
     kurallar: tuple[Kural, ...]
+    tanimlar: dict[str, KaynakTanimi] = field(default_factory=dict)
 
     def kural(self, ad: str) -> Kural:
         for k in self.kurallar:
@@ -114,6 +180,183 @@ def _kosul(ham: Any, roller: set[str], durumlar: set[str], yer: str) -> Kosul:
     )
 
 
+def _uc(deger: Any, yer: str) -> str:
+    if not isinstance(deger, str) or not _UC.match(deger.strip()):
+        raise KuralHatasi(f'{yer}: uç "METOT /yol" biçiminde olmalı, ör. "POST /siparisler/{{id}}/iptal"')
+    return deger.strip()
+
+
+def _json_yolu(deger: Any, yer: str) -> str:
+    if not isinstance(deger, str) or not deger.startswith("$"):
+        raise KuralHatasi(f'{yer}: yanıttaki JSON yolu olmalı, ör. "$.id"')
+    return deger
+
+
+def _rol(deger: Any, roller: set[str], yer: str) -> str:
+    if deger not in roller:
+        raise KuralHatasi(f"{yer}: tanımsız rol '{deger}'")
+    return deger
+
+
+def _sozluk(deger: Any, izinli: set[str], zorunlu: Iterable[str], yer: str) -> dict:
+    if not isinstance(deger, dict):
+        raise KuralHatasi(f"{yer}: bir sözlük olmalı")
+    bilinmeyen = set(deger) - izinli
+    if bilinmeyen:
+        raise KuralHatasi(f"{yer}: bilinmeyen alan(lar): {', '.join(sorted(bilinmeyen))}")
+    for alan in zorunlu:
+        if alan not in deger:
+            raise KuralHatasi(f"{yer}: '{alan}' zorunlu")
+    return deger
+
+
+def _govde(deger: Any, yer: str) -> dict | None:
+    if deger is not None and not isinstance(deger, dict):
+        raise KuralHatasi(f"{yer}: 'govde' bir sözlük olmalı")
+    return deger
+
+
+def _kaynak_tanimi(
+    ad: str, ham: dict, roller: set[str], durum_listeleri: dict[str, tuple[str, ...]]
+) -> KaynakTanimi:
+    yer = f"kaynaklar.{ad}"
+    durumlar = durum_listeleri[ad]
+
+    sahipler: dict[str, str] = {}
+    if "sahipler" in ham:
+        if not isinstance(ham["sahipler"], dict):
+            raise KuralHatasi(f"{yer}.sahipler: rol -> JSON yolu sözlüğü olmalı")
+        for rol, yol in ham["sahipler"].items():
+            sahipler[_rol(rol, roller, f"{yer}.sahipler")] = _json_yolu(yol, f"{yer}.sahipler.{rol}")
+
+    olustur = None
+    if "olustur" in ham:
+        o = _sozluk(
+            ham["olustur"], {"uc", "rol", "id", "govde", "once"}, ("uc", "rol", "id"), f"{yer}.olustur"
+        )
+        once = None
+        if "once" in o:
+            oy = f"{yer}.olustur.once"
+            on = _sozluk(o["once"], {"kaynak", "durum", "parametre"}, ("kaynak", "durum", "parametre"), oy)
+            if on["kaynak"] not in durum_listeleri or on["kaynak"] == ad:
+                raise KuralHatasi(f"{oy}: tanımsız ya da kendisi olan kaynak '{on['kaynak']}'")
+            if on["durum"] not in durum_listeleri[on["kaynak"]]:
+                raise KuralHatasi(f"{oy}: '{on['kaynak']}' kaynağında tanımsız durum '{on['durum']}'")
+            if f"{{{on['parametre']}}}" not in str(o["uc"]):
+                raise KuralHatasi(f"{oy}: '{{{on['parametre']}}}' olustur.uc içinde geçmeli")
+            once = Once(kaynak=on["kaynak"], durum=on["durum"], parametre=on["parametre"])
+        olustur = Olustur(
+            uc=_uc(o["uc"], f"{yer}.olustur"),
+            rol=_rol(o["rol"], roller, f"{yer}.olustur"),
+            id=_json_yolu(o["id"], f"{yer}.olustur.id"),
+            govde=_govde(o.get("govde"), f"{yer}.olustur"),
+            once=once,
+        )
+
+    oku = None
+    if "oku" in ham:
+        o = _sozluk(ham["oku"], {"uc", "rol", "durum_alani"}, ("uc", "rol", "durum_alani"), f"{yer}.oku")
+        oku = Oku(
+            uc=_uc(o["uc"], f"{yer}.oku"),
+            rol=_rol(o["rol"], roller, f"{yer}.oku"),
+            durum_alani=_json_yolu(o["durum_alani"], f"{yer}.oku.durum_alani"),
+        )
+
+    gecisler: dict[str, Gecis] = {}
+    if "gecisler" in ham:
+        if not isinstance(ham["gecisler"], dict):
+            raise KuralHatasi(f"{yer}.gecisler: hedef durum -> geçiş sözlüğü olmalı")
+        for hedef, g in ham["gecisler"].items():
+            gy = f"{yer}.gecisler.{hedef}"
+            g = _sozluk(g, {"onceki", "uc", "rol", "sahip"}, ("onceki", "uc", "rol"), gy)
+            if hedef not in durumlar:
+                raise KuralHatasi(f"{gy}: kaynakta tanımsız durum '{hedef}'")
+            if g["onceki"] not in durumlar:
+                raise KuralHatasi(f"{gy}: kaynakta tanımsız durum '{g['onceki']}'")
+            sahip = g.get("sahip", "herhangi")
+            if sahip not in SAHIPLIKLER:
+                raise KuralHatasi(f"{gy}: 'sahip' şunlardan biri olmalı: {', '.join(SAHIPLIKLER)}")
+            if sahip != "herhangi" and sahipler and g["rol"] not in sahipler:
+                raise KuralHatasi(
+                    f"{gy}: '{g['rol']}' rolünün bu kaynakta sahipliği yok; 'sahip' yazılmamalı"
+                )
+            gecisler[hedef] = Gecis(
+                hedef=hedef,
+                onceki=g["onceki"],
+                uc=_uc(g["uc"], gy),
+                rol=_rol(g["rol"], roller, gy),
+                sahip=sahip,
+            )
+        # Her durum başlangıç durumundan (ilk durum) geçişlerle ulaşılabilir olmalı.
+        ulasilan = {durumlar[0]}
+        kuyruk = deque([durumlar[0]])
+        while kuyruk:
+            d = kuyruk.popleft()
+            for g in gecisler.values():
+                if g.onceki == d and g.hedef not in ulasilan:
+                    ulasilan.add(g.hedef)
+                    kuyruk.append(g.hedef)
+        ulasilamayan = [d for d in durumlar if d not in ulasilan]
+        if ulasilamayan:
+            eksik = ", ".join(ulasilamayan)
+            raise KuralHatasi(f"{yer}.gecisler: '{durumlar[0]}' durumundan ulaşılamayan durum(lar): {eksik}")
+
+    return KaynakTanimi(durumlar=durumlar, sahipler=sahipler, olustur=olustur, oku=oku, gecisler=gecisler)
+
+
+def _basari(ham: Any, yer: str) -> Basari:
+    b = _sozluk(ham, {"durum", "kod"}, (), f"{yer} basari")
+    if ("durum" in b) == ("kod" in b):
+        raise KuralHatasi(f"{yer} basari: 'durum' ya da 'kod' alanlarından tam olarak biri olmalı")
+    if "durum" in b:
+        if not isinstance(b["durum"], str) or not b["durum"]:
+            raise KuralHatasi(f"{yer} basari: 'durum' bir durum adı olmalı")
+        return Basari(durum=b["durum"])
+    kodlar = b["kod"] if isinstance(b["kod"], list) else [b["kod"]]
+    if not kodlar or not all(
+        isinstance(k, int) and not isinstance(k, bool) and 100 <= k <= 599 for k in kodlar
+    ):
+        raise KuralHatasi(f"{yer} basari: 'kod' HTTP yanıt kodu ya da listesi olmalı")
+    return Basari(kodlar=tuple(kodlar))
+
+
+def _sahiplik_tanimli_mi(tanim: KaynakTanimi, kosullar: tuple[Kosul, ...], yer: str) -> None:
+    """``sahipler`` tanımlıysa, listede olmayan rol için ``sahip: kendisi/baskasi`` yazılamaz
+    (docs/sozlesmeler.md, "Sahipliği olmayan roller")."""
+    if not tanim.sahipler:
+        return
+    for i, k in enumerate(kosullar, start=1):
+        if k.sahip == "herhangi":
+            continue
+        sahipsiz = sorted(k.roller - set(tanim.sahipler))
+        if sahipsiz:
+            raise KuralHatasi(
+                f"{yer} izin[{i}]: '{', '.join(sahipsiz)}' rolünün bu kaynakta sahipliği yok "
+                f"('sahipler'de değil); 'sahip' yazılmamalı"
+            )
+
+
+def tum_uclar(ks: KuralSeti) -> list[tuple[str, str]]:
+    """Kural setindeki tüm uçlar: (yer, uç)."""
+    uclar: list[tuple[str, str]] = []
+    for ad, t in ks.tanimlar.items():
+        if t.olustur:
+            uclar.append((f"kaynaklar.{ad}.olustur", t.olustur.uc))
+        if t.oku:
+            uclar.append((f"kaynaklar.{ad}.oku", t.oku.uc))
+        uclar += [(f"kaynaklar.{ad}.gecisler.{h}", g.uc) for h, g in t.gecisler.items()]
+    uclar += [(k.ad, k.uc) for k in ks.kurallar if k.uc]
+    return uclar
+
+
+def eksik_uclar(ks: KuralSeti, sema_uclari: Iterable[str]) -> list[str]:
+    """Kural setinde olup OpenAPI şemasında bulunmayan uçlar (parametre adlarından bağımsız)."""
+    from radde.openapi import kalip
+
+    var = {kalip(u) for u in sema_uclari}
+    return [f"{yer}: {uc}" for yer, uc in tum_uclar(ks) if kalip(uc) not in var]
+
+
 def ayristir(veri: Any) -> KuralSeti:
     """YAML'dan okunmuş veriyi doğrulayıp ``KuralSeti``ne çevirir."""
     if not isinstance(veri, dict):
@@ -130,7 +373,13 @@ def ayristir(veri: Any) -> KuralSeti:
     for ad, tanim in veri["kaynaklar"].items():
         if not isinstance(tanim, dict) or "durumlar" not in tanim:
             raise KuralHatasi(f"kaynaklar.{ad}: 'durumlar' listesi zorunlu")
+        bilinmeyen = set(tanim) - _KAYNAK_ALANLARI
+        if bilinmeyen:
+            raise KuralHatasi(f"kaynaklar.{ad}: bilinmeyen alan(lar): {', '.join(sorted(bilinmeyen))}")
         kaynaklar[ad] = tuple(_liste(tanim["durumlar"], "durumlar", f"kaynaklar.{ad}"))
+    tanimlar = {
+        ad: _kaynak_tanimi(ad, tanim, set(roller), kaynaklar) for ad, tanim in veri["kaynaklar"].items()
+    }
 
     if not isinstance(veri["kurallar"], list) or not veri["kurallar"]:
         raise KuralHatasi("'kurallar' boş olmayan bir liste olmalı")
@@ -143,6 +392,9 @@ def ayristir(veri: Any) -> KuralSeti:
         for alan in ("kaynak", "islem", "izin"):
             if alan not in ham:
                 raise KuralHatasi(f"{yer}: '{alan}' zorunlu")
+        bilinmeyen = set(ham) - _KURAL_ALANLARI
+        if bilinmeyen:
+            raise KuralHatasi(f"{yer}: bilinmeyen alan(lar): {', '.join(sorted(bilinmeyen))}")
         kaynak = ham["kaynak"]
         if kaynak not in kaynaklar:
             raise KuralHatasi(f"{yer}: tanımsız kaynak '{kaynak}'")
@@ -161,9 +413,23 @@ def ayristir(veri: Any) -> KuralSeti:
             _kosul(k, set(roller), set(kaynaklar[kaynak]), f"{yer} izin[{j}]")
             for j, k in enumerate(ham_kosullar, start=1)
         )
-        kurallar.append(Kural(kaynak=kaynak, islem=str(ham["islem"]), kosullar=kosullar))
+        _sahiplik_tanimli_mi(tanimlar[kaynak], kosullar, yer)
+        risk = ham.get("risk")
+        if risk is not None and risk not in RISKLER:
+            raise KuralHatasi(f"{yer}: 'risk' şunlardan biri olmalı: {', '.join(RISKLER)}")
+        kurallar.append(
+            Kural(
+                kaynak=kaynak,
+                islem=str(ham["islem"]),
+                kosullar=kosullar,
+                uc=_uc(ham["uc"], yer) if "uc" in ham else None,
+                govde=_govde(ham.get("govde"), yer),
+                basari=_basari(ham["basari"], yer) if "basari" in ham else None,
+                risk=risk,
+            )
+        )
 
-    return KuralSeti(roller=tuple(roller), kaynaklar=kaynaklar, kurallar=tuple(kurallar))
+    return KuralSeti(roller=tuple(roller), kaynaklar=kaynaklar, kurallar=tuple(kurallar), tanimlar=tanimlar)
 
 
 def yukle(yol: str | Path) -> KuralSeti:

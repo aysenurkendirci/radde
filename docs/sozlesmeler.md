@@ -84,7 +84,7 @@ Doğrulama isteği kaynağın `oku` tanımındaki rolle yapılır (demo API'de `
 
 ## 2. Rapor biçimi (`rapor.json`)
 
-`radde tara` tek bir JSON dosyası üretir. Şema: [rapor.schema.json](rapor.schema.json). Örnek: [`ornekler/rapor-ornek.json`](../ornekler/rapor-ornek.json). Panel bu örnekle geliştirilir; `tests/test_sozlesmeler.py` örneğin şemaya ve kural dosyasına uyduğunu her CI çalışmasında denetler.
+`radde tara` tek bir JSON dosyası üretir. Şema: [`radde/rapor.schema.json`](../radde/rapor.schema.json) (motorla birlikte kurulur; `radde.rapor.dogrula()` kullanır). Örnek: [`ornekler/rapor-ornek.json`](../ornekler/rapor-ornek.json). Panel bu örnekle geliştirilir; `tests/test_sozlesmeler.py` örneğin şemaya ve kural dosyasına uyduğunu her CI çalışmasında denetler.
 
 ```text
 {
@@ -102,7 +102,7 @@ Doğrulama isteği kaynağın `oku` tanımındaki rolle yapılır (demo API'de `
 | Alan | Değerler |
 |---|---|
 | `harita[].beklenen`, `gercek` | `izinli`, `yasak`; `gercek` denenemediyse `null` |
-| `harita[].sonuc` | `uyumlu`, `ihlal`, `denenemedi` (kaynak o aşamaya getirilemedi) |
+| `harita[].sonuc` | `uyumlu`; `ihlal` (kural yasak, API izin verdi: bulgu); `kisitli` (kural izinli, API reddetti: güvenlik bulgusu değil, kural ya da API hatası); `belirsiz` (yanıt karşılaştırması karar veremedi, ör. gövde yapısı izinli yanıttan farklı; nedeni `aciklama`'da); `denenemedi` (kaynak o aşamaya getirilemedi; nedeni `aciklama`'da) |
 | `bulgular[].parmak_izi` | `<kaynak>.<islem>/<rol>/<sahip>/<durum>` (K-04) |
 | `bulgular[].sinif` | `BOLA`, `BFLA`, `DURUM`; öncelik BFLA → BOLA → DURUM (K-04) |
 | `bulgular[].risk` | `yuksek`, `orta`, `dusuk` |

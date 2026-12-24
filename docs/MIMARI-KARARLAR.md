@@ -56,3 +56,10 @@ Karar:
 - **Kanıtta gizli bilgi**: token raporda hiç yer almaz, yerine `$TOKEN_<KULLANICI>` yazılır (ör. `$TOKEN_MUSTERI2`). Yeniden üretme komutları da aynı değişkenleri ve hedef için `$HEDEF` kullanır.
 - **Uç ve kullanıcı adları**: T03'teki taslak esastır (`/siparisler/{id}/iptal`, seed kullanıcıları `musteri1`, `musteri2`, `satici1`, `satici2`, `admin1`, `admin2`; her rolde iki kullanıcı, sahiplik testi için gerekli). Uç listesi `docs/demo-api.md`'de kesinleşince örnekler ona göre güncellenir.
 Sonuç: Bulgu kimliği taramalar arasında değişmez; sürüm farkı ve yok sayma ek eşleştirme gerektirmez. Parmak izi uzun olduğundan panelde tek satıra sığmayabilir, kırılarak gösterilir.
+
+## K-05: Demo API yanıt kodları ve kontrol sırası
+
+Tarih: 2026-12-24 · Durum: Kabul (PR onayıyla)
+Bağlam: Radde bir isteğin izinli olup olmadığını yanıt kodu ve yeniden okumayla anlar. Demo API'nin yasak istekleri tutarlı kodlarla reddetmesi gerekiyordu (T06).
+Karar: Kontrol sırası kimlik → rol → sahiplik → durum. Kimliksiz `401`; rol işlemi hiçbir koşulda yapamıyorsa `403`; kaynak yoksa ya da başkasına aitse `404` (varlığı sızdırılmaz); durum izin vermiyorsa `409`; gövde geçersizse `422`. Kurallar `demo-api/app/durum.py`'de tek tabloda.
+Sonuç: Başkasının kaydına erişim (BOLA) ile yanlış aşama (DURUM) yanıt kodundan da ayırt edilebilir; ancak Radde kararı yalnızca koda değil yeniden okumaya dayandırır, çünkü gerçek API'ler bu ayrımı yapmayabilir.

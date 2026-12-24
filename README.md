@@ -81,8 +81,6 @@ Haritayı iki parça tamamlar:
 
 ## Hızlı başlangıç
 
-> Şu an motorun ilk iskeleti var: kural dosyasını doğrulayıp **beklenen** haritayı çıkarıyor. API'ye istek atan kısım yol haritasındaki M2'de geliyor.
-
 ```bash
 git clone <repo-adresi> radde && cd radde
 python -m venv .venv
@@ -91,7 +89,17 @@ pip install -e ".[dev]"
 
 radde dogrula ornekler/kurallar/siparis.yaml
 radde harita  ornekler/kurallar/siparis.yaml --rol musteri
+radde yoksay  siparis.iptal/musteri/baskasi/kargolandi --gerekce "..."   # yanlış alarmı yok say
 pytest
+```
+
+Demo API'yi tarama (`.env`'de ortak veritabanı adresi ve parolalar; bkz. [demo-api](demo-api/)):
+
+```bash
+RADDE_DEMO_MOD=acikli docker compose up --build -d
+set -a; . ./.env; set +a
+radde tara  --hedef ornekler/hedef-demo.yaml --kurallar ornekler/kurallar/siparis.yaml --cikti raporlar/
+radde kesif --hedef ornekler/hedef-demo.yaml --cikti raporlar/yetki-matrisi-taslak.yaml
 ```
 
 ## Repo yapısı

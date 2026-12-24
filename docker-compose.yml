@@ -1,0 +1,15 @@
+# Demo API'yi yerelde çalıştırır. Yalnızca bu makineden erişilir (127.0.0.1).
+# Veritabanı ekibin ortak PostgreSQL sunucusudur (Neon); adres ve kendi şeman .env'de.
+#   cp .env.example .env    # RADDE_DB_URL, RADDE_DB_SEMA, parolalar ve anahtar
+#   docker compose up --build
+#   RADDE_DEMO_MOD=acikli docker compose up --build    # 20 açık açık
+services:
+  demo-api:
+    build: ./demo-api
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    environment:
+      RADDE_DEMO: "1"
+      RADDE_DEMO_MOD: ${RADDE_DEMO_MOD:-duzeltilmis}
+      RADDE_DEMO_ACIKLAR: ${RADDE_DEMO_ACIKLAR:-}

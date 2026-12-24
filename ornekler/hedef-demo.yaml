@@ -1,0 +1,51 @@
+# Demo API hedefi (docs/demo-api.md). Parolalar ortam değişkenlerinden okunur (.env.example).
+hedef:
+  adres: http://localhost:8000
+  openapi: /openapi.json
+  izinli_hostlar: [localhost, 127.0.0.1, demo-api]
+  saniyede_istek: 10
+  sifirla: "POST /test/sifirla"
+
+kullanicilar:
+  musteri1:
+    rol: musteri
+    giris:
+      uc: "POST /auth/giris"
+      govde: { kullanici: musteri1, parola: "${MUSTERI1_PAROLA}" }
+      token: "$.token"
+      kimlik: "$.kullanici_id"   # kullanıcının id'si; sahiplik eşleştirmesi için
+  musteri2:
+    rol: musteri
+    giris:
+      uc: "POST /auth/giris"
+      govde: { kullanici: musteri2, parola: "${MUSTERI2_PAROLA}" }
+      token: "$.token"
+      kimlik: "$.kullanici_id"   # kullanıcının id'si; sahiplik eşleştirmesi için
+  satici1:
+    rol: satici
+    giris:
+      uc: "POST /auth/giris"
+      govde: { kullanici: satici1, parola: "${SATICI1_PAROLA}" }
+      token: "$.token"
+      kimlik: "$.kullanici_id"   # kullanıcının id'si; sahiplik eşleştirmesi için
+  satici2:
+    rol: satici
+    giris:
+      uc: "POST /auth/giris"
+      govde: { kullanici: satici2, parola: "${SATICI2_PAROLA}" }
+      token: "$.token"
+      kimlik: "$.kullanici_id"   # kullanıcının id'si; sahiplik eşleştirmesi için
+  admin1:
+    rol: admin
+    giris:
+      uc: "POST /auth/giris"
+      govde: { kullanici: admin1, parola: "${ADMIN1_PAROLA}" }
+      token: "$.token"
+      kimlik: "$.kullanici_id"   # kullanıcının id'si; sahiplik eşleştirmesi için
+  admin2:
+    rol: admin
+    giris:
+      uc: "POST /auth/giris"
+      govde: { kullanici: admin2, parola: "${ADMIN2_PAROLA}" }
+      token: "$.token"
+      kimlik: "$.kullanici_id"   # kullanıcının id'si; sahiplik eşleştirmesi için

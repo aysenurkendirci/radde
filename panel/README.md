@@ -1,10 +1,21 @@
 # panel
 
-Radde Haritası web paneli (React). Motorun ürettiği JSON raporu okur ve gösterir:
+Radde web paneli (React + Vite + TypeScript + Tailwind). Motorun ürettiği `rapor.json`'u okur ve gösterir. **Sunucu gerekmez**: statik site olarak çalışır, rapor tarayıcıda okunur, hiçbir yere gönderilmez; fontlar da paketle gelir, dış istek yoktur.
 
-- İşlem × rol × aşama haritası (kural / gerçek / sonuç)
-- Bulgu ayrıntısı: ihlal sınıfı (BOLA, BFLA, DURUM), kanıt istek/yanıtı (token maskeli), en kısa ihlal yolu
-- Yanlış alarm olarak işaretleme
-- İki taramanın sürüm farkı
+```bash
+cd panel
+npm ci
+npm run dev        # http://localhost:5173
+npm run lint && npm test && npm run build   # CI'daki panel (build) işi
+```
 
-Plan: M5. CI, bu klasörde `package.json` oluştuğunda build'i kendiliğinden çalıştırmaya başlar.
+Rapor yükleme: sürükle-bırak, dosya seç, "Örnek raporu yükle" (`ornekler/rapor-ornek.json`) ya da adres parametresi `?rapor=raporlar/rapor.json` (dosya panelle aynı sunucuda olmalı).
+
+| Ekran | Kart | Adres |
+|---|---|---|
+| Rapor yükleme ve özet | T31 | `#/yukle` |
+| Radde Haritası | T32 | `#/harita` |
+| Bulgu ayrıntısı ve yanlış alarm | T33 | `#/bulgu?pi=<parmak-izi>` |
+| Sürüm farkı | T35 | `#/fark` |
+
+Tasarımlar: [tasarim/](tasarim/). Rapor biçimi: [docs/sozlesmeler.md](../docs/sozlesmeler.md).

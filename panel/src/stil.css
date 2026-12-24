@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zemin: 238 242 247;
+  --yuzey: 248 250 252;
+  --yuzey-alt: 230 236 243;
+  --yazi: 30 41 59;
+  --soluk: 71 85 105;
+  --cizgi: 203 213 225;
+  --birincil: 27 54 93;
+  --birincil-yazi: 255 255 255;
+  --birincil-kap: 220 232 245;
+  --vurgu: 36 91 150;
+  --hata: 186 26 26;
+  --hata-kap: 255 218 214;
+  --hata-kap-yazi: 147 0 10;
+  --iyi: 22 101 52;
+  --iyi-kap: 220 252 231;
+  --iyi-kap-yazi: 20 83 45;
+  --uyari: 133 77 14;
+  --uyari-kap: 254 243 199;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: 15 23 42;
+    --yuzey: 30 41 59;
+    --yuzey-alt: 38 51 72;
+    --yazi: 226 232 240;
+    --soluk: 203 213 225;
+    --cizgi: 71 85 105;
+    --birincil: 147 197 253;
+    --birincil-yazi: 15 35 66;
+    --birincil-kap: 30 58 95;
+    --vurgu: 125 211 252;
+    --hata: 255 180 171;
+    --hata-kap: 147 0 10;
+    --hata-kap-yazi: 255 218 214;
+    --iyi: 134 239 172;
+    --iyi-kap: 20 83 45;
+    --iyi-kap-yazi: 220 252 231;
+    --uyari: 253 230 138;
+    --uyari-kap: 113 63 18;
+    color-scheme: dark;
+  }
+}
+
+body {
+  @apply bg-zemin text-yazi font-govde antialiased;
+}

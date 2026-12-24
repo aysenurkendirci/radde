@@ -13,7 +13,8 @@ Radde'nin ölçüm hedefi olan küçük e-ticaret API'si. Kod `demo-api/` altın
 | `RADDE_DEMO` | `1` ise `/test/*` uçları çalışır | boş |
 | `RADDE_JWT_ANAHTARI` | Token imza anahtarı | **zorunlu** |
 | `<KULLANICI>_PAROLA` | Seed kullanıcılarının parolaları, örn. `MUSTERI1_PAROLA` | **zorunlu** |
-| `RADDE_DB_URL` | SQLAlchemy veritabanı adresi | `sqlite:///./demo.db` |
+| `RADDE_DB_URL` | Ortak PostgreSQL adresi (Neon), ör. `postgresql://...neon.tech/radde?sslmode=require` | **zorunlu** |
+| `RADDE_DB_SEMA` | Kendi şeman (ör. `yagmur`, `aysenur`); sıfırlama yalnızca bu şemayı siler | **zorunlu** |
 
 Parolalar ve anahtar yalnızca `.env` dosyasındadır; repoda `.env.example` örnek değerlerle durur.
 
@@ -71,7 +72,7 @@ Token, `Authorization: Bearer <token>` başlığıyla gönderilir. "Herkes" yaza
 | `POST /iadeler/{id}/onay` | – | ilgili satıcı veya admin; açan kişi değil; `acildi` iken | `200 Iade` (`onaylandi`) |
 | `POST /iadeler/{id}/red` | – | ilgili satıcı veya admin; açan kişi değil; `acildi` iken | `200 Iade` (`reddedildi`) |
 | `GET /admin/kullanicilar` | – | admin | `200 Kullanici[]` |
-| `DELETE /admin/kullanicilar/{id}` | – | admin | `204` |
+| `DELETE /admin/kullanicilar/{id}` | – | admin | `204`; siparişi, ürünü ya da iadesi olan kullanıcı silinemez: `409` |
 | `PATCH /admin/kullanicilar/{id}/rol` | `{rol}` | admin | `200 Kullanici` |
 | `GET /admin/raporlar/satis` | – | admin | `200 SatisRaporu` |
 | `POST /test/sifirla` | – | `RADDE_DEMO=1` iken herkes | `200`, veritabanı seed durumuna döner |

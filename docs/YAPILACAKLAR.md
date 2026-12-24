@@ -231,7 +231,7 @@ Teknoloji: Python 3.11, FastAPI, SQLAlchemy, SQLite (her test başında hızlı 
 
 - T03'teki ürün ve sipariş uçları.
 - Durum makinesi tek yerde tanımlanır (`app/durum.py`). Bir geçişin hangi durumdan hangi duruma ve kimin tarafından yapılabileceği bu dosyadan okunur. Düzeltilmiş sürümün doğruluğu bu dosyaya dayanır.
-- Geçersiz geçiş **409** döner. Yetkisiz kullanıcı **403**, başkasının kaynağı **404** döner. Bu karar `docs/MIMARI-KARARLAR.md`'ye K-04 olarak yazılır.
+- Geçersiz geçiş **409** döner. Yetkisiz kullanıcı **403**, başkasının kaynağı **404** döner. Bu karar `docs/MIMARI-KARARLAR.md`'ye K-05 olarak yazılır (K-04 bulgu adlandırma kararına verildi).
 
 **Kabul:** Tam akış (oluştur → öde → kargola → teslim) testle doğrulandı. Her geçersiz geçiş için bir test var.
 

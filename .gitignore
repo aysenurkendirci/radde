@@ -33,3 +33,6 @@ panel/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Panel derleme önbelleği
+panel/*.tsbuildinfo

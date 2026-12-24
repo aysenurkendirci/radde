@@ -1,0 +1,12 @@
+line-length = 110
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[lint.isort]
+known-first-party = ["app"]
+
+[lint.flake8-bugbear]
+# FastAPI bağımlılıkları parametre varsayılanında Depends(...) ile verilir.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Body"]

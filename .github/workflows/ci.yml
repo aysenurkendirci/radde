@@ -1,8 +1,8 @@
 name: CI
 
 on:
+  # Her PR'da çalışır: üst üste kurulu PR'ların (tabanı main olmayan) testleri de görünsün.
   pull_request:
-    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -29,7 +29,8 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Kurulum
-        run: pip install -e ".[dev]"
+        # demo-api bağımlılıkları: motorun demo API'ye karşı entegrasyon testleri (tests/entegrasyon)
+        run: pip install -e ".[dev]" -r demo-api/requirements.txt
       - name: Lint (ruff)
         run: ruff check .
       - name: Test (pytest)
@@ -37,11 +38,23 @@ jobs:
       - name: Örnek kurallar geçerli mi?
         run: |
           for f in ornekler/kurallar/*.yaml; do radde dogrula "$f"; done
+          # Kuraldaki her uç demo API şemasında olmalı
+          radde dogrula ornekler/kurallar/siparis.yaml --openapi tests/veri/demo-api-openapi.json
 
   # ---------- Demo API ----------
   demo-api:
     name: demo-api (pytest)
     runs-on: ubuntu-latest
+    # Ortak veritabanı PostgreSQL (Neon); testler hem SQLite'ta hem PostgreSQL'de koşar.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: radde
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - name: demo-api projesi var mı?
@@ -61,11 +74,19 @@ jobs:
         if: steps.check.outputs.exists == 'true'
         working-directory: demo-api
         run: |
-          pip install -r requirements.txt pytest
+          pip install -r requirements.txt pytest ruff
+          ruff check .
           set +e; pytest -q; code=$?
           # 5 = hiç test bulunamadı; iskelet aşamasında hata sayma
           if [ $code -eq 5 ]; then echo "Henüz test yok."; exit 0; fi
           exit $code
+      - name: Test (PostgreSQL, kişi başı şema)
+        if: steps.check.outputs.exists == 'true'
+        working-directory: demo-api
+        env:
+          RADDE_TEST_DB_URL: postgresql://postgres:ci@localhost:5432/radde
+          RADDE_TEST_DB_SEMA: ci
+        run: pytest -q
 
   # ---------- Panel ----------
   panel:
@@ -93,4 +114,6 @@ jobs:
         working-directory: panel
         run: |
           npm ci
+          npm run lint
+          npm test
           npm run build

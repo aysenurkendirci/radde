@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info: { title: Küçük, version: "1" }
+security:
+  - anahtar: []
+paths:
+  /kitaplar/{kitap_id}:
+    parameters:
+      - $ref: "#/components/parameters/KitapId"
+    get:
+      parameters:
+        - { name: alanlar, in: query, schema: { type: string } }
+      responses: { "200": { description: ok } }
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Kitap" }
+      responses: { "200": { description: ok } }
+  /saglik:
+    get:
+      security: []
+      responses: { "200": { description: ok } }
+components:
+  parameters:
+    KitapId: { name: kitap_id, in: path, required: true, schema: { type: integer } }
+  securitySchemes:
+    anahtar: { type: apiKey, in: header, name: X-Anahtar }
+  schemas:
+    Kitap:
+      type: object
+      properties:
+        ad: { type: string }
+        yazar: { $ref: "#/components/schemas/Yazar" }
+    Yazar:
+      type: object
+      properties:
+        ad: { type: string }
+        kitaplari: { type: array, items: { $ref: "#/components/schemas/Kitap" } }

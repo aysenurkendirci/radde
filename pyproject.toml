@@ -10,6 +10,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "PyYAML>=6.0",
+    "httpx>=0.27",
+    "jsonschema>=4.21",
 ]
 
 [project.optional-dependencies]
@@ -25,6 +27,9 @@ radde = "radde.cli:main"
 [tool.setuptools]
 packages = ["radde"]
 
+[tool.setuptools.package-data]
+radde = ["rapor.schema.json", "sablonlar/*"]
+
 [tool.ruff]
 line-length = 110
 target-version = "py311"
@@ -32,6 +37,10 @@ extend-exclude = ["panel", "demo-api"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# HTML/Markdown şablon satırları bölünürse okunmaz hale gelir.
+"radde/cikti.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
