@@ -291,6 +291,7 @@ def olc(
     yanlis_neden = Counter(neden(b) for b in bulgular["duzeltilmis"])
 
     r_bulunan = set(radde["bulunan"])
+    r_kural = set(radde["kuralla_bulunan"])
     kodlar = [a["kod"] for a in aciklar]
 
     def sinif_ozeti(kume: set[str]) -> dict[str, Any]:
@@ -336,6 +337,8 @@ def olc(
         "radde": {
             "bulunan": sorted(r_bulunan),
             "recall": radde["recall"],
+            "kuralla_bulunan": sorted(r_kural),
+            "recall_yalniz_kural": radde["recall_yalniz_kural"],
             "precision": radde["precision"],
             "sinif": sinif_ozeti(r_bulunan),
         },
@@ -345,6 +348,7 @@ def olc(
             "yalniz_radde": sorted(r_bulunan - bulunan),
             "hicbiri": sorted(set(kodlar) - bulunan - r_bulunan),
             "birlesim_recall": _oran(len(bulunan | r_bulunan), len(kodlar)),
+            "birlesim_recall_yalniz_kural": _oran(len(bulunan | r_kural), len(kodlar)),
         },
         "acik_bulgulari": {
             k: sorted(
@@ -391,6 +395,23 @@ def _yuzde(x: float | None) -> str:
     return "—" if x is None else f"%{x * 100:.0f}"
 
 
+def _radde_dayanagi(r: Mapping[str, Any], h: Mapping[str, Any], k: Mapping[str, Any]) -> str:
+    """Radde sayısının dayanağı: Deney 1'deki kural + keşif toplamı mı, yalnız kural mı (Hadrian kural dosyası kullanmıyor)."""
+    metin = (
+        "Radde sütunundaki bulunan açık ve sınıf satırları Deney 1'deki kural + keşif toplamı; Hadrian kural dosyası "
+        "olmadan çalıştığı için yalnız kural dosyasıyla bulunanlar da ayrıca verildi. Karşılaştırmalar kural + keşif "
+        "toplamıyla yapıldı."
+    )
+    kesif = [a for a in r["bulunan"] if a not in set(r["kuralla_bulunan"])]
+    if not kesif:
+        return metin
+    if set(kesif) <= set(h["bulunan"]):
+        son = f"Hadrian bunları da buluyor, bu yüzden yalnız kuralla birleşim de {_yuzde(k['birlesim_recall_yalniz_kural'])}."
+    else:
+        son = f"yalnız kuralla birleşim {_yuzde(k['birlesim_recall_yalniz_kural'])}."
+    return f"{metin} Keşfin eklediği açıklar: {', '.join(kesif)}; {son}"
+
+
 def markdown(s: dict[str, Any], aciklar: list[Mapping[str, Any]]) -> str:
     h, r, k = s["hadrian"], s["radde"], s["karsilastirma"]
     o = s["ortam"]
@@ -411,6 +432,8 @@ def markdown(s: dict[str, Any], aciklar: list[Mapping[str, Any]]) -> str:
         "|---|---:|---:|",
         f"| Bulunan açık (20) | {len(r['bulunan'])} ({_yuzde(r['recall'])}) | "
         f"{len(h['bulunan'])} ({_yuzde(h['recall'])}) |",
+        f"| Bulunan açık, yalnız kural dosyasıyla | {len(r['kuralla_bulunan'])} "
+        f"({_yuzde(r['recall_yalniz_kural'])}) | — |",
     ]
     for c in SINIFLAR:
         sat.append(
@@ -424,6 +447,8 @@ def markdown(s: dict[str, Any], aciklar: list[Mapping[str, Any]]) -> str:
         f"| Düzeltilmiş sürümde bulgu (yanlış alarm) | 0 | {kt['bulgu']['duzeltilmis']} |",
         f"| İstek (açıklı / düzeltilmiş) | {o['radde_istek']['acikli']} / {o['radde_istek']['duzeltilmis']} | "
         f"{o['toplam_istek']['acikli']} / {o['toplam_istek']['duzeltilmis']} |",
+        "",
+        _radde_dayanagi(r, h, k),
         "",
         f"İkisinin birlikte bulduğu: {len(k['ikisi'])} · yalnız Hadrian: {len(k['yalniz_hadrian'])} · "
         f"yalnız Radde: {len(k['yalniz_radde'])} · hiçbiri: {len(k['hicbiri'])} · birleşim: "

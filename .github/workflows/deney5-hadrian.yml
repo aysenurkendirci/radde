@@ -203,7 +203,7 @@ jobs:
           kalan=$(printf '%s\n' "$kalan" | sed '/^$/d' | sort -u)
           if [ -n "$kalan" ]; then
             echo "::error::Gizli değer bulundu, bu dosyalar yüklenmeyecek: $(echo $kalan)"
-            printf '%s\n' "$kalan" | xargs -r rm -f --
+            printf '%s\n' "$kalan" | xargs -r -d '\n' rm -f --   # dosya adında boşluk olsa da bölünmesin
             exit 1
           fi
           echo "Denetlendi, gizli değer yok: $(ls sonuc | tr '\n' ' ')"

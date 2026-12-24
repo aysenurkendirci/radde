@@ -170,6 +170,21 @@
       "F-06"
     ],
     "recall": 0.7,
+    "kuralla_bulunan": [
+      "B-01",
+      "B-02",
+      "B-03",
+      "B-04",
+      "B-07",
+      "D-01",
+      "D-02",
+      "D-03",
+      "D-04",
+      "D-05",
+      "D-06",
+      "F-04"
+    ],
+    "recall_yalniz_kural": 0.6,
     "precision": 1.0,
     "sinif": {
       "BOLA": {
@@ -218,7 +233,8 @@
       "F-03",
       "F-05"
     ],
-    "birlesim_recall": 0.85
+    "birlesim_recall": 0.85,
+    "birlesim_recall_yalniz_kural": 0.85
   },
   "acik_bulgulari": {
     "B-01": [

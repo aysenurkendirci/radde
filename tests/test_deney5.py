@@ -140,5 +140,18 @@ def test_kayitli_veriyle_sonuc():
     ]
     assert s["karsilastirma"]["yalniz_hadrian"] == ["B-05", "B-06", "B-08"]
     assert s["hadrian"]["kesinlik_tum"]["bulgu"] == {"acikli": 179, "duzeltilmis": 50}
+    # Radde'nin yalnız keşifle bulduğu F-01 ve F-06'yı Hadrian da buluyor: birleşim iki sayıyla da aynı.
+    assert len(s["radde"]["bulunan"]) == 14 and len(s["radde"]["kuralla_bulunan"]) == 12
+    assert s["karsilastirma"]["birlesim_recall"] == s["karsilastirma"]["birlesim_recall_yalniz_kural"] == 0.85
     kayitli = json.loads((KOK / "docs" / "deneyler" / "deney5.json").read_text(encoding="utf-8"))
     assert kayitli == json.loads(json.dumps(s, ensure_ascii=False))
+
+
+def test_ham_ciktilarda_gizli_deger_yok():
+    # Ham çıktılar repoda kalıcı. Deney 5 yeniden koşulup dosyalar değişirse sızan bir token CI'da yakalansın
+    # (#66'daki yükleme öncesi denetimin ikinci katmanı).
+    desen = re.compile(r"eyJ[\w-]+\.[\w-]+\.|[Bb]earer [\w.-]{20,}")
+    dosyalar = sorted(d5.VERI.iterdir())
+    assert dosyalar
+    for dosya in dosyalar:
+        assert not desen.search(dosya.read_text(encoding="utf-8", errors="replace")), dosya.name

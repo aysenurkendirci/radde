@@ -7,12 +7,15 @@
 | | Radde | Hadrian |
 |---|---:|---:|
 | Bulunan açık (20) | 14 (%70) | 11 (%55) |
+| Bulunan açık, yalnız kural dosyasıyla | 12 (%60) | — |
 | BOLA | 5/8 | 6/8 |
 | BFLA | 3/6 | 2/6 |
 | DURUM | 6/6 | 3/6 |
 | Precision | %100 | %34 (yalnız API1+API5: %34) |
 | Düzeltilmiş sürümde bulgu (yanlış alarm) | 0 | 50 |
 | İstek (açıklı / düzeltilmiş) | 2555 / 2529 | 691 / 691 |
+
+Radde sütunundaki bulunan açık ve sınıf satırları Deney 1'deki kural + keşif toplamı; Hadrian kural dosyası olmadan çalıştığı için yalnız kural dosyasıyla bulunanlar da ayrıca verildi. Karşılaştırmalar kural + keşif toplamıyla yapıldı. Keşfin eklediği açıklar: F-01, F-06; Hadrian bunları da buluyor, bu yüzden yalnız kuralla birleşim de %85.
 
 İkisinin birlikte bulduğu: 8 · yalnız Hadrian: 3 · yalnız Radde: 6 · hiçbiri: 3 · birleşim: %85.
 
