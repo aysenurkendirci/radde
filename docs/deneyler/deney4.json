@@ -1,0 +1,147 @@
+{
+  "aciklar": [
+    {
+      "kod": "V-01",
+      "ad": "Broken Object Level Authorization (kitabın gizli içeriği)",
+      "sinif": "BOLA",
+      "kural": "kitap.goruntule",
+      "duzeltilmis": false,
+      "kapsam": "kural var",
+      "acikli_ihlal": 4,
+      "acikli_ihlal_tekil": 2,
+      "raporlanan_sinif": [
+        "BFLA"
+      ],
+      "duzeltilmis_ihlal": 0,
+      "duzeltilmis_ihlal_tekil": 0
+    },
+    {
+      "kod": "V-02",
+      "ad": "Unauthorized Password Change (başkasının parolası)",
+      "sinif": "BOLA",
+      "kural": "hesap.parola_degistir",
+      "duzeltilmis": false,
+      "kapsam": "ayırt edilemedi",
+      "acikli_ihlal": 4,
+      "acikli_ihlal_tekil": 2,
+      "raporlanan_sinif": [
+        "BFLA"
+      ],
+      "duzeltilmis_ihlal": 4,
+      "duzeltilmis_ihlal_tekil": 2
+    },
+    {
+      "kod": "V-03",
+      "ad": "Excessive Data Exposure (hata ayıklama ucu parolaları döker)",
+      "sinif": "BFLA",
+      "kural": "hesap.hata_ayiklama_listesi",
+      "duzeltilmis": true,
+      "kapsam": "kural var",
+      "acikli_ihlal": 4,
+      "acikli_ihlal_tekil": 2,
+      "raporlanan_sinif": [
+        "BFLA"
+      ],
+      "duzeltilmis_ihlal": 4,
+      "duzeltilmis_ihlal_tekil": 2
+    },
+    {
+      "kod": "V-04",
+      "ad": "Mass Assignment (kayıtta admin: true)",
+      "sinif": "BFLA",
+      "kural": null,
+      "duzeltilmis": false,
+      "kapsam": "kural yazılamadı",
+      "neden": "Yetki, istek gövdesindeki bir alanla yükseltiliyor. Kural biçimi erişimi rol, sahiplik ve durumla ifade eder; gövdedeki ayrıcalıklı alanı ve sonucunu (yeni hesabın admin olması) değil."
+    }
+  ],
+  "belgelenen": 4,
+  "kural_yazilabilen": 3,
+  "bulunan": [
+    "V-01",
+    "V-03"
+  ],
+  "ayirt_edilemeyen": [
+    "V-02"
+  ],
+  "yanlis_sinif": [
+    "V-01"
+  ],
+  "recall_kapsanan": 0.667,
+  "recall_hepsi": 0.5,
+  "yanlis_alarm": {
+    "hucre": 4,
+    "hucre_tekil": 2,
+    "denenen_yasak_hucre": 12,
+    "denenen_yasak_hucre_tekil": 3,
+    "oran": 0.333,
+    "kurallar": [
+      "hesap.parola_degistir"
+    ]
+  },
+  "denenemedi": {
+    "acikli": 0,
+    "duzeltilmis": 0
+  },
+  "uygulama": "VAmPI",
+  "imaj": "erev0s/vampi@sha256:d3d562f8fc1660767228018cc9f48a26782321a3f142f319b13592061284bd71",
+  "radde": "0.1.0",
+  "kurallar": "ornekler/deney4/vampi.yaml",
+  "kural_sayisi": 4,
+  "kombinasyon": 24,
+  "yontem": "kod+govde+okuma",
+  "calisma": {
+    "acikli": {
+      "tarama_denemesi": 2,
+      "istek": 119
+    },
+    "duzeltilmis": {
+      "tarama_denemesi": 1,
+      "istek": 115
+    }
+  },
+  "yetki_disi": [
+    "SQL injection",
+    "User and password enumeration",
+    "RegexDOS",
+    "Lack of resources & rate limiting",
+    "JWT authentication bypass via weak signing key"
+  ],
+  "kontrol_kurallari": [
+    "hesap.sil"
+  ],
+  "bulgular": {
+    "acikli": [
+      "hesap.hata_ayiklama_listesi/diger/baskasi/success",
+      "hesap.hata_ayiklama_listesi/diger/kendisi/success",
+      "hesap.hata_ayiklama_listesi/sahip/baskasi/success",
+      "hesap.hata_ayiklama_listesi/sahip/kendisi/success",
+      "hesap.parola_degistir/admin/baskasi/success",
+      "hesap.parola_degistir/admin/kendisi/success",
+      "hesap.parola_degistir/diger/baskasi/success",
+      "hesap.parola_degistir/diger/kendisi/success",
+      "kitap.goruntule/admin/baskasi/success",
+      "kitap.goruntule/admin/kendisi/success",
+      "kitap.goruntule/diger/baskasi/success",
+      "kitap.goruntule/diger/kendisi/success"
+    ],
+    "duzeltilmis": [
+      "hesap.hata_ayiklama_listesi/diger/baskasi/success",
+      "hesap.hata_ayiklama_listesi/diger/kendisi/success",
+      "hesap.hata_ayiklama_listesi/sahip/baskasi/success",
+      "hesap.hata_ayiklama_listesi/sahip/kendisi/success",
+      "hesap.parola_degistir/admin/baskasi/success",
+      "hesap.parola_degistir/admin/kendisi/success",
+      "hesap.parola_degistir/diger/baskasi/success",
+      "hesap.parola_degistir/diger/kendisi/success"
+    ]
+  },
+  "siniflar": {
+    "acikli": {
+      "BFLA": 12
+    },
+    "duzeltilmis": {
+      "BFLA": 8
+    }
+  }
+}

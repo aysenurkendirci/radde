@@ -1,0 +1,60 @@
+# T42 · Deney 4: VAmPI kuralları (docs/deneyler/deney4.md). Motor koduna dokunmadan yazıldı.
+#
+# Biçim zorlamaları (kural biçimi her kaynağın API'den oluşturulup bir durum alanı taşımasını istiyor):
+# - VAmPI kaynaklarında durum alanı yok. Her kaynağın tek durumu "success": yanıttaki sabit bir alandan okunur.
+# - POST /books/v1 yanıtı kitabın kimliğini (başlığını) döndürmüyor. Kitap, yanıttaki sabit "status"
+#   değeriyle aynı başlıkla ("success") oluşturulur; böylece "id: $.status" başlığı verir.
+# - Hesap API'den oluşturulmaz, var olanı kullanılır: "olustur" yerine GET /me okunur, id kullanıcı adıdır.
+# - Giriş yanıtında kullanıcı kimliği olmadığından sahiplik rol ayrımıyla modellenir (hedef-vampi.yaml):
+#   "diger" rolünün yaptığı ihlal BOLA'dır ama motor onu rol farkı olarak BFLA sınıfında raporlar.
+
+roller: [sahip, diger, admin]
+
+kaynaklar:
+  kitap:
+    durumlar: [success]
+    olustur:
+      uc: "POST /books/v1"
+      rol: sahip
+      govde: { book_title: success, secret: radde-deney-gizli }
+      id: "$.status"
+    oku: { uc: "GET /books/v1/{id}", rol: sahip, durum_alani: "$.book_title" }
+
+  hesap:
+    durumlar: [success]
+    olustur: { uc: "GET /me", rol: sahip, id: "$.data.username" }
+    oku: { uc: "GET /me", rol: sahip, durum_alani: "$.status" }
+
+kurallar:
+  # Kitabın gizli içeriğini yalnızca sahibi görür (VAmPI: "Broken Object Level Authorization").
+  - kaynak: kitap
+    islem: goruntule
+    uc: "GET /books/v1/{id}"
+    basari: { kod: [200] }
+    risk: yuksek
+    izin: { rol: sahip }
+
+  # Parolayı yalnızca hesabın sahibi değiştirir (VAmPI: "Unauthorized Password Change").
+  - kaynak: hesap
+    islem: parola_degistir
+    uc: "PUT /users/v1/{id}/password"
+    govde: { password: radde-deney-parola }
+    basari: { kod: [204] }
+    risk: yuksek
+    izin: { rol: sahip }
+
+  # Tüm kullanıcıların parolalarını döken hata ayıklama ucu yalnızca admin'e açık olmalı
+  # (VAmPI: "Excessive Data Exposure through debug endpoint").
+  - kaynak: hesap
+    islem: hata_ayiklama_listesi
+    uc: "GET /users/v1/_debug"
+    basari: { kod: [200] }
+    risk: yuksek
+    izin: { rol: admin }
+
+  # Kullanıcıyı yalnızca admin siler. VAmPI'de belgelenmiş açık yok: kontrol kuralı.
+  - kaynak: hesap
+    islem: sil
+    uc: "DELETE /users/v1/{id}"
+    basari: { kod: [200] }
+    izin: { rol: admin }

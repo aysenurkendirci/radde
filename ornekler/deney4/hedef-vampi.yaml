@@ -1,0 +1,52 @@
+# T42 · Deney 4: VAmPI hedefi (docs/deneyler/deney4.md). VAmPI yalnızca yerelde, Docker ile çalışır (SECURITY.md).
+# Parolalar ortamdan okunur; değerler için docs/deneyler/deney4.md, "Hazırlık".
+hedef:
+  adres: http://127.0.0.1:5002
+  openapi: /openapi.json
+  izinli_hostlar: [127.0.0.1, localhost]
+  saniyede_istek: 20
+  # VAmPI'nin kendi sıfırlama ucu: tabloları silip örnek kullanıcıları yeniden yükler.
+  sifirla: "GET /createdb"
+
+# VAmPI giriş yanıtı kullanıcı kimliği döndürmüyor ("giris.kimlik" yazılamıyor). Bu yüzden sahiplik
+# rol ayrımıyla modellenir: "sahip" kaynağı oluşturan, "diger" aynı yetkideki başka kullanıcı.
+# Motor her rol için iki kullanıcı istiyor; VAmPI'nin sıfırlamadan sağ çıkan yalnızca üç hesabı var. Her rolün
+# ikinci kaydı aynı hesaba giriş yapar ("-yedek"). Kaynaklarda "sahipler" olmadığından motor her rolün yalnızca
+# ilk kullanıcısını kullanır (T20), yedek kayıt sonucu etkilemez.
+kullanicilar:
+  name1:
+    rol: sahip
+    giris:
+      uc: "POST /users/v1/login"
+      govde: { username: name1, password: "${VAMPI_NAME1_PAROLA}" }
+      token: "$.auth_token"
+  name2:
+    rol: diger
+    giris:
+      uc: "POST /users/v1/login"
+      govde: { username: name2, password: "${VAMPI_NAME2_PAROLA}" }
+      token: "$.auth_token"
+  admin:
+    rol: admin
+    giris:
+      uc: "POST /users/v1/login"
+      govde: { username: admin, password: "${VAMPI_ADMIN_PAROLA}" }
+      token: "$.auth_token"
+  name1-yedek:
+    rol: sahip
+    giris:
+      uc: "POST /users/v1/login"
+      govde: { username: name1, password: "${VAMPI_NAME1_PAROLA}" }
+      token: "$.auth_token"
+  name2-yedek:
+    rol: diger
+    giris:
+      uc: "POST /users/v1/login"
+      govde: { username: name2, password: "${VAMPI_NAME2_PAROLA}" }
+      token: "$.auth_token"
+  admin-yedek:
+    rol: admin
+    giris:
+      uc: "POST /users/v1/login"
+      govde: { username: admin, password: "${VAMPI_ADMIN_PAROLA}" }
+      token: "$.auth_token"
