@@ -118,6 +118,8 @@ Kaynak, işlem, rol ve durum adları ortaktır ve kural dosyalarında, demo API'
 | Sipariş durumları | `olusturuldu`, `odendi`, `kargolandi`, `teslim_edildi`, `iptal_edildi` |
 | Sahiplik | `kendisi`, `baskasi`, `herhangi` |
 | İhlal sınıfları | `BOLA`, `BFLA`, `DURUM` |
+| Risk seviyeleri | `yuksek`, `orta`, `dusuk` |
+| Bulgu parmak izi | `<kaynak>.<islem>/<rol>/<sahip>/<durum>`, ör. `siparis.iptal/musteri/baskasi/kargolandi` (bkz. K-04) |
 
 Yeni bir ad gerekiyorsa önce issue'da ekip arkadaşına sorulur, sonra bu tablo güncellenir.
 
