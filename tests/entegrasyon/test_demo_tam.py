@@ -5,8 +5,8 @@
   açıklanmalı. Eşleştirme açığın sınıfının bozduğu boyutta yapılır (docs/acik-listesi.md, "Etki alanı").
 """
 
+import importlib.util
 import json
-import os
 
 import jsonschema
 import pytest
@@ -15,7 +15,6 @@ import yaml
 from radde.istemci import Istemci
 from radde.karsilastir import VARSAYILAN_YONTEM, YONTEMLER, karar_fonksiyonu
 from radde.kural import yukle
-from radde.openapi import kalip
 from radde.oturum import Oturumlar
 from radde.yapilandirma import yukle as hedef_yukle
 from radde.yurutucu import tara
@@ -30,39 +29,34 @@ KAPSANAN = {"B-01", "B-02", "B-03", "B-04", "B-07", "F-04", "D-01", "D-02", "D-0
 # Kullanıcı, ürün ve admin uçları: kural biçimiyle yazılamaz (docs/deneyler/deney1.md)
 KAPSAM_DISI = {"B-05", "B-06", "B-08", "F-01", "F-02", "F-03", "F-05", "F-06"}
 
+# Eşleştirme tek yerde: deney ile test aynı ölçsün (deneyler/deney1.py).
+_spec = importlib.util.spec_from_file_location("deney1", KOK / "deneyler" / "deney1.py")
+deney1 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(deney1)
+
 
 def eslesen_aciklar(bulgu: dict) -> set[str]:
     """Bulgunun açıklayabildiği açık kodları (sınıfın bozduğu boyutta)."""
-    uc = kalip(KURALLAR.kural(bulgu["kural"]).uc)
-    kodlar = set()
-    for a in ACIKLAR:
-        if kalip(a["uc"]) != uc:
-            continue
-        if (
-            (a["sinif"] == "BOLA" and bulgu["sahip"] == "baskasi")
-            or (a["sinif"] == "BFLA" and a["rol"] == bulgu["rol"])
-            or (a["sinif"] == "DURUM" and a["durum"] in ("*", bulgu["durum"]))
-        ):
-            kodlar.add(a["kod"])
-    return kodlar
+    return deney1.eslesen_aciklar(bulgu, KURALLAR.kural(bulgu["kural"]).uc, ACIKLAR)
 
 
 @pytest.fixture(scope="module")
 def taramalar(demo):
     sonuc = {}
-    for mod in ("acikli", "duzeltilmis"):
-        os.environ["RADDE_DEMO_MOD"] = mod
-        os.environ.pop("RADDE_DEMO_ACIKLAR", None)
-        yap = hedef_yukle(KOK / "ornekler" / "hedef-demo.yaml", ortam=PAROLALAR, roller=KURALLAR.roller)
-        o = Oturumlar(Istemci(yap.hedef, istemci=demo, uyku=lambda _: None), yap)
-        sonuc[mod] = tara(
-            KURALLAR,
-            o,
-            kural_dosyasi="ornekler/kurallar/demo-tam.yaml",
-            karar=karar_fonksiyonu(VARSAYILAN_YONTEM, KURALLAR, o),
-            karsilastirma_yontemi=YONTEMLER[VARSAYILAN_YONTEM],
-        )
-    os.environ["RADDE_DEMO_MOD"] = "duzeltilmis"
+    # Ortam değişkenleri her durumda geri alınır: tarama hata verse de açıklı mod sonraki testlere sızmaz.
+    with pytest.MonkeyPatch.context() as mp:
+        mp.delenv("RADDE_DEMO_ACIKLAR", raising=False)
+        for mod in ("acikli", "duzeltilmis"):
+            mp.setenv("RADDE_DEMO_MOD", mod)
+            yap = hedef_yukle(KOK / "ornekler" / "hedef-demo.yaml", ortam=PAROLALAR, roller=KURALLAR.roller)
+            o = Oturumlar(Istemci(yap.hedef, istemci=demo, uyku=lambda _: None), yap)
+            sonuc[mod] = tara(
+                KURALLAR,
+                o,
+                kural_dosyasi="ornekler/kurallar/demo-tam.yaml",
+                karar=karar_fonksiyonu(VARSAYILAN_YONTEM, KURALLAR, o),
+                karsilastirma_yontemi=YONTEMLER[VARSAYILAN_YONTEM],
+            )
     return sonuc
 
 

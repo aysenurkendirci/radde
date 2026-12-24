@@ -1,7 +1,6 @@
 """F3 kabul: üç karar yöntemi demo API'ye karşı (T23–T25) ve yok sayma (T27)."""
 
 import datetime as dt
-import os
 
 import jsonschema
 import pytest
@@ -23,17 +22,20 @@ def taramalar(demo, kurallar):
 
     def getir(mod, yontem):
         if (mod, yontem) not in sonuc:
-            os.environ["RADDE_DEMO_MOD"] = mod
-            os.environ.pop("RADDE_DEMO_ACIKLAR", None)
-            yap = hedef_yukle(KOK / "ornekler" / "hedef-demo.yaml", ortam=PAROLALAR, roller=kurallar.roller)
-            o = Oturumlar(Istemci(yap.hedef, istemci=demo, uyku=lambda _: None), yap)
-            sonuc[(mod, yontem)] = tara(
-                kurallar,
-                o,
-                karar=karar_fonksiyonu(yontem, kurallar, o),
-                karsilastirma_yontemi=YONTEMLER[yontem],
-            )
-            os.environ["RADDE_DEMO_MOD"] = "duzeltilmis"
+            # Ortam her durumda geri alınır: tarama hata verse de açıklı mod sonraki testlere sızmaz.
+            with pytest.MonkeyPatch.context() as mp:
+                mp.setenv("RADDE_DEMO_MOD", mod)
+                mp.delenv("RADDE_DEMO_ACIKLAR", raising=False)
+                yap = hedef_yukle(
+                    KOK / "ornekler" / "hedef-demo.yaml", ortam=PAROLALAR, roller=kurallar.roller
+                )
+                o = Oturumlar(Istemci(yap.hedef, istemci=demo, uyku=lambda _: None), yap)
+                sonuc[(mod, yontem)] = tara(
+                    kurallar,
+                    o,
+                    karar=karar_fonksiyonu(yontem, kurallar, o),
+                    karsilastirma_yontemi=YONTEMLER[yontem],
+                )
         return sonuc[(mod, yontem)]
 
     return getir

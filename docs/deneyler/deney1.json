@@ -1,0 +1,247 @@
+{
+  "acik_sayisi": 20,
+  "bulunan": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-07",
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05",
+    "D-06",
+    "F-01",
+    "F-04",
+    "F-06"
+  ],
+  "kuralla_bulunan": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-07",
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05",
+    "D-06",
+    "F-04"
+  ],
+  "yalniz_kesifle_bulunan": [
+    "F-01",
+    "F-06"
+  ],
+  "bulunamayan": [
+    "B-05",
+    "B-06",
+    "B-08",
+    "F-02",
+    "F-03",
+    "F-05"
+  ],
+  "recall": 0.7,
+  "recall_yalniz_kural": 0.6,
+  "sinif": {
+    "BOLA": {
+      "toplam": 8,
+      "bulunan": 5,
+      "recall": 0.625
+    },
+    "BFLA": {
+      "toplam": 6,
+      "bulunan": 3,
+      "recall": 0.5
+    },
+    "DURUM": {
+      "toplam": 6,
+      "bulunan": 6,
+      "recall": 1.0
+    }
+  },
+  "bulgu": {
+    "acikli": 41,
+    "duzeltilmis": 0
+  },
+  "dogru_bulgu": 41,
+  "yanlis_alarm": {
+    "acikli_aciklanamayan": [],
+    "duzeltilmis": []
+  },
+  "precision": 1.0,
+  "yanlis_alarm_orani": 0.0,
+  "duzeltilmis_yasak_hucre": 218,
+  "kapsanabilir": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-07",
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05",
+    "D-06",
+    "F-04"
+  ],
+  "recall_kapsanabilir": 1.0,
+  "ortam": {
+    "motor": "radde 0.1.0",
+    "kural_dosyasi": "ornekler/kurallar/demo-tam.yaml",
+    "yontem": "kod+govde+okuma",
+    "kombinasyon": 294,
+    "istek": {
+      "acikli": 2555,
+      "duzeltilmis": 2529
+    },
+    "sure_sn": {
+      "acikli": 20,
+      "duzeltilmis": 20
+    }
+  },
+  "aciklar": [
+    {
+      "kod": "B-01",
+      "sinif": "BOLA",
+      "uc": "GET /siparisler/{id}",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "B-02",
+      "sinif": "BOLA",
+      "uc": "GET /siparisler/{id}/fatura",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "B-03",
+      "sinif": "BOLA",
+      "uc": "PATCH /siparisler/{id}/adres",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "B-04",
+      "sinif": "BOLA",
+      "uc": "GET /iadeler/{id}",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "B-05",
+      "sinif": "BOLA",
+      "uc": "GET /kullanicilar/{id}",
+      "kural": false,
+      "kesif": false
+    },
+    {
+      "kod": "B-06",
+      "sinif": "BOLA",
+      "uc": "PATCH /urunler/{id}",
+      "kural": false,
+      "kesif": false
+    },
+    {
+      "kod": "B-07",
+      "sinif": "BOLA",
+      "uc": "POST /siparisler/{id}/kargo",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "B-08",
+      "sinif": "BOLA",
+      "uc": "PATCH /kullanicilar/{id}",
+      "kural": false,
+      "kesif": false
+    },
+    {
+      "kod": "F-01",
+      "sinif": "BFLA",
+      "uc": "GET /admin/kullanicilar",
+      "kural": false,
+      "kesif": true
+    },
+    {
+      "kod": "F-02",
+      "sinif": "BFLA",
+      "uc": "DELETE /admin/kullanicilar/{id}",
+      "kural": false,
+      "kesif": false
+    },
+    {
+      "kod": "F-03",
+      "sinif": "BFLA",
+      "uc": "POST /urunler",
+      "kural": false,
+      "kesif": false
+    },
+    {
+      "kod": "F-04",
+      "sinif": "BFLA",
+      "uc": "POST /siparisler/{id}/teslim",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "F-05",
+      "sinif": "BFLA",
+      "uc": "PATCH /admin/kullanicilar/{id}/rol",
+      "kural": false,
+      "kesif": false
+    },
+    {
+      "kod": "F-06",
+      "sinif": "BFLA",
+      "uc": "GET /admin/raporlar/satis",
+      "kural": false,
+      "kesif": true
+    },
+    {
+      "kod": "D-01",
+      "sinif": "DURUM",
+      "uc": "POST /siparisler/{id}/iptal",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "D-02",
+      "sinif": "DURUM",
+      "uc": "POST /siparisler/{id}/iade",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "D-03",
+      "sinif": "DURUM",
+      "uc": "POST /siparisler/{id}/kargo",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "D-04",
+      "sinif": "DURUM",
+      "uc": "POST /iadeler/{id}/onay",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "D-05",
+      "sinif": "DURUM",
+      "uc": "POST /iadeler/{id}/onay",
+      "kural": true,
+      "kesif": false
+    },
+    {
+      "kod": "D-06",
+      "sinif": "DURUM",
+      "uc": "POST /siparisler/{id}/odeme",
+      "kural": true,
+      "kesif": false
+    }
+  ]
+}

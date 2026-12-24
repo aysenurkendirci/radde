@@ -41,6 +41,7 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # HTML/Markdown şablon satırları bölünürse okunmaz hale gelir.
 "radde/cikti.py" = ["E501"]
+"deneyler/*.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
