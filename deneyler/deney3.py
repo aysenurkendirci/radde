@@ -416,6 +416,13 @@ def markdown(s: Mapping[str, Any]) -> str:
     on = next(k for k in ci["kapasite"] if k["hiz"] == ci["hiz"])
     yuz = max(ci["kapasite"], key=lambda k: k["hiz"])
     tahmin = ci_suresi(on["istek"], sabit, ib)
+    sigan = [r for r in s["rol_sayisi"] if ci_suresi(r["istek"], sabit, ib) <= ci["sinir_sn"]]
+    en_buyuk = max(sigan, key=lambda r: r["rol"], default=None)
+    if en_buyuk:
+        pay = round(ci["sinir_sn"] - ci_suresi(en_buyuk["istek"], sabit, ib))
+        sigma = f"{en_buyuk['rol']} role kadar sığıyor ({en_buyuk['rol']} rolde pay {pay} sn)"
+    else:
+        sigma = "ölçülen hiçbir rol sayısıyla sığmıyor"
     satirlar += [
         "",
         f"Sınır sütunu her hızın kendi gerçek istek/sn'sinden ve {sabit} sn sabitten hesaplandı. Özetteki "
@@ -430,12 +437,11 @@ def markdown(s: Mapping[str, Any]) -> str:
         "",
         "## Tartışma: 10 dakika kabul edilebilir mi?",
         "",
-        f"- Bugünkü kapı ({_sayi(ci['istek'])} istek) ~3 dakika; tam kural dosyası "
+        f"- Ölçüm sırasında kapı `siparis.yaml` ile {_sayi(ci['istek'])} istek atıyordu, işi en çok "
+        f"{_dk(max(o['is_sn'] for o in ci['olcumler']))} sürdü; tam kural dosyası "
         f"({_sayi(tam['istek'])} istek) **{_dk(ci_suresi(tam['istek'], sabit, ib))}**. İkisi de sınırın içinde.",
         f"- Sınır, hız {ci['hiz']} istek/sn'de **{_sayi(ci['en_fazla_istek'])}** istek. Bu kural dosyasıyla "
-        f"{max((r['rol'] for r in s['rol_sayisi'] if ci_suresi(r['istek'], sabit, ib) <= ci['sinir_sn']), default='—')}"
-        " role kadar sığıyor (6 rolde pay yarım dakikadan az); daha büyük API'lerde kural sayısı ve durum "
-        "derinliği büyüdükçe sınır aşılır.",
+        f"{sigma}; daha büyük API'lerde kural sayısı ve durum derinliği büyüdükçe sınır aşılır.",
         f"- En büyük kaldıraç `saniyede_istek`: {ci['hiz']} → {yuz['hiz']} tam kural dosyasının kapı işini "
         f"{_dk(on['is_sn'])}'den **{_dk(yuz['is_sn'])}**'ye indiriyor; 10 dakikaya sığan istek "
         f"{_sayi(on['en_fazla_istek'])}'den **{_sayi(yuz['en_fazla_istek'])}**'e çıkıyor. Bu yalnızca hedef "

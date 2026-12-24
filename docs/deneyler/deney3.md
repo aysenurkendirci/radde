@@ -77,8 +77,8 @@ Sınır sütunu her hızın kendi gerçek istek/sn'sinden ve 49 sn sabitten hesa
 
 ## Tartışma: 10 dakika kabul edilebilir mi?
 
-- Bugünkü kapı (1.370 istek) ~3 dakika; tam kural dosyası (2.529 istek) **5 dk 11 sn**. İkisi de sınırın içinde.
-- Sınır, hız 10 istek/sn'de **5.318** istek. Bu kural dosyasıyla 6 role kadar sığıyor (6 rolde pay yarım dakikadan az); daha büyük API'lerde kural sayısı ve durum derinliği büyüdükçe sınır aşılır.
+- Ölçüm sırasında kapı `siparis.yaml` ile 1.370 istek atıyordu, işi en çok 3 dk 11 sn sürdü; tam kural dosyası (2.529 istek) **5 dk 11 sn**. İkisi de sınırın içinde.
+- Sınır, hız 10 istek/sn'de **5.318** istek. Bu kural dosyasıyla 6 role kadar sığıyor (6 rolde pay 27 sn); daha büyük API'lerde kural sayısı ve durum derinliği büyüdükçe sınır aşılır.
 - En büyük kaldıraç `saniyede_istek`: 10 → 100 tam kural dosyasının kapı işini 5 dk 00 sn'den **1 dk 17 sn**'ye indiriyor; 10 dakikaya sığan istek 5.510'den **41.049**'e çıkıyor. Bu yalnızca hedef CI'daki yerel demo API olduğunda yapılmalı; gerçek (paylaşılan) ortamlarda hız düşük tutulur ve süre hız sınırıyla belirlenir.
 - Kombinasyon sayısı kural, rol, sahiplik ve durum sayılarının çarpımı olduğu için, sınıra yaklaşan projelerde PR'da yalnızca değişen kaynağın kurallarını, `main`'de tam dosyayı taramak (ve `--yalniz-yeni` ile eski bulguları ayırmak) makul bir bölüştürme.
 

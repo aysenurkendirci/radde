@@ -82,6 +82,15 @@ jobs:
           kod=${PIPESTATUS[0]}
           set -e
           bitis=$(date +%s.%N)
+          # Tarama 2 ya da 3 koduyla rapor yazmadan çıktıysa nedeni iş özetine düşsün (ölçüm yok).
+          if [ ! -f olcum/rapor.json ]; then
+            {
+              echo "## Deney 3 CI ölçümü: saniyede_istek $HIZ"
+              echo
+              echo "Rapor yazılmadı, tarama çıkış kodu \`$kod\`. Ayrıntı: \`tara.log\` artefaktta."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           python3 - "$HIZ" "$kod" "$basla" "$bitis" <<'PY'
           import json, sys
           hiz, kod, basla, bitis = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
