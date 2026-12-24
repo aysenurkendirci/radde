@@ -492,7 +492,7 @@ Her bulgu için hazırlama adımları ve ihlal isteği, sırasıyla çalıştır
 ### T37 · Çıkış kodları ve eşik
 **Kişi:** Ayşenur · **Puan:** 1 · **Bağımlı:** T27, T28
 
-Çıkış kodları: `0` bulgu yok, `1` yok sayılmamış bulgu var, `2` yapılandırma hatası, `3` hedefe ulaşılamadı. `--esik yuksek|orta|dusuk` ile yalnızca belirli riskin üstündeki bulgular kapıyı kapatır. `--yalniz-yeni eski.json` ile yalnızca yeni bulgular sayılır.
+Çıkış kodları (tüm komutlarda): `0` bulgu yok, `1` yok sayılmamış bulgu var, `2` yapılandırma ya da girdi hatası (yanlış parola dahil), `3` hedefe ulaşılamadı ya da hiçbir hücre denenemedi. `--esik yuksek|orta|dusuk` ile yalnızca belirli riskin üstündeki bulgular kapıyı kapatır. `--yalniz-yeni eski.json` ile yalnızca yeni bulgular sayılır.
 
 ### T38 · GitHub Actions güvenlik kapısı
 **Kişi:** Yağmur · **Puan:** 3 · **Bağımlı:** T36, T37, T34

@@ -19,7 +19,14 @@ from radde import cikti as cikti_modulu
 from radde import rapor as rapor_modulu
 from radde.harita import tablo, tum_kombinasyonlar
 from radde.istemci import GuvenlikHatasi
-from radde.kapi import CIKIS_AYAR, CIKIS_TEMIZ, CIKIS_ULASILAMADI, hic_denenmedi_mi
+from radde.kapi import (
+    CIKIS_AYAR,
+    CIKIS_ULASILAMADI,
+    RISK_SIRASI,
+    VARSAYILAN_ESIK,
+    hic_denenmedi_mi,
+    kapi,
+)
 from radde.kural import KuralHatasi, eksik_uclar, yukle
 from radde.openapi import OpenAPIHatasi, OpenAPIUlasilamadi
 from radde.openapi import tablo as uc_tablosu
@@ -70,6 +77,8 @@ def _tara(args: argparse.Namespace) -> int:
 
     kurallar = yukle(args.kurallar)
     yoksay_kayitlari = yoksay.yukle(args.yoksay)  # hatalı dosyada taramadan önce dur
+    # Eski rapor da taramadan önce okunur: bozuksa 2, aynı klasöre yazılacak yeni rapor onu ezmez.
+    eski = cikti_modulu.oku(args.yalniz_yeni) if args.yalniz_yeni else None
     oturumlar = _baglan(args.hedef, kurallar.roller, args.yikici_izin)
     oturumlar.hepsi_giris()  # yanlış parola: 2, hedef kapalı: 3 (taramadan önce)
 
@@ -106,7 +115,18 @@ def _tara(args: argparse.Namespace) -> int:
         neden = rapor["harita"][0].get("aciklama", "")
         print(f"Hata: hiçbir hücre denenemedi, sonuç yok. İlk neden: {neden}", file=sys.stderr)
         return CIKIS_ULASILAMADI
-    return CIKIS_TEMIZ
+    if eski is not None and eski["tarama"]["hedef"] != rapor["tarama"]["hedef"]:
+        print(
+            f"Uyarı: --yalniz-yeni raporu başka bir hedefe ait ({eski['tarama']['hedef']}); "
+            "parmak izleri yine de karşılaştırıldı",
+            file=sys.stderr,
+        )
+    sonuc = kapi(rapor, args.esik, eski)
+    print(sonuc.ozet())
+    bulgular = {b["parmak_izi"]: b for b in rapor["bulgular"]}
+    for pi in sonuc.sayilan:
+        print(f"  - {pi} ({bulgular[pi]['sinif']}, risk: {bulgular[pi]['risk']})")
+    return sonuc.cikis_kodu
 
 
 def _rapor(args: argparse.Namespace) -> int:
@@ -225,6 +245,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Karar yöntemi (varsayılan: kod+govde+okuma)",
     )
     p.add_argument("--yoksay", default=VARSAYILAN_DOSYA, help="Yok sayma dosyası (varsa)")
+    p.add_argument(
+        "--esik",
+        choices=list(reversed(RISK_SIRASI)),
+        default=VARSAYILAN_ESIK,
+        help="Kapıyı yalnızca bu risk seviyesi ve üstündeki bulgular kapatır (varsayılan: dusuk, yani hepsi)",
+    )
+    p.add_argument(
+        "--yalniz-yeni",
+        metavar="ESKI_RAPOR",
+        help="Yalnızca bu rapor.json'da olmayan bulgular kapıyı kapatır (parmak iziyle)",
+    )
     p.set_defaults(isle=_tara)
 
     p = alt.add_parser("rapor", help="rapor.json'dan rapor.md ve rapor.html üretir")

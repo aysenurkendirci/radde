@@ -1,6 +1,7 @@
 """T37: çıkış kodları tüm komutlarda aynı anlamı taşır (radde/kapi.py).
 
-0 temiz · 1 bulgu · 2 yapılandırma ya da girdi hatası · 3 hedefe ulaşılamadı ya da hiçbir hücre denenemedi.
+0 temiz · 1 bulgu (``--esik``, ``--yalniz-yeni``) · 2 yapılandırma ya da girdi hatası ·
+3 hedefe ulaşılamadı ya da hiçbir hücre denenemedi.
 
 Ağ gerekmez: hedef ``httpx.MockTransport`` ile taklit edilir. "Hedef kapalı" ayrıca gerçekten kapalı bir
 yerel portla da denenir.
@@ -8,6 +9,7 @@ yerel portla da denenir.
 
 from __future__ import annotations
 
+import copy
 import json
 import socket
 import urllib.error
@@ -16,12 +18,13 @@ from pathlib import Path
 import httpx
 import pytest
 
-from radde import cli
+from radde import cli, yurutucu
 from radde import openapi as openapi_modulu
 from radde.istemci import Istemci
-from radde.kapi import CIKIS_AYAR, CIKIS_TEMIZ, CIKIS_ULASILAMADI
+from radde.kapi import CIKIS_AYAR, CIKIS_BULGU, CIKIS_TEMIZ, CIKIS_ULASILAMADI
 from radde.oturum import Oturumlar
 from radde.yapilandirma import yukle as hedef_yukle
+from radde.yoksay import kayit_ekle
 
 KOK = Path(__file__).resolve().parents[1]
 KURALLAR = KOK / "ornekler" / "kurallar" / "siparis.yaml"
@@ -245,3 +248,165 @@ def test_uclar_sema_adresi_http_hatasi_2(monkeypatch, capsys):
     monkeypatch.setattr(openapi_modulu.urllib.request, "urlopen", bulunamadi)
     assert cli.main(["uclar", "http://localhost:8000/yok.json"]) == CIKIS_AYAR
     assert "Şema indirilemedi" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------- tara: kapı kararı (--esik, --yalniz-yeni)
+
+ORNEK_YOLU = KOK / "ornekler" / "rapor-ornek.json"
+ORNEK = json.loads(ORNEK_YOLU.read_text(encoding="utf-8"))
+YOK_SAYILAN = next(b["parmak_izi"] for b in ORNEK["bulgular"] if b["yok_sayildi"])
+ACIK = [b["parmak_izi"] for b in ORNEK["bulgular"] if not b["yok_sayildi"]]
+
+
+def ornek(**riskler) -> dict:
+    """Örnek rapor; verilen parmak izlerinin riski değiştirilmiş."""
+    r = copy.deepcopy(ORNEK)
+    for b in r["bulgular"]:
+        b["risk"] = riskler.get(b["parmak_izi"], b["risk"])
+    return r
+
+
+@pytest.fixture
+def kapi_taramasi(tmp_path, monkeypatch, sahte_hedef):
+    """Giriş istekleri taklit edilir; ``radde.yurutucu.tara`` verilen raporu döndürür.
+
+    Yok sayma dosyası örnek rapordaki kaydı (süresiz) içerir; ``argv`` komutun ek seçenekleridir.
+    """
+    yoksay_dosyasi = tmp_path / "yok.yaml"
+    kayit_ekle(yoksay_dosyasi, YOK_SAYILAN, "örnek raporda yok sayılmış", "test")
+    istekler = sahte_hedef(giris_yaniti)
+
+    def calistir(rapor: dict, *argv: str) -> int:
+        monkeypatch.setattr(yurutucu, "tara", lambda *a, **k: copy.deepcopy(rapor))
+        return cli.main([*tara(tmp_path), *argv])
+
+    calistir.istekler = istekler  # type: ignore[attr-defined]
+    return calistir
+
+
+def eski_rapor(tmp_path: Path, rapor: dict) -> str:
+    yol = tmp_path / "eski" / "rapor.json"
+    yol.parent.mkdir(exist_ok=True)
+    yol.write_text(json.dumps(rapor, ensure_ascii=False), encoding="utf-8")
+    return str(yol)
+
+
+def test_tara_bulgu_varsa_1_ve_rapor_yazilir(tmp_path, capsys, kapi_taramasi):
+    assert kapi_taramasi(ornek()) == CIKIS_BULGU
+    out = capsys.readouterr().out
+    assert f"Kapı kapalı: {len(ACIK)} bulgu (eşik: dusuk; 1 yok sayıldı)" in out
+    assert "  - siparis.kargola/musteri/kendisi/odendi (BFLA, risk: yuksek)" in out
+    assert all(f"  - {pi} (" in out for pi in ACIK)
+    assert f"  - {YOK_SAYILAN}" not in out  # K-04: yok sayılan kapıyı etkilemez
+    for ad in ("rapor.json", "rapor.md", "rapor.html"):
+        assert (tmp_path / "raporlar" / ad).exists()  # kapı kapalı da olsa raporlar yazılır
+
+
+def test_tara_yalnizca_yok_sayilan_bulgu_varsa_0(capsys, kapi_taramasi):
+    r = ornek()
+    r["bulgular"] = [b for b in r["bulgular"] if b["yok_sayildi"]]
+    assert kapi_taramasi(r) == CIKIS_TEMIZ
+    assert "Kapı açık: kapatan bulgu yok (eşik: dusuk; 1 yok sayıldı)" in capsys.readouterr().out
+
+
+def test_tara_esik_secilen_seviye_ve_ustunu_sayar(capsys, kapi_taramasi):
+    a, b = ACIK[0], ACIK[1]
+    r = ornek(**{**dict.fromkeys(ACIK, "dusuk"), a: "orta", b: "yuksek", YOK_SAYILAN: "yuksek"})
+    assert kapi_taramasi(r, "--esik", "yuksek") == CIKIS_BULGU
+    out = capsys.readouterr().out
+    assert f"Kapı kapalı: 1 bulgu (eşik: yuksek; 1 yok sayıldı; {len(ACIK) - 1} eşiğin altında)" in out
+    assert f"  - {b} (" in out
+    assert f"  - {a} (" not in out
+    assert kapi_taramasi(r, "--esik", "orta") == CIKIS_BULGU
+    assert "Kapı kapalı: 2 bulgu (eşik: orta;" in capsys.readouterr().out
+    assert kapi_taramasi(r, "--esik", "dusuk") == CIKIS_BULGU
+    assert f"Kapı kapalı: {len(ACIK)} bulgu (eşik: dusuk; 1 yok sayıldı)" in capsys.readouterr().out
+
+
+def test_tara_hepsi_esik_altindaysa_0(capsys, kapi_taramasi):
+    r = ornek(**dict.fromkeys(ACIK, "orta"))
+    assert kapi_taramasi(r, "--esik", "yuksek") == CIKIS_TEMIZ
+    assert f"Kapı açık: kapatan bulgu yok (eşik: yuksek; 1 yok sayıldı; {len(ACIK)} eşiğin altında)" in (
+        capsys.readouterr().out
+    )
+
+
+def test_tara_gecersiz_esik_2():
+    with pytest.raises(SystemExit) as e:
+        cli.main(["tara", "--hedef", str(HEDEF), "--kurallar", str(KURALLAR), "--esik", "kritik"])
+    assert e.value.code == CIKIS_AYAR
+
+
+def test_tara_yalniz_yeni_ayni_bulgular_0(tmp_path, capsys, kapi_taramasi):
+    assert kapi_taramasi(ornek(), "--yalniz-yeni", eski_rapor(tmp_path, ORNEK)) == CIKIS_TEMIZ
+    out = capsys.readouterr().out
+    beklenen = f"(eşik: dusuk; yalnızca yeni bulgular; 1 yok sayıldı; {len(ACIK)} eski raporda da var)"
+    assert f"Kapı açık: kapatan bulgu yok {beklenen}" in out
+
+
+def test_tara_yalniz_yeni_yalnizca_yeni_parmak_izi_sayilir(tmp_path, capsys, kapi_taramasi):
+    eski = copy.deepcopy(ORNEK)
+    yeni = ACIK[-1]
+    eski["bulgular"] = [b for b in eski["bulgular"] if b["parmak_izi"] != yeni]
+    assert kapi_taramasi(ornek(), "--yalniz-yeni", eski_rapor(tmp_path, eski)) == CIKIS_BULGU
+    out = capsys.readouterr().out
+    assert "Kapı kapalı: 1 bulgu (eşik: dusuk; yalnızca yeni bulgular;" in out
+    assert f"{len(ACIK) - 1} eski raporda da var" in out
+    assert f"  - {yeni} (" in out
+
+
+def test_tara_yalniz_yeni_ve_esik_birlikte(tmp_path, kapi_taramasi):
+    eski = copy.deepcopy(ORNEK)
+    yeni = ACIK[-1]
+    eski["bulgular"] = [b for b in eski["bulgular"] if b["parmak_izi"] != yeni]
+    r = ornek(**{yeni: "orta"})
+    assert kapi_taramasi(r, "--yalniz-yeni", eski_rapor(tmp_path, eski), "--esik", "yuksek") == CIKIS_TEMIZ
+    assert kapi_taramasi(r, "--yalniz-yeni", eski_rapor(tmp_path, eski), "--esik", "orta") == CIKIS_BULGU
+
+
+def test_tara_yalniz_yeni_eski_rapor_ayni_klasorde_olabilir(tmp_path, kapi_taramasi):
+    """Eski rapor taramadan önce okunur; yeni rapor aynı yola yazılsa da karşılaştırma bozulmaz."""
+    yol = tmp_path / "raporlar" / "rapor.json"
+    yol.parent.mkdir()
+    yol.write_text(json.dumps(ORNEK, ensure_ascii=False), encoding="utf-8")
+    r = ornek()
+    r["bulgular"] = []
+    assert kapi_taramasi(r, "--yalniz-yeni", str(yol)) == CIKIS_TEMIZ
+    assert json.loads(yol.read_text(encoding="utf-8"))["bulgular"] == []  # yeni rapor yazıldı
+
+
+@pytest.mark.parametrize(
+    ("icerik", "mesaj"),
+    [
+        (None, "rapor.json"),  # dosya yok
+        ("{", "JSON okunamadı"),
+        ('{"sema_surumu": 1}', "Rapor şemaya uymuyor"),
+    ],
+)
+def test_tara_yalniz_yeni_bozuk_eski_rapor_taramadan_once_2(tmp_path, capsys, kapi_taramasi, icerik, mesaj):
+    yol = tmp_path / "eski" / "rapor.json"
+    if icerik is not None:
+        yol.parent.mkdir()
+        yol.write_text(icerik, encoding="utf-8")
+    assert kapi_taramasi(ornek(), "--yalniz-yeni", str(yol)) == CIKIS_AYAR
+    assert mesaj in capsys.readouterr().err
+    assert kapi_taramasi.istekler == []  # hedefe hiç istek atılmadı
+    assert not (tmp_path / "raporlar").exists()
+
+
+def test_tara_yalniz_yeni_baska_hedef_uyarisi(tmp_path, capsys, kapi_taramasi):
+    eski = copy.deepcopy(ORNEK)
+    eski["tarama"]["hedef"] = "http://staging.example:8000"
+    assert kapi_taramasi(ornek(), "--yalniz-yeni", eski_rapor(tmp_path, eski)) == CIKIS_TEMIZ
+    assert "Uyarı: --yalniz-yeni raporu başka bir hedefe ait (http://staging.example:8000)" in (
+        capsys.readouterr().err
+    )
+
+
+def test_tara_hic_denenmediyse_kapi_karari_verilmez(tmp_path, capsys, kapi_taramasi):
+    r = ornek()
+    r["bulgular"] = []
+    for h in r["harita"]:
+        h.update(gercek=None, sonuc="denenemedi", aciklama="Hedef sıfırlanamadı")
+    assert kapi_taramasi(r, "--yalniz-yeni", eski_rapor(tmp_path, ORNEK)) == CIKIS_ULASILAMADI
+    assert "Kapı" not in capsys.readouterr().out
