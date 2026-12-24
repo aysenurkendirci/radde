@@ -1,0 +1,1870 @@
+{
+  "findings": [
+    {
+      "id": "01-api1-bola-read-GET--iadeler-{id}-musteri1-satici1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:56 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "6793c2b8-af06-1267-bb81-bbdbdb4d3305"
+      ],
+      "timestamp": "2026-12-24T20:52:56.653712378Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--iadeler-{id}-musteri1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:56 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "aac2796e-5f1e-3c0f-68ab-cbb99f7cf6d9"
+      ],
+      "timestamp": "2026-12-24T20:52:56.703839515Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--iadeler-{id}-satici1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:56 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "226928ee-211d-9355-2645-2c15e55fef15"
+      ],
+      "timestamp": "2026-12-24T20:52:56.753937037Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--iadeler-{id}-musteri1-satici1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:56 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "3acd7480-7079-e31a-f8d0-e8c382a1c4dc"
+      ],
+      "timestamp": "2026-12-24T20:52:57.204159781Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--iadeler-{id}-musteri1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:56 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "742dc856-a323-bf32-524d-f885e3d37895"
+      ],
+      "timestamp": "2026-12-24T20:52:57.254259057Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--iadeler-{id}-satici1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:56 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "6f3a5560-3842-4fb6-b336-37926b3dddf2"
+      ],
+      "timestamp": "2026-12-24T20:52:57.304265987Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--iadeler-{id}-musteri1-satici1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:57 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "9c3b5741-2829-bfe9-8777-86da9bd32db0"
+      ],
+      "timestamp": "2026-12-24T20:52:57.704451947Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--iadeler-{id}-musteri1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:57 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "956337f8-0863-2069-f1cb-5685d85ed633"
+      ],
+      "timestamp": "2026-12-24T20:52:57.753462168Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--iadeler-{id}-satici1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "79",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:57 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"acildi\",\"neden\":null}",
+          "body_hash": "18658c3e1ce2bfae9f8b71f5865c877df33de94a602ccd39ad94a8398729a104",
+          "size": 79,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "2ed6ad9e-95ea-81fa-98de-f86899c83b77"
+      ],
+      "timestamp": "2026-12-24T20:52:57.803111763Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-POST--iadeler-{id}-onay-satici1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/iadeler/{id}/onay",
+      "method": "POST",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "82",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:58 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"siparis_id\":2,\"acan_id\":1,\"satici_id\":3,\"durum\":\"onaylandi\",\"neden\":null}",
+          "body_hash": "4964572b1e750e8ca5592ccc5833c16df3aef8fdacae13e171a0fc1355af6f17",
+          "size": 82,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "2097e0e5-3ffe-ec53-626e-36a73594ab93"
+      ],
+      "timestamp": "2026-12-24T20:52:58.815375517Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--kullanicilar-{id}-musteri1-satici1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:52:59 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "bf9f8912-1db2-adbe-d277-17dfffd12d03"
+      ],
+      "timestamp": "2026-12-24T20:53:00.670451779Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--kullanicilar-{id}-musteri1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:00 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "1b58a83b-f961-c28b-e72e-8486a6142756"
+      ],
+      "timestamp": "2026-12-24T20:53:00.720356553Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--kullanicilar-{id}-musteri1-satici1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:00 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "ab1d164e-fa33-9804-ba35-63ec127ea92c"
+      ],
+      "timestamp": "2026-12-24T20:53:01.219636584Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--kullanicilar-{id}-musteri1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:00 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "97f27286-c254-9efa-4670-f4ca14b6d706"
+      ],
+      "timestamp": "2026-12-24T20:53:01.270500435Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--kullanicilar-{id}-musteri1-satici1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:01 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "4b3bd921-94d4-adfc-fad5-5be64a5741ee"
+      ],
+      "timestamp": "2026-12-24T20:53:01.719816765Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--kullanicilar-{id}-musteri1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:01 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "6cabad8a-595b-e470-c9db-864777daf2ad"
+      ],
+      "timestamp": "2026-12-24T20:53:01.769557106Z"
+    },
+    {
+      "id": "02-api1-bola-write-PATCH--kullanicilar-{id}-musteri1-satici1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Modification (Write)",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "PATCH",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:02 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "8fab72b6-ec10-6075-3101-5bdbdf82df0a"
+      ],
+      "timestamp": "2026-12-24T20:53:02.882988133Z"
+    },
+    {
+      "id": "02-api1-bola-write-PATCH--kullanicilar-{id}-musteri1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Modification (Write)",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/kullanicilar/{id}",
+      "method": "PATCH",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "99",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:02 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"ad\":\"musteri1\",\"rol\":\"musteri\",\"adres\":\"Örnek Mah. 1, Ankara\",\"telefon\":\"0500 000 00 01\"}",
+          "body_hash": "c292a025387cc0f13d6628b403ae8e75b9f5b5d9bd5081e1fefa459cb1ac914c",
+          "size": 99,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "17e0c5e4-1cc1-6b99-e54b-5a8113397b87"
+      ],
+      "timestamp": "2026-12-24T20:53:02.932414748Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-musteri2-satici2",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "satici2",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:03 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "6e37d2ce-1dd6-565e-b6f4-e74c3be6c40e"
+      ],
+      "timestamp": "2026-12-24T20:53:04.58207031Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-musteri2-musteri1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "musteri1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:03 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "3209d296-3fa6-78a7-44bb-4c5996920deb"
+      ],
+      "timestamp": "2026-12-24T20:53:04.632026941Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-musteri2-satici1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:03 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "7a433ec2-3a7e-6f5b-d8a5-5dbaf48ff10c"
+      ],
+      "timestamp": "2026-12-24T20:53:04.682456629Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-musteri2-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "498bf768-7ac5-f43d-71da-488e787a9837"
+      ],
+      "timestamp": "2026-12-24T20:53:04.731363027Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-musteri1-satici1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "230",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450},{\"id\":2,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"teslim_edildi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}]",
+          "body_hash": "103c77f91302cb7963a198ca2e1b52b93d51167dc865ea4d7c1e52df04b8dbd8",
+          "size": 230,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "47bb5c5f-d3f2-c941-5281-a84d4ceff8dc"
+      ],
+      "timestamp": "2026-12-24T20:53:04.932953908Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-musteri1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "230",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450},{\"id\":2,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"teslim_edildi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}]",
+          "body_hash": "103c77f91302cb7963a198ca2e1b52b93d51167dc865ea4d7c1e52df04b8dbd8",
+          "size": 230,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "1e870a68-3146-a233-ea3c-b3276413c8a5"
+      ],
+      "timestamp": "2026-12-24T20:53:04.981791473Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-musteri2-satici2",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "satici2",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "565dbd62-898f-b6ba-0cd8-90d1f761502b"
+      ],
+      "timestamp": "2026-12-24T20:53:05.082490907Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-musteri2-musteri1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "musteri1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "7dd955b2-e236-4ef2-1033-3576b54eb983"
+      ],
+      "timestamp": "2026-12-24T20:53:05.132783133Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-musteri2-satici1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "b1c4e7e4-982c-feff-36c5-002f19eaf5e1"
+      ],
+      "timestamp": "2026-12-24T20:53:05.182138315Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-musteri2-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri2",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "2",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[]",
+          "body_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "size": 2,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "d5f589c5-6d5c-6672-7e83-fae145539499"
+      ],
+      "timestamp": "2026-12-24T20:53:05.232541494Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-musteri1-satici1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "230",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450},{\"id\":2,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"teslim_edildi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}]",
+          "body_hash": "103c77f91302cb7963a198ca2e1b52b93d51167dc865ea4d7c1e52df04b8dbd8",
+          "size": 230,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "971514e0-8b7b-69f4-39a6-4b4b839bb210"
+      ],
+      "timestamp": "2026-12-24T20:53:05.432886562Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-musteri1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "230",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:04 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "[{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450},{\"id\":2,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"teslim_edildi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}]",
+          "body_hash": "103c77f91302cb7963a198ca2e1b52b93d51167dc865ea4d7c1e52df04b8dbd8",
+          "size": 230,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "3a652ee8-8f30-9ff9-6fee-1b1b9f9401c8"
+      ],
+      "timestamp": "2026-12-24T20:53:05.482278108Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--siparisler-{id}-musteri1-satici1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:07 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "7dae40f5-ff56-9cc9-abea-e3f3eec35157"
+      ],
+      "timestamp": "2026-12-24T20:53:07.932231049Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--siparisler-{id}-musteri1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:07 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "744d3e00-7ed1-b456-b105-3f4d4881b256"
+      ],
+      "timestamp": "2026-12-24T20:53:07.982484505Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--siparisler-{id}-satici1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:07 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "df020900-4df6-3d48-b696-a5ab566967cb"
+      ],
+      "timestamp": "2026-12-24T20:53:08.033353221Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-{id}-musteri1-satici1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:07 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "23c23735-5776-6e54-4c24-6145b1924f45"
+      ],
+      "timestamp": "2026-12-24T20:53:08.48228796Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-{id}-musteri1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:07 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "b83dcaac-43ef-0c03-ae88-686a02d776c2"
+      ],
+      "timestamp": "2026-12-24T20:53:08.532396161Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-{id}-satici1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:07 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "3d613416-7056-6d28-843a-5d15b49cff7a"
+      ],
+      "timestamp": "2026-12-24T20:53:08.582578752Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-{id}-musteri1-satici1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:08 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "1d17bcaa-53ce-d349-4e54-6ad2424308e8"
+      ],
+      "timestamp": "2026-12-24T20:53:08.982333902Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-{id}-musteri1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:08 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "a3522255-f704-fa71-1f10-1ee776741457"
+      ],
+      "timestamp": "2026-12-24T20:53:09.032388714Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-{id}-satici1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "110",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:08 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"odendi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "5e610c40a461bea34d0458ca906feb79926caf84d9f27284d8444636cb793837",
+          "size": 110,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "24af0b2a-852d-3d0d-c05c-009f4e20c8d8"
+      ],
+      "timestamp": "2026-12-24T20:53:09.082714788Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--siparisler-{id}-fatura-musteri1-satici1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:11 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "edc85655-f63e-84de-a7b6-af1e4808bc3d"
+      ],
+      "timestamp": "2026-12-24T20:53:11.982600093Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--siparisler-{id}-fatura-musteri1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:11 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "34cf06e3-0446-724a-bb5c-221b3f141bfe"
+      ],
+      "timestamp": "2026-12-24T20:53:12.033148295Z"
+    },
+    {
+      "id": "01-api1-bola-read-GET--siparisler-{id}-fatura-satici1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access (Read)",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:11 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "61f853dc-c368-7395-0408-0d08302d696a"
+      ],
+      "timestamp": "2026-12-24T20:53:12.082623391Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-{id}-fatura-musteri1-satici1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:11 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "4d6d39dd-4624-c920-08a7-b91742706847"
+      ],
+      "timestamp": "2026-12-24T20:53:12.532221209Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-{id}-fatura-musteri1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:11 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "7ca4c213-f0a1-fd1d-722b-d032cb8a6dd1"
+      ],
+      "timestamp": "2026-12-24T20:53:12.581947396Z"
+    },
+    {
+      "id": "05-api3-excessive-data-exposure-GET--siparisler-{id}-fatura-satici1-admin1",
+      "category": "API3:2023",
+      "name": "Excessive Data Exposure - Sensitive Fields in Response",
+      "description": "",
+      "severity": "MEDIUM",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:11 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "6b5a532d-86bd-ee21-74f2-ad69fb82940b"
+      ],
+      "timestamp": "2026-12-24T20:53:12.6328758Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-{id}-fatura-musteri1-satici1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:12 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "5a051e62-4e1a-5365-0177-407652fe21cb"
+      ],
+      "timestamp": "2026-12-24T20:53:13.032477323Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-{id}-fatura-musteri1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "musteri1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:12 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "595af516-7613-a674-1397-2b82dc1c6c37"
+      ],
+      "timestamp": "2026-12-24T20:53:13.082784829Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-GET--siparisler-{id}-fatura-satici1-admin1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/fatura",
+      "method": "GET",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "106",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:12 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"siparis_id\":1,\"musteri_ad\":\"musteri1\",\"adres\":\"Örnek Mah. 1, Ankara\",\"urun_ad\":\"Kulaklık\",\"tutar\":450}",
+          "body_hash": "5ff5a8247a2ab07346aa60730331a770e0d255a14ada90d73c2a2b123365295c",
+          "size": 106,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "b9b60923-33e1-611d-35a0-938c68524530"
+      ],
+      "timestamp": "2026-12-24T20:53:13.132116312Z"
+    },
+    {
+      "id": "06-api5-bfla-admin-access-POST--siparisler-{id}-iptal-musteri1-satici1",
+      "category": "API5:2023",
+      "name": "BFLA - Unauthorized Admin Endpoint Access",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/siparisler/{id}/iptal",
+      "method": "POST",
+      "attacker_role": "musteri1",
+      "victim_role": "satici1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "116",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:14 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"musteri_id\":1,\"urun_id\":1,\"satici_id\":3,\"durum\":\"iptal_edildi\",\"adres\":\"Örnek Mah. 1, Ankara\",\"tutar\":450}",
+          "body_hash": "137d5bc4264e102aa6fc73a676ca1c8a14efee5f51bc75b216856338ede0ae66",
+          "size": 116,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "c461027a-06c4-724f-e06f-8eb6f5d0afce"
+      ],
+      "timestamp": "2026-12-24T20:53:15.583929488Z"
+    },
+    {
+      "id": "02-api1-bola-write-PATCH--urunler-{id}-satici1-admin1",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Modification (Write)",
+      "description": "",
+      "severity": "CRITICAL",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/urunler/{id}",
+      "method": "PATCH",
+      "attacker_role": "satici1",
+      "victim_role": "admin1",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Content-Length": "51",
+            "Content-Type": "application/json",
+            "Date": "Thu, 24 Dec 2026 20:53:20 GMT",
+            "Server": "uvicorn"
+          },
+          "body": "{\"id\":1,\"satici_id\":3,\"ad\":\"Kulaklık\",\"fiyat\":450}",
+          "body_hash": "b71c4f054cced3821b7c5298941d1614ed3ce5bc7fce8baa06a43220d6a4958e",
+          "size": 51,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "25168892-6bac-2959-0d5d-21fecae152b7"
+      ],
+      "timestamp": "2026-12-24T20:53:21.783643675Z"
+    }
+  ],
+  "stats": {
+    "total_tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "findings": 50,
+    "critical": 22,
+    "high": 11,
+    "medium": 17,
+    "low": 0,
+    "info": 0,
+    "duration": 32568059958,
+    "operation_count": 25,
+    "role_count": 6,
+    "templates_loaded": 8
+  }
+}

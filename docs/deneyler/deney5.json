@@ -1,0 +1,285 @@
+{
+  "acik_sayisi": 20,
+  "bulunamayan_gozlem": {
+    "B-03": {
+      "musteri1: odendi → 422": 6,
+      "musteri2: odendi → 422": 12
+    },
+    "B-07": {
+      "satici1: iptal_edildi → 409": 2,
+      "satici2: iptal_edildi → 409": 6
+    },
+    "F-02": {
+      "satici1: — → 409": 3,
+      "satici2: — → 409": 9
+    },
+    "F-03": {
+      "musteri1: — → 422": 4,
+      "musteri2: — → 422": 8
+    },
+    "F-04": {
+      "musteri1: odendi → 409": 4,
+      "musteri2: odendi → 404": 8
+    },
+    "F-05": {
+      "musteri1: — → 422": 6,
+      "musteri2: — → 422": 12
+    },
+    "D-01": {
+      "musteri1: iptal_edildi → 409": 1,
+      "musteri1: iptal_edildi → 422": 2,
+      "musteri1: odendi → 200": 1,
+      "musteri2: iptal_edildi → 422": 4,
+      "musteri2: odendi → 404": 4
+    },
+    "D-02": {
+      "musteri1: odendi → 409": 2,
+      "musteri1: odendi → 422": 2,
+      "musteri2: odendi → 404": 4,
+      "musteri2: odendi → 422": 4
+    },
+    "D-03": {
+      "satici1: iptal_edildi → 409": 2,
+      "satici2: iptal_edildi → 409": 6
+    }
+  },
+  "hadrian": {
+    "bulunan": [
+      "B-01",
+      "B-02",
+      "B-04",
+      "B-05",
+      "B-06",
+      "B-08",
+      "D-04",
+      "D-05",
+      "D-06",
+      "F-01",
+      "F-06"
+    ],
+    "bulunamayan": [
+      "B-03",
+      "B-07",
+      "D-01",
+      "D-02",
+      "D-03",
+      "F-02",
+      "F-03",
+      "F-04",
+      "F-05"
+    ],
+    "tetiklenip_raporlanmayan": [],
+    "recall": 0.55,
+    "sinif": {
+      "BOLA": {
+        "toplam": 8,
+        "bulunan": 6,
+        "recall": 0.75
+      },
+      "BFLA": {
+        "toplam": 6,
+        "bulunan": 2,
+        "recall": 0.333
+      },
+      "DURUM": {
+        "toplam": 6,
+        "bulunan": 3,
+        "recall": 0.5
+      }
+    },
+    "kesinlik_tum": {
+      "bulgu": {
+        "acikli": 179,
+        "duzeltilmis": 50
+      },
+      "dogru": 78,
+      "yanlis": {
+        "acikli": 101,
+        "duzeltilmis": 50
+      },
+      "precision": 0.341,
+      "tekil": {
+        "acikli": 74,
+        "duzeltilmis": 29,
+        "dogru": 25,
+        "precision": 0.243
+      }
+    },
+    "kesinlik_yetki": {
+      "bulgu": {
+        "acikli": 119,
+        "duzeltilmis": 33
+      },
+      "dogru": 52,
+      "yanlis": {
+        "acikli": 67,
+        "duzeltilmis": 33
+      },
+      "precision": 0.342,
+      "tekil": {
+        "acikli": 50,
+        "duzeltilmis": 20,
+        "dogru": 17,
+        "precision": 0.243
+      }
+    },
+    "kategori": {
+      "acikli": {
+        "API1": 54,
+        "API3": 60,
+        "API5": 65
+      },
+      "duzeltilmis": {
+        "API1": 14,
+        "API3": 17,
+        "API5": 19
+      }
+    },
+    "kategori_sinif": {
+      "API1->BOLA": 23,
+      "API3->BFLA": 10,
+      "API3->BOLA": 16,
+      "API5->BFLA": 10,
+      "API5->BOLA": 16,
+      "API5->DURUM": 3
+    },
+    "duzeltilmis_yanlis_neden": {
+      "kayıtsız uç (liste ya da oluşturma), yanıt rolün izinli verisi": 12,
+      "saldırgan kaydın sahibi": 38
+    },
+    "istek": {
+      "acikli": 601,
+      "duzeltilmis": 601
+    }
+  },
+  "radde": {
+    "bulunan": [
+      "B-01",
+      "B-02",
+      "B-03",
+      "B-04",
+      "B-07",
+      "D-01",
+      "D-02",
+      "D-03",
+      "D-04",
+      "D-05",
+      "D-06",
+      "F-01",
+      "F-04",
+      "F-06"
+    ],
+    "recall": 0.7,
+    "precision": 1.0,
+    "sinif": {
+      "BOLA": {
+        "toplam": 8,
+        "bulunan": 5,
+        "recall": 0.625
+      },
+      "BFLA": {
+        "toplam": 6,
+        "bulunan": 3,
+        "recall": 0.5
+      },
+      "DURUM": {
+        "toplam": 6,
+        "bulunan": 6,
+        "recall": 1.0
+      }
+    }
+  },
+  "karsilastirma": {
+    "ikisi": [
+      "B-01",
+      "B-02",
+      "B-04",
+      "D-04",
+      "D-05",
+      "D-06",
+      "F-01",
+      "F-06"
+    ],
+    "yalniz_hadrian": [
+      "B-05",
+      "B-06",
+      "B-08"
+    ],
+    "yalniz_radde": [
+      "B-03",
+      "B-07",
+      "D-01",
+      "D-02",
+      "D-03",
+      "F-04"
+    ],
+    "hicbiri": [
+      "F-02",
+      "F-03",
+      "F-05"
+    ],
+    "birlesim_recall": 0.85
+  },
+  "acik_bulgulari": {
+    "B-01": [
+      "musteri2 API1 01",
+      "musteri2 API3 05",
+      "musteri2 API5 06"
+    ],
+    "B-02": [
+      "musteri2 API1 01",
+      "musteri2 API3 05",
+      "musteri2 API5 06"
+    ],
+    "B-04": [
+      "musteri2 API1 01",
+      "musteri2 API3 05",
+      "musteri2 API5 06"
+    ],
+    "B-05": [
+      "musteri2 API1 01",
+      "musteri2 API3 05",
+      "musteri2 API5 06"
+    ],
+    "B-06": [
+      "satici2 API1 02"
+    ],
+    "B-08": [
+      "musteri2 API1 02"
+    ],
+    "D-04": [
+      "musteri1 API5 06"
+    ],
+    "D-05": [
+      "satici1 API5 06"
+    ],
+    "D-06": [
+      "musteri1 API5 06"
+    ],
+    "F-01": [
+      "musteri1 API3 05",
+      "musteri1 API5 06",
+      "musteri2 API3 05",
+      "musteri2 API5 06"
+    ],
+    "F-06": [
+      "satici1 API3 05",
+      "satici1 API5 06",
+      "satici2 API3 05",
+      "satici2 API5 06"
+    ]
+  },
+  "ortam": {
+    "arac": "Hadrian v1.0.0 (praetorian-inc/hadrian, 9513d9e)",
+    "calistirma": 51664998764,
+    "toplam_istek": {
+      "acikli": 691,
+      "duzeltilmis": 691
+    },
+    "radde_istek": {
+      "acikli": 2555,
+      "duzeltilmis": 2529
+    },
+    "radde_kombinasyon": 294
+  }
+}
