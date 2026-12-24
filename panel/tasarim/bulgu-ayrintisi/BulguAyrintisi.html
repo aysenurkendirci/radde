@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulgu Ayrıntısı — Radde Panel</title>
+  <!-- Tasarım prototipi: Tailwind CDN yalnızca burada. Gerçek panelde (React + Vite) Tailwind npm ile kurulur. -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'success': '#166534', 'success-container': '#DCFCE7', 'on-success-container': '#14532D',
+            'warning': '#854D0E', 'warning-container': '#FEF3C7', 'on-warning-container': '#713F12',
+            'light-primary': '#1B365D', 'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#DCE8F5', 'light-on-primary-container': '#13294B',
+            'light-secondary': '#245B96',
+            'light-error': '#BA1A1A', 'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6', 'light-on-error-container': '#93000A',
+            'light-background': '#EEF2F7', 'light-on-background': '#1E293B',
+            'light-surface': '#F8FAFC', 'light-surface-container': '#DCE4EE', 'light-surface-container-low': '#E6ECF3',
+            'light-on-surface': '#1E293B', 'light-on-surface-variant': '#475569',
+            'light-outline': '#64748B', 'light-outline-variant': '#CBD5E1',
+            'light-inverse-surface': '#1E293B',
+          },
+          borderRadius: { 'sm': '2px', 'DEFAULT': '4px', 'md': '6px', 'lg': '8px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '12px', 'gutter-lg': '16px', 'gutter-xl': '24px', 'section': '32px' },
+          fontFamily: {
+            'headline': ['"Manrope"', 'sans-serif'], 'title': ['"Manrope"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'], 'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px' }], 'body-sm': ['13px', { lineHeight: '19px' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '20px' }], 'mono-sm': ['12px', { lineHeight: '18px' }],
+          },
+          transitionDuration: { 'state-change': '100ms' },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Instrument+Sans:wght@400;600&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background: rgb(15 23 42 / 0.45); }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Ortak kenar çubuğu (gerçek panelde tek bir Yerlesim bileşeni) -->
+    <aside class="w-full lg:w-[220px] shrink-0 bg-light-primary-container text-light-on-primary-container border-b lg:border-b-0 lg:border-r border-light-outline-variant">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm font-semibold" aria-hidden="true">R</span>
+          <div>
+            <p class="font-headline text-title-md leading-none">Radde Panel</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Statik · sunucu gerekmez</p>
+          </div>
+        </div>
+        <nav aria-label="Ana gezinme" class="flex flex-col gap-gutter-xs">
+          <a href="../radde-haritasi/RaddeHaritasi.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded hover:bg-light-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_on</span><span>Radde Haritası</span>
+          </a>
+          <a href="../rapor-yukleme-ozet/RaporYuklemeVeOzet.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded hover:bg-light-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span><span>Rapor Yükle</span>
+          </a>
+          <a href="../surum-farki/SurumFarki.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded hover:bg-light-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span><span>Sürüm Farkı</span>
+          </a>
+        </nav>
+        <div class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase">Etkin rapor</span>
+          <div class="p-gutter-md rounded bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface break-all">ornekler/rapor-ornek.json</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">24.12.2026 11:42 · 24.8 KB</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-light-surface border-b border-light-outline-variant px-gutter-lg sm:px-gutter-xl py-gutter-lg">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <!-- Geldiği ekrana döner (harita, özet tablosu veya fark listesi) -->
+            <a id="geri-don" href="../radde-haritasi/RaddeHaritasi.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:underline">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span><span>Geri dön</span>
+            </a>
+            <nav aria-label="Bulgular arasında geçiş" class="flex items-center gap-gutter-sm font-label text-label-sm">
+              <span aria-disabled="true" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant opacity-40">‹ Önceki</span>
+              <span class="text-light-on-surface-variant tabular-nums">1 / 7</span>
+              <a href="?bulgu=siparis.iptal/musteri/baskasi/teslim_edildi" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant hover:bg-light-surface-container-low">Sonraki ›</a>
+            </nav>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <h1 class="font-headline text-headline-lg text-light-on-surface">siparis.iptal</h1>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-error text-light-on-error font-label text-label-sm">BOLA · Kritik</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant break-all">Bulgu kimliği: siparis.iptal/musteri/baskasi/kargolandi</p>
+            </div>
+            <button type="button" id="yanlis-alarm-ac" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span><span>Yanlış alarm olarak işaretle</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-lg sm:px-gutter-xl py-gutter-xl">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-section">
+
+          <section aria-label="İhlal özeti ve en kısa yol" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-label text-label-sm text-light-outline uppercase">Kural ve gerçek</h2>
+              <dl class="flex flex-col gap-gutter-xs font-body text-body-sm">
+                <div class="flex flex-wrap justify-between gap-gutter-sm border-b border-light-surface-container pb-gutter-xs"><dt class="text-light-on-surface-variant">Rol</dt><dd class="font-mono text-mono-sm">musteri</dd></div>
+                <div class="flex flex-wrap justify-between gap-gutter-sm border-b border-light-surface-container pb-gutter-xs"><dt class="text-light-on-surface-variant">İsteği yapan</dt><dd class="font-mono text-mono-sm">musteri_b</dd></div>
+                <div class="flex flex-wrap justify-between gap-gutter-sm border-b border-light-surface-container pb-gutter-xs"><dt class="text-light-on-surface-variant">Kaydın sahibi</dt><dd class="font-mono text-mono-sm">musteri_a (baskasi)</dd></div>
+                <div class="flex flex-wrap justify-between gap-gutter-sm border-b border-light-surface-container pb-gutter-xs"><dt class="text-light-on-surface-variant">Aşama</dt><dd class="font-mono text-mono-sm">kargolandi</dd></div>
+                <div class="flex flex-wrap justify-between gap-gutter-sm border-b border-light-surface-container pb-gutter-xs"><dt class="text-light-on-surface-variant">Kural</dt><dd class="font-label text-label-lg">Yasak</dd></div>
+                <div class="flex flex-wrap justify-between gap-gutter-sm"><dt class="text-light-on-surface-variant">Gerçek</dt><dd class="font-label text-label-lg text-light-error">İzinli · yeniden okumayla doğrulandı</dd></div>
+              </dl>
+              <p class="mt-gutter-xs p-gutter-sm rounded bg-light-surface-container-low font-body text-body-sm text-light-on-surface-variant">
+                <strong class="text-light-on-surface">Neden BOLA?</strong> Hem sahiplik (<span class="font-mono">baskasi</span>) hem aşama (<span class="font-mono">kargolandi</span>) kurala aykırı. Sınıf önceliği: rol (BFLA) → sahiplik (BOLA) → aşama (DURUM).
+              </p>
+            </article>
+
+            <article class="lg:col-span-2 bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-md">En kısa ihlal yolu</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Açığa götüren en az adım ve her adımı yapan kullanıcı:</p>
+              </div>
+              <ol class="flex flex-wrap items-center gap-gutter-sm">
+                <li class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col"><span class="font-mono text-mono-sm">1. sipariş ver</span><span class="font-body text-body-sm text-light-on-surface-variant">musteri_a</span></li>
+                <li aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline">arrow_forward</li>
+                <li class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col"><span class="font-mono text-mono-sm">2. öde</span><span class="font-body text-body-sm text-light-on-surface-variant">musteri_a</span></li>
+                <li aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline">arrow_forward</li>
+                <li class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col"><span class="font-mono text-mono-sm">3. kargolat</span><span class="font-body text-body-sm text-light-on-surface-variant">satici</span></li>
+                <li aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline">arrow_forward</li>
+                <li class="px-gutter-md py-gutter-sm rounded bg-light-error-container border border-light-error flex flex-col text-light-on-error-container"><span class="font-mono text-mono-sm font-semibold">4. iptal et 🔴</span><span class="font-body text-body-sm">musteri_b</span></li>
+              </ol>
+            </article>
+          </section>
+
+          <section aria-labelledby="kanit-baslik" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 id="kanit-baslik" class="font-headline text-headline-md">Kanıt</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Token'lar raporda hiç yer almaz; yerlerinde değişken adı yazılır.</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+              <article class="bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm min-w-0">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                  <h3 class="font-title text-title-md">1. İhlal isteği</h3>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">musteri_b</span>
+                </header>
+                <pre class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md font-mono text-mono-sm overflow-x-auto">POST /siparis/42/iptal HTTP/1.1
+Host: localhost:8000
+Authorization: Bearer $TOKEN_MUSTERI_B
+Content-Type: application/json
+
+{"neden": "vazgectim"}</pre>
+              </article>
+              <article class="bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm min-w-0">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                  <h3 class="font-title text-title-md">2. Yanıt</h3>
+                  <span class="font-mono text-mono-sm">200 OK</span>
+                </header>
+                <pre class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md font-mono text-mono-sm overflow-x-auto">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 42,
+  "durum": "iptal_edildi"
+}</pre>
+              </article>
+              <article class="bg-light-surface border border-light-error rounded p-gutter-lg flex flex-col gap-gutter-sm min-w-0">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                  <h3 class="font-title text-title-md">3. Doğrulama (yeniden okuma)</h3>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">musteri_a</span>
+                </header>
+                <pre class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md font-mono text-mono-sm overflow-x-auto">GET /siparis/42 HTTP/1.1
+Authorization: Bearer $TOKEN_MUSTERI_A
+
+→ "durum": "kargolandi"  (önce)
+→ "durum": "iptal_edildi" (sonra)</pre>
+                <p class="font-body text-body-sm text-light-error font-semibold">Kaydın durumu gerçekten değişti: işlem uygulandı.</p>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="komut-baslik">
+            <article class="bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <div>
+                  <h2 id="komut-baslik" class="font-title text-title-md">Yeniden üretme komutu</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Gerekenler: <span class="font-mono">curl</span>, <span class="font-mono">jq</span>. Önce <span class="font-mono">HEDEF</span> ve <span class="font-mono">TOKEN_&lt;KULLANICI&gt;</span> değişkenlerini tanımlayın.</p>
+                </div>
+                <button type="button" id="komut-kopyala" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-label-lg">
+                  <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">content_copy</span><span data-etiket>Komutu kopyala</span>
+                </button>
+              </header>
+              <pre id="komut" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md font-mono text-mono-sm overflow-x-auto">set -e
+# HEDEF=http://localhost:8000  TOKEN_MUSTERI_A=...  TOKEN_MUSTERI_B=...  TOKEN_SATICI=...
+
+# 1. musteri_a sipariş verir
+SIPARIS_ID=$(curl -fsS -X POST "$HEDEF/siparis" \
+  -H "Authorization: Bearer $TOKEN_MUSTERI_A" \
+  -H "Content-Type: application/json" \
+  -d '{"urunler": [{"urun_id": 1, "adet": 1}]}' | jq -r '.id')
+
+# 2. musteri_a öder
+curl -fsS -X POST "$HEDEF/siparis/$SIPARIS_ID/odeme" -H "Authorization: Bearer $TOKEN_MUSTERI_A"
+
+# 3. satici kargolar
+curl -fsS -X POST "$HEDEF/siparis/$SIPARIS_ID/kargo" -H "Authorization: Bearer $TOKEN_SATICI"
+
+# 4. İhlal: musteri_b, musteri_a'nın kargolanmış siparişini iptal eder
+curl -sS -i -X POST "$HEDEF/siparis/$SIPARIS_ID/iptal" \
+  -H "Authorization: Bearer $TOKEN_MUSTERI_B" \
+  -H "Content-Type: application/json" \
+  -d '{"neden": "vazgectim"}'
+
+# 5. Doğrulama: "iptal_edildi" yazıyorsa açık yeniden üretildi
+curl -fsS "$HEDEF/siparis/$SIPARIS_ID" -H "Authorization: Bearer $TOKEN_MUSTERI_A" | jq -r '.durum'</pre>
+            </article>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="yanlis-alarm" aria-labelledby="ya-baslik" class="rounded border border-light-outline-variant bg-light-surface text-light-on-surface p-0 w-[calc(100%-32px)] max-w-lg">
+    <form method="dialog">
+      <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant">
+        <div>
+          <h2 id="ya-baslik" class="font-title text-title-md">Yanlış alarm olarak işaretle</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Üretilen satırı projenizdeki <span class="font-mono">.radde-yoksay.yaml</span> dosyasına ekleyin. Sonraki taramalarda bu bulgu raporlanmaz.</p>
+        </div>
+        <button value="kapat" aria-label="Kapat" class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Gerekçe <span class="text-light-error">(zorunlu)</span></span>
+          <textarea id="gerekce" rows="3" required aria-describedby="gerekce-ipucu" class="rounded border border-light-outline-variant bg-light-surface font-body text-body-md p-gutter-sm" placeholder="Örn: Bu kurulumda müşteri destek ekibi başkasının siparişini iptal edebiliyor; kural güncellenecek."></textarea>
+          <span id="gerekce-ipucu" class="font-body text-body-sm text-light-on-surface-variant">Gerekçe yazılmadan satır üretilmez.</span>
+        </label>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-outline">Eklenecek satır</span>
+          <pre id="yaml-cikti" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md font-mono text-mono-sm overflow-x-auto"></pre>
+        </div>
+      </div>
+      <footer class="flex flex-wrap items-center justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low">
+        <button type="button" id="yaml-indir" disabled class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-label-lg disabled:opacity-40 disabled:pointer-events-none">Satırı ayrı dosya olarak indir</button>
+        <button type="button" id="yaml-kopyala" disabled class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-inverse-surface font-label text-label-lg disabled:opacity-40 disabled:pointer-events-none"><span data-etiket>Satırı kopyala</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      // Bulgunun alanları; gerçek panelde rapor.json'dan gelir. Adlar kural dosyasıyla aynıdır.
+      var bulgu = { kural: 'siparis.iptal', rol: 'musteri', sahip: 'baskasi', durum: 'kargolandi' };
+
+      // Geri dön: aynı siteden gelindiyse geldiği ekrana
+      var geri = document.getElementById('geri-don');
+      geri.addEventListener('click', function (e) {
+        if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+          e.preventDefault(); history.back();
+        }
+      });
+
+      function kopyala(metin, dugme) {
+        var etiket = dugme.querySelector('[data-etiket]');
+        var eski = etiket.textContent;
+        navigator.clipboard.writeText(metin).then(function () {
+          etiket.textContent = 'Kopyalandı';
+          setTimeout(function () { etiket.textContent = eski; }, 1500);
+        });
+      }
+
+      var komutDugme = document.getElementById('komut-kopyala');
+      komutDugme.addEventListener('click', function () {
+        kopyala(document.getElementById('komut').textContent, komutDugme);
+      });
+
+      var dialog = document.getElementById('yanlis-alarm');
+      var gerekce = document.getElementById('gerekce');
+      var cikti = document.getElementById('yaml-cikti');
+      var indir = document.getElementById('yaml-indir');
+      var kopyalaDugme = document.getElementById('yaml-kopyala');
+
+      // JSON dizesi YAML'da da geçerli bir çift tırnaklı dizedir: tırnak, \ ve satır sonu güvenle kaçar.
+      function yamlSatiri() {
+        return '- kural: ' + bulgu.kural + '\n' +
+               '  rol: ' + bulgu.rol + '\n' +
+               '  sahip: ' + bulgu.sahip + '\n' +
+               '  durum: ' + bulgu.durum + '\n' +
+               '  gerekce: ' + JSON.stringify(gerekce.value.trim()) + '\n';
+      }
+      function guncelle() {
+        var dolu = gerekce.value.trim().length > 0;
+        cikti.textContent = dolu ? yamlSatiri() : '# Gerekçe yazınca satır burada oluşur.';
+        indir.disabled = !dolu;
+        kopyalaDugme.disabled = !dolu;
+      }
+
+      document.getElementById('yanlis-alarm-ac').addEventListener('click', function () {
+        guncelle(); dialog.showModal(); gerekce.focus();
+      });
+      gerekce.addEventListener('input', guncelle);
+      kopyalaDugme.addEventListener('click', function () { kopyala(yamlSatiri(), kopyalaDugme); });
+      indir.addEventListener('click', function () {
+        var url = URL.createObjectURL(new Blob([yamlSatiri()], { type: 'text/yaml' }));
+        var a = document.createElement('a');
+        a.href = url; a.download = 'radde-yoksay-satir.yaml';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
