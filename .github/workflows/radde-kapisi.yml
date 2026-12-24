@@ -21,7 +21,8 @@ permissions:
 
 concurrency:
   group: radde-kapisi-${{ github.ref }}
-  cancel-in-progress: true
+  # PR'da eski commit'in taraması iptal edilir; main'de her commit'in raporu kalsın (--yalniz-yeni buna dayanır).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tara:
@@ -83,13 +84,19 @@ jobs:
           echo "kod=$kod" >> "$GITHUB_OUTPUT"
           echo "sure=$(( $(date +%s) - basla ))" >> "$GITHUB_OUTPUT"
 
+      # Tarama hiç başlamasa da (demo API ya da imaj adımı düştü) özet yazılır: PR'daki önceki yeşil yorum
+      # bayat kalmasın. Hangi commit'in tarandığı da yazılır. İptal edilen çalıştırma (yeni commit geldi)
+      # yazmaz; yorumu yeni çalıştırma yazar.
       - name: Özet
-        if: always() && steps.tara.outputs.kod != ''
+        if: ${{ !cancelled() }}
         env:
           KOD: ${{ steps.tara.outputs.kod }}
           SURE: ${{ steps.tara.outputs.sure }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          mkdir -p raporlar
           case "$KOD" in
+            "") baslik="⚠️ Radde kapısı çalışmadı: tarama başlamadı (demo API ya da motor imajı adımı hata verdi)" ;;
             0) baslik="✅ Radde kapısı geçti: kapatan bulgu yok" ;;
             1) baslik="❌ Radde kapısı kapalı: yetki ihlali bulundu" ;;
             2) baslik="⚠️ Radde kapısı çalışmadı: yapılandırma ya da girdi hatası" ;;
@@ -99,15 +106,23 @@ jobs:
           {
             echo "## $baslik"
             echo
-            echo "Süre: ${SURE} sn (tarama). Çıkış kodu: \`$KOD\`."
+            echo "Commit: \`${SHA:0:7}\` · Süre: ${SURE:-—} sn (tarama) · Çıkış kodu: \`${KOD:-yok}\`"
             echo
-            grep -E '^(Kapı|Uyarı|Hata|  - )' raporlar/tara.log || true
+            if [ -f raporlar/tara.log ]; then
+              grep -E '^([0-9]+ kombinasyon|Kapı|Uyarı|Hata|  - )' raporlar/tara.log || true
+            else
+              echo "Ayrıntı: iş günlüğü."
+            fi
             echo
             if [ -f raporlar/rapor.md ]; then
               echo "<details><summary>Rapor</summary>"
               echo
               head -c 55000 raporlar/rapor.md
               echo
+              if [ "$(wc -c < raporlar/rapor.md)" -gt 55000 ]; then
+                echo
+                echo "_(Rapor kısaltıldı; tamamı **radde-raporu** artefaktında.)_"
+              fi
               echo "</details>"
             fi
           } > raporlar/ozet.md
@@ -138,8 +153,8 @@ jobs:
     name: radde kapısı (PR yorumu)
     needs: tara
     if: >-
-      always() && github.event_name == 'pull_request' && needs.tara.outputs.kod != '' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      ${{ !cancelled() && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
