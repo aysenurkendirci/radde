@@ -111,14 +111,17 @@ radde kesif --hedef ornekler/hedef-demo.yaml --cikti raporlar/yetki-matrisi-tasl
 | `0` | Kapıyı kapatan bulgu yok |
 | `1` | Yok sayılmamış, eşiğin üstünde (`--yalniz-yeni` verildiyse yeni) bulgu var |
 | `2` | Yapılandırma ya da girdi hatası: kural, hedef, yok sayma dosyası, rapor, yanlış parola, eksik seçenek |
-| `3` | Hedefe ulaşılamadı (bağlantı, zaman aşımı) ya da hiçbir hücre denenemedi |
+| `3` | Hedefe ulaşılamadı (bağlantı, zaman aşımı), tarama yarıda kesildi, hiçbir hücre denenemedi ya da `--en-az-denenen` sağlanmadı |
 
 | Seçenek | Ne yapar |
 |---|---|
 | `--esik yuksek\|orta\|dusuk` | Yalnızca bu risk seviyesi ve üstündeki bulgular kapıyı kapatır (varsayılan `dusuk`, yani hepsi) |
 | `--yalniz-yeni ESKI_RAPOR` | Yalnızca eski `rapor.json`'da olmayan bulgular (parmak iziyle) kapıyı kapatır. Eski rapor taramadan önce okunur; bozuksa tarama başlamadan `2` |
+| `--en-az-denenen YUZDE` | Denenen hücre oranı bunun altındaysa kapı kararı verilmez, çıkış `3` (ör. `90`). Varsayılan yok: yıkıcı işlemler `--yikici-izin` olmadan meşru olarak denenmez |
 
 `.radde-yoksay.yaml`'da geçerli kaydı olan bulgu raporda kalır ama kapıyı hiçbir zaman kapatmaz. Taramadan önce tüm test kullanıcıları giriş yapar; bir parola yanlışsa tarama hiç başlamaz (`2`). Böylece yüzlerce hücre "denenemedi" yazıp sahte bir "0 bulgu" çıkmaz.
+
+Hücrelerin bir kısmı denenemediyse her taramada `Uyarı: 160/168 hücre denenemedi (%95,2). En sık neden: ...` satırı basılır. Tarama ortasında bağlantı koparsa o ana kadarki sonuçlarla rapor yine yazılır; kalan hücreler `denenemedi` ve `tarama kesildi` nedeniyle işaretlenir, çıkış `3` olur.
 
 ```bash
 radde tara --hedef ornekler/hedef-demo.yaml --kurallar ornekler/kurallar/siparis.yaml \

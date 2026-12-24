@@ -13,6 +13,7 @@ from radde.kapi import (
     CIKIS_ULASILAMADI,
     RISK_SIRASI,
     denenen_hucre_sayisi,
+    denenme_orani,
     esigi_gecer_mi,
     esik_dogrula,
     hic_denenmedi_mi,
@@ -230,3 +231,13 @@ def test_bos_harita_denenemedi_sayilmaz():
     r = bos_rapor()
     r["harita"] = []
     assert not hic_denenmedi_mi(r)  # kural seti boşsa denenecek hücre yok; hata değil
+
+
+def test_denenme_orani():
+    harita = ORNEK["harita"]
+    denenen = sum(1 for h in harita if h["sonuc"] != "denenemedi")
+    assert denenme_orani(harita) == pytest.approx(100 * denenen / len(harita))
+    assert denenme_orani([]) == 100.0  # denenecek bir şey yoktu
+    assert denenme_orani([{"sonuc": "denenemedi"}, {"sonuc": "denenemedi"}]) == 0.0
+    assert denenme_orani([{"sonuc": "denenemedi"}, {"sonuc": "kisitli"}]) == 50.0
+    assert denenme_orani(iter(harita)) == denenme_orani(harita)  # üreteç de olur

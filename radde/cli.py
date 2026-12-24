@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -24,6 +25,7 @@ from radde.kapi import (
     CIKIS_ULASILAMADI,
     RISK_SIRASI,
     VARSAYILAN_ESIK,
+    denenme_orani,
     hic_denenmedi_mi,
     kapi,
 )
@@ -73,7 +75,7 @@ def _baglan(hedef: str, roller, yikici_izin: bool):
 def _tara(args: argparse.Namespace) -> int:
     from radde import yoksay
     from radde.karsilastir import YONTEMLER, karar_fonksiyonu
-    from radde.yurutucu import tara
+    from radde.yurutucu import TaramaKesildi, tara
 
     kurallar = yukle(args.kurallar)
     yoksay_kayitlari = yoksay.yukle(args.yoksay)  # hatalı dosyada taramadan önce dur
@@ -86,14 +88,18 @@ def _tara(args: argparse.Namespace) -> int:
         if sira == 1 or sira % 20 == 0 or sira == toplam:
             print(f"  [{sira}/{toplam}] {k.kural} {k.rol}/{k.sahip}/{k.durum}", file=sys.stderr)
 
-    rapor = tara(
-        kurallar,
-        oturumlar,
-        kural_dosyasi=args.kurallar,
-        karar=karar_fonksiyonu(args.yontem, kurallar, oturumlar),
-        karsilastirma_yontemi=YONTEMLER[args.yontem],
-        ilerleme=ilerleme,
-    )
+    kesinti: TaramaKesildi | None = None
+    try:
+        rapor = tara(
+            kurallar,
+            oturumlar,
+            kural_dosyasi=args.kurallar,
+            karar=karar_fonksiyonu(args.yontem, kurallar, oturumlar),
+            karsilastirma_yontemi=YONTEMLER[args.yontem],
+            ilerleme=ilerleme,
+        )
+    except TaramaKesildi as e:  # yarım rapor yine yazılır, sonra 3
+        kesinti, rapor = e, e.rapor
     eslesme = yoksay.uygula(rapor, yoksay_kayitlari)
     for k in eslesme.suresi_dolan:
         uyari = f"yok sayma süresi {k.bitis} tarihinde doldu, bulgu yeniden raporlandı: {k.parmak_izi}"
@@ -111,9 +117,28 @@ def _tara(args: argparse.Namespace) -> int:
         + f" · {o['bulgu']} bulgu ({o['yok_sayilan']} yok sayıldı) · {rapor['tarama']['istek_sayisi']} istek"
         + f" · {yollar['json']}"
     )
+    if kesinti is not None:
+        print(f"Hata: {kesinti}. Yarım rapor yine de yazıldı.", file=sys.stderr)
+        return CIKIS_ULASILAMADI
     if hic_denenmedi_mi(rapor):  # "0 bulgu" bir sonuç değil; rapor yine de yazıldı
         neden = rapor["harita"][0].get("aciklama", "")
         print(f"Hata: hiçbir hücre denenemedi, sonuç yok. İlk neden: {neden}", file=sys.stderr)
+        return CIKIS_ULASILAMADI
+    denenemeyen = [h for h in rapor["harita"] if h["sonuc"] == "denenemedi"]
+    oran = denenme_orani(rapor["harita"])
+    if denenemeyen:
+        neden, _ = Counter(h.get("aciklama") or "neden yazılmamış" for h in denenemeyen).most_common(1)[0]
+        print(
+            f"Uyarı: {len(denenemeyen)}/{len(rapor['harita'])} hücre denenemedi "
+            f"(%{_yuzde(100 - oran)}). En sık neden: {neden}",
+            file=sys.stderr,
+        )
+    if args.en_az_denenen is not None and oran < args.en_az_denenen:
+        print(
+            f"Hata: denenen hücre oranı %{_yuzde(oran)}, en az %{_yuzde(args.en_az_denenen)} isteniyordu "
+            "(--en-az-denenen); kapı kararı verilmedi",
+            file=sys.stderr,
+        )
         return CIKIS_ULASILAMADI
     if eski is not None and eski["tarama"]["hedef"] != rapor["tarama"]["hedef"]:
         print(
@@ -127,6 +152,21 @@ def _tara(args: argparse.Namespace) -> int:
     for pi in sonuc.sayilan:
         print(f"  - {pi} ({bulgular[pi]['sinif']}, risk: {bulgular[pi]['risk']})")
     return sonuc.cikis_kodu
+
+
+def _yuzde(deger: float) -> str:
+    """Türkçe ondalık: 95.24 -> ``95,2``; tam sayı ise ondalıksız."""
+    return f"{deger:.0f}" if float(deger).is_integer() else f"{deger:.1f}".replace(".", ",")
+
+
+def _oran(metin: str) -> float:
+    try:
+        deger = float(metin.replace(",", "."))
+    except ValueError:
+        deger = -1.0
+    if not 0 <= deger <= 100:
+        raise argparse.ArgumentTypeError(f"0 ile 100 arasında bir yüzde olmalı: {metin}")
+    return deger
 
 
 def _rapor(args: argparse.Namespace) -> int:
@@ -255,6 +295,12 @@ def main(argv: list[str] | None = None) -> int:
         "--yalniz-yeni",
         metavar="ESKI_RAPOR",
         help="Yalnızca bu rapor.json'da olmayan bulgular kapıyı kapatır (parmak iziyle)",
+    )
+    p.add_argument(
+        "--en-az-denenen",
+        metavar="YUZDE",
+        type=_oran,
+        help="Denenen hücre oranı bu yüzdenin altındaysa kapı kararı verilmez, çıkış 3 (ör. 90)",
     )
     p.set_defaults(isle=_tara)
 

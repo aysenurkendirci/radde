@@ -112,6 +112,12 @@ def denenen_hucre_sayisi(harita: Iterable[Mapping[str, Any]]) -> int:
     return sum(1 for h in harita if h["sonuc"] != "denenemedi")
 
 
+def denenme_orani(harita: Iterable[Mapping[str, Any]]) -> float:
+    """Denenen hücrelerin yüzdesi (0–100). Boş haritada 100: denenecek bir şey yoktu."""
+    harita = list(harita)
+    return 100.0 if not harita else 100.0 * denenen_hucre_sayisi(harita) / len(harita)
+
+
 def hic_denenmedi_mi(rapor: Mapping[str, Any]) -> bool:
     """Haritada hücre var ama hiçbiri denenemediyse ``True``.
 

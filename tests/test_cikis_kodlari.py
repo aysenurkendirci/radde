@@ -410,3 +410,122 @@ def test_tara_hic_denenmediyse_kapi_karari_verilmez(tmp_path, capsys, kapi_taram
         h.update(gercek=None, sonuc="denenemedi", aciklama="Hedef sıfırlanamadı")
     assert kapi_taramasi(r, "--yalniz-yeni", eski_rapor(tmp_path, ORNEK)) == CIKIS_ULASILAMADI
     assert "Kapı" not in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- kısmi deneme (#42)
+
+DENENEMEYEN = sum(1 for h in ORNEK["harita"] if h["sonuc"] == "denenemedi")  # örnekte meşru 1 hücre
+
+
+def kismi(denenemeyen: int, neden: str = "Hedef sıfırlanamadı: POST /test/sifirla") -> dict:
+    """Örnek rapor; ilk ``denenemeyen`` uyumlu hücre denenemedi yapılmış (bulgular yerinde)."""
+    r = ornek()
+    for h in [h for h in r["harita"] if h["sonuc"] == "uyumlu"][:denenemeyen]:
+        h.update(gercek=None, sonuc="denenemedi", aciklama=neden)
+    return r
+
+
+def test_tum_hucreler_denendiyse_uyari_yok(capsys, kapi_taramasi):
+    r = ornek()
+    for h in r["harita"]:
+        if h["sonuc"] == "denenemedi":
+            h.update(gercek=h["beklenen"], sonuc="uyumlu")
+            h.pop("aciklama", None)
+    assert kapi_taramasi(r) == CIKIS_BULGU
+    assert "Uyarı:" not in capsys.readouterr().err
+
+
+def test_kismi_deneme_uyarisi_en_sik_nedenle(capsys, kapi_taramasi):
+    toplam = len(ORNEK["harita"])
+    r = ornek()
+    uyumlu = [h for h in r["harita"] if h["sonuc"] == "uyumlu"]
+    for i, h in enumerate(uyumlu[:155]):  # haritada önce gelen 5 hücre azınlık nedeninde
+        neden = "başka bir neden" if i < 5 else "Hedef sıfırlanamadı: POST /test/sifirla"
+        h.update(gercek=None, sonuc="denenemedi", aciklama=neden)
+    for h in r["harita"]:
+        if h["sonuc"] == "denenemedi" and "aciklama" not in h:
+            h["aciklama"] = "başka bir neden"  # örnekteki meşru hücre de azınlıkta
+    ilk = next(h for h in r["harita"] if h["sonuc"] == "denenemedi")
+    assert ilk["aciklama"] == "başka bir neden"  # "ilk neden" ile "en sık neden" ayrışsın
+    eksik = 150 + 5 + DENENEMEYEN
+    assert kapi_taramasi(r) == CIKIS_BULGU  # eşik verilmedi: yalnızca uyarı, kapı kararı yine verilir
+    err = capsys.readouterr().err
+    yuzde = f"{100 * eksik / toplam:.1f}".replace(".", ",")
+    assert f"Uyarı: {eksik}/{toplam} hücre denenemedi (%{yuzde}). En sık neden: Hedef sıfırlanamadı" in err
+
+
+def test_nedeni_yazilmamis_hucre(capsys, kapi_taramasi):
+    kapi_taramasi(ornek())  # örnekteki denenemedi hücresinin açıklaması yok
+    assert "En sık neden: neden yazılmamış" in capsys.readouterr().err
+
+
+def test_en_az_denenen_altinda_3_kapi_karari_yok(tmp_path, capsys, kapi_taramasi):
+    r = kismi(150)
+    oran = 100 * (len(ORNEK["harita"]) - 150 - DENENEMEYEN) / len(ORNEK["harita"])
+    assert kapi_taramasi(r, "--en-az-denenen", "90") == CIKIS_ULASILAMADI
+    cikti = capsys.readouterr()
+    assert f"Hata: denenen hücre oranı %{oran:.1f}".replace(".", ",") in cikti.err
+    assert "en az %90 isteniyordu (--en-az-denenen); kapı kararı verilmedi" in cikti.err
+    assert "Kapı" not in cikti.out
+    assert (tmp_path / "raporlar" / "rapor.json").exists()  # rapor yine yazıldı
+
+
+def test_en_az_denenen_ustunde_kapi_karari_verilir(capsys, kapi_taramasi):
+    r = kismi(150)  # ~%10 denendi
+    assert kapi_taramasi(r, "--en-az-denenen", "5") == CIKIS_BULGU
+    assert "Kapı kapalı" in capsys.readouterr().out
+
+
+def test_en_az_denenen_sinirda_gecer(kapi_taramasi):
+    toplam = len(ORNEK["harita"])
+    oran = 100 * (toplam - DENENEMEYEN) / toplam  # örnek rapor: 167/168
+    alt = f"{oran - 0.001:.3f}".replace(".", ",")  # Türkçe ondalık da kabul
+    ust = f"{oran + 0.001:.3f}"
+    assert kapi_taramasi(ornek(), "--en-az-denenen", alt) == CIKIS_BULGU
+    assert kapi_taramasi(ornek(), "--en-az-denenen", ust) == CIKIS_ULASILAMADI
+    assert kapi_taramasi(ornek(), "--en-az-denenen", "0") == CIKIS_BULGU
+    yari = kismi(len(ORNEK["harita"]) // 2 - DENENEMEYEN)  # tam olarak %50 denendi
+    assert kapi_taramasi(yari, "--en-az-denenen", "50") == CIKIS_BULGU  # eşitlik geçer
+    assert kapi_taramasi(yari, "--en-az-denenen", "50,01") == CIKIS_ULASILAMADI
+
+
+@pytest.mark.parametrize("deger", ["150", "-1", "yuzde", ""])
+def test_en_az_denenen_gecersiz_2(deger, capsys):
+    with pytest.raises(SystemExit) as e:
+        cli.main(["tara", "--hedef", str(HEDEF), "--kurallar", str(KURALLAR), "--en-az-denenen", deger])
+    assert e.value.code == CIKIS_AYAR
+    assert "0 ile 100 arasında bir yüzde olmalı" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------- tarama ortasında bağlantı kopması (#42)
+
+
+def test_tarama_ortasinda_kopunca_yarim_rapor_yazilir_3(tmp_path, capsys, sahte_hedef):
+    """10. sıfırlamada hedef gider: o ana kadarki hücreler ve kalanlar raporda, çıkış 3."""
+    sayac = {"sifirla": 0}
+
+    def isleyici(istek):
+        if istek.url.path == "/auth/giris":
+            return giris_yaniti(istek)
+        if istek.url.path == "/test/sifirla":
+            sayac["sifirla"] += 1
+            if sayac["sifirla"] == 10:
+                raise httpx.ConnectError("Connection refused", request=istek)
+            return httpx.Response(200, json={})
+        return httpx.Response(500, json={"detail": "hazırlanamadı"})
+
+    istekler = sahte_hedef(isleyici)
+    assert cli.main(tara(tmp_path)) == CIKIS_ULASILAMADI
+    cikti = capsys.readouterr()
+    beklenen = "Hata: tarama kesildi: hedefe ulaşılamadı (Connection refused). Yarım rapor yine de yazıldı."
+    assert beklenen in cikti.err
+    assert "Kapı" not in cikti.out
+    assert "Traceback" not in cikti.err
+    for ad in ("rapor.json", "rapor.md", "rapor.html"):
+        assert (tmp_path / "raporlar" / ad).exists()
+    rapor = json.loads((tmp_path / "raporlar" / "rapor.json").read_text(encoding="utf-8"))
+    kesilen = [h for h in rapor["harita"] if h["aciklama"].startswith("tarama kesildi")]
+    assert len(rapor["harita"]) == len(ORNEK["harita"])  # her hücre raporda
+    assert len(kesilen) == len(rapor["harita"]) - 9  # 10. hücreden sonrası denenmedi
+    assert all(h["sonuc"] == "denenemedi" for h in rapor["harita"])
+    assert istekler.count("POST /test/sifirla") == 10  # kopunca istek atmayı bıraktı

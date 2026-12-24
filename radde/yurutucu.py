@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
+import httpx
+
 from radde import __version__
 from radde.bulgu import parmak_izi, risk, siniflandir
 from radde.harita import Kombinasyon, tum_kombinasyonlar
@@ -20,6 +22,19 @@ from radde.hazirlayici import Adim, HazirlamaHatasi, Hazirlayici, Hazirlik, yol_
 from radde.istemci import GuvenlikHatasi, Yanit
 from radde.kural import Kural, KuralSeti
 from radde.oturum import OturumHatasi, Oturumlar
+
+
+class TaramaKesildi(RuntimeError):
+    """Tarama ortasında hedefe ulaşılamadı (T37).
+
+    ``rapor`` o ana kadarki sonuçları içerir; kalan hücreler ``denenemedi`` ve nedenlidir. Komut satırı
+    raporu yine yazar (CI'da bakılacak bir şey kalsın) ve 3 ile çıkar.
+    """
+
+    def __init__(self, rapor: dict, neden: Exception):
+        super().__init__(f"tarama kesildi: hedefe ulaşılamadı ({neden})")
+        self.rapor = rapor
+        self.neden = neden
 
 
 @dataclass
@@ -89,6 +104,24 @@ def tara(
     bulgular: list[dict] = []
     kombinasyonlar = tum_kombinasyonlar(kurallar)
 
+    def rapor() -> dict:
+        return {
+            "sema_surumu": 1,
+            "tarama": {
+                "hedef": yapilandirma.hedef.adres,
+                "openapi": yapilandirma.openapi_adresi,
+                "kural_dosyasi": kural_dosyasi,
+                "baslangic": baslangic.isoformat(timespec="seconds"),
+                "sure_sn": round(time.monotonic() - saat, 2),
+                "istek_sayisi": istemci.istek_sayisi,
+                "motor_surumu": f"radde {__version__}",
+                "karsilastirma_yontemi": karsilastirma_yontemi,
+                "kullanicilar": {k.ad: k.rol for k in yapilandirma.kullanicilar.values()},
+            },
+            "harita": harita,
+            "bulgular": bulgular,
+        }
+
     for sira, k in enumerate(kombinasyonlar, start=1):
         if ilerleme:
             ilerleme(sira, len(kombinasyonlar), k)
@@ -110,6 +143,19 @@ def tara(
         except (HazirlamaHatasi, GuvenlikHatasi, OturumHatasi) as e:
             harita.append({**hucre, "gercek": None, "sonuc": "denenemedi", "aciklama": str(e)})
             continue
+        except httpx.TransportError as e:
+            # Hedef gitti: kalan hücreleri denemeden kapat, eldekiyle raporu ver.
+            kesinti = TaramaKesildi({}, e)
+            for kalan in kombinasyonlar[sira - 1 :]:
+                harita.append(
+                    {
+                        "kural": kalan.kural, "rol": kalan.rol, "sahip": kalan.sahip, "durum": kalan.durum,
+                        "beklenen": "izinli" if kalan.beklenen_izinli else "yasak",
+                        "gercek": None, "sonuc": "denenemedi", "aciklama": str(kesinti),
+                    }
+                )  # fmt: skip
+            kesinti.rapor = rapor()
+            raise kesinti from e
 
         if gercek == "belirsiz":
             harita.append({**hucre, "gercek": None, "sonuc": "belirsiz", "aciklama": gerekce})
@@ -149,19 +195,4 @@ def tara(
             }
         )  # fmt: skip
 
-    return {
-        "sema_surumu": 1,
-        "tarama": {
-            "hedef": yapilandirma.hedef.adres,
-            "openapi": yapilandirma.openapi_adresi,
-            "kural_dosyasi": kural_dosyasi,
-            "baslangic": baslangic.isoformat(timespec="seconds"),
-            "sure_sn": round(time.monotonic() - saat, 2),
-            "istek_sayisi": istemci.istek_sayisi,
-            "motor_surumu": f"radde {__version__}",
-            "karsilastirma_yontemi": karsilastirma_yontemi,
-            "kullanicilar": {k.ad: k.rol for k in yapilandirma.kullanicilar.values()},
-        },
-        "harita": harita,
-        "bulgular": bulgular,
-    }
+    return rapor()
