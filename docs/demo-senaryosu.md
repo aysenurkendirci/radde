@@ -39,10 +39,9 @@ echo $?                          # 1: kapıyı kapatan bulgu var
 
 Tarama 1.380 istek atar ve `ornekler/hedef-demo.yaml`'daki hız sınırı (`saniyede_istek: 10`) yüzünden **~2,5 dakika** sürer (yerelde 158 sn, CI'da 140 sn). Canlı sunumda beklememek için:
 
-- **Hızlı hedef (önerilen):** yalnızca bu yerel demo için hedef dosyasının bir kopyasında hızı yükseltin. Sonuç aynı (168 kombinasyon, 21 ihlal, çıkış `1`), süre ~55 sn. Gerçek ortamlarda hız düşük tutulur.
+- **Hızlı hedef (önerilen):** CI kapısının hedefini kullanın: `ornekler/hedef-ci.yaml`, `hedef-demo.yaml` ile aynı, yalnızca hızı 100. Sonuç aynı (168 kombinasyon, 21 ihlal, çıkış `1`), süre ~55 sn. Yalnızca kendi makinenizdeki demo API için; gerçek ortamlarda hız düşük tutulur.
   ```bash
-  sed 's/saniyede_istek: 10$/saniyede_istek: 100/' ornekler/hedef-demo.yaml > /tmp/hedef-demo-hizli.yaml
-  radde tara --hedef /tmp/hedef-demo-hizli.yaml --kurallar ornekler/kurallar/siparis.yaml --cikti raporlar/
+  radde tara --hedef ornekler/hedef-ci.yaml --kurallar ornekler/kurallar/siparis.yaml --cikti raporlar/
   ```
 - **Yedek:** komutu çalıştırıp ilk satırları gösterin, sonra Hazırlık'taki önceden alınmış `raporlar/rapor.json` ile 4. adıma geçin.
 
@@ -60,7 +59,7 @@ Windows ve macOS'ta Docker Desktop için ağ ayarı: `docs/motor-docker.md`.
 Sunumdan önce iki dal hazırlayın, PR'ı sunumda açın:
 
 1. `main`'den bir dal açıp `demo-api/app/durum.py`'de müşterinin iptal edebildiği durumlara `"kargolandi"` ekleyin (kasıtlı açık). PR'ı **taslak** olarak açın, başlığa "BİRLEŞTİRİLMEYECEK" yazın.
-2. Kapı ~3 dakikada **kırmızı** yanar; PR yorumunda tek bulgu: `siparis.iptal/musteri/kendisi/kargolandi` (DURUM, yüksek).
+2. Kapı ~1,5 dakikada **kırmızı** yanar. Kapı tam kural setiyle (294 kombinasyon) taradığı halde PR yorumunda tek bulgu çıkar: `siparis.iptal/musteri/kendisi/kargolandi` (DURUM, yüksek).
 3. Aynı dala açığı geri alan commit'i atın: kapı **yeşile** döner, yorum güncellenir.
 4. Sunumdan sonra PR'ı kapatın ve dalı silin.
 
@@ -75,5 +74,5 @@ docker compose down
 ## Video çekimi
 
 - Çözünürlük 1920×1080, terminal ve tarayıcı yakınlaştırması en az %125.
-- Her adımın başında bir cümlelik başlık; komut çıktısı beklenirken kesme yapılabilir (tarama ~2,5 dk, kapı ~3 dk).
+- Her adımın başında bir cümlelik başlık; komut çıktısı beklenirken kesme yapılabilir (tarama ~2,5 dk, hızlı hedefle ~1 dk; kapı ~1,5 dk).
 - Video dosyası repoya eklenmez; bağlantısı README'ye yazılır.

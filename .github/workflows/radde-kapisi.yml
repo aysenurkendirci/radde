@@ -77,8 +77,8 @@ jobs:
           basla=$(date +%s)
           set +e
           docker run --rm --network host -v "$PWD:/calisma" --env-file .env radde \
-            tara --hedef ornekler/hedef-demo.yaml --kurallar ornekler/kurallar/siparis.yaml \
-            --cikti raporlar 2>&1 | tee raporlar/tara.log
+            tara --hedef ornekler/hedef-ci.yaml --kurallar ornekler/kurallar/demo-tam.yaml \
+            --en-az-denenen 100 --cikti raporlar 2>&1 | tee raporlar/tara.log
           kod=${PIPESTATUS[0]}
           set -e
           echo "kod=$kod" >> "$GITHUB_OUTPUT"

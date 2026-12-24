@@ -6,8 +6,11 @@
 
 1. Demo API için parolaları ve imza anahtarını **rastgele** üretir (`.env`, günlükte maskeli).
 2. Demo API'yi `docker compose` ile başlatır, sağlık denetimini bekler.
-3. Motor imajını (`Dockerfile`, T36) derler ve tarar:
-   `radde tara --hedef ornekler/hedef-demo.yaml --kurallar ornekler/kurallar/siparis.yaml --cikti raporlar`
+3. Motor imajını (`Dockerfile`, T36) derler ve demo API'nin **tam kural setiyle** tarar:
+   `radde tara --hedef ornekler/hedef-ci.yaml --kurallar ornekler/kurallar/demo-tam.yaml --en-az-denenen 100 --cikti raporlar`
+   - `demo-tam.yaml`: demo API'nin bütün kaynakları (294 kombinasyon); yalnızca siparişler değil.
+   - `--en-az-denenen 100`: demo API'de her hücre denenebiliyor. Bir hücre bile denenemezse tarama yarım sayılır ve kapı kırmızı olur (`3`); yarım tarama sahte yeşil veremez.
+   - `hedef-ci.yaml`: `hedef-demo.yaml` ile aynı, yalnızca `saniyede_istek: 100`. Hedef yalnızca CI makinesindeki yerel demo API olduğu için hız yükseltildi; gerçek bir ortamı tararken düşük tutun (bkz. [Süre](#süre)). İki dosyanın ayrışmadığını `tests/test_hedef_ci.py` denetliyor.
 4. `rapor.md`'yi iş özetine yazar; `raporlar/` klasörünü **radde-raporu** artefaktı olarak yükler (30 gün).
 5. Ayrı bir iş, artefakttaki özeti PR'a yorum olarak yazar (önceki kapı yorumunu günceller).
 6. Çıkış koduna göre karar verir:
@@ -42,23 +45,28 @@
 
 | Senaryo | Sonuç | Çalıştırma |
 |---|---|---|
-| Düzeltilmiş demo API (#51) | ✅ yeşil, 168/168 hücre uyumlu, 0 bulgu, çıkış `0` | [51633498751](https://github.com/aysenurkendirci/radde/actions/runs/51633498751) |
+| Düzeltilmiş demo API (#51, `siparis.yaml`) | ✅ yeşil, 168/168 hücre uyumlu, 0 bulgu, çıkış `0` | [51633498751](https://github.com/aysenurkendirci/radde/actions/runs/51633498751) |
 | Kasıtlı açık: müşteri kargolanmış siparişini iptal edebiliyor (deneme PR'ı #52, birleştirilmedi) | ❌ kırmızı, **1 DURUM bulgusu** `siparis.iptal/musteri/kendisi/kargolandi`, çıkış `1` | [51634150540](https://github.com/aysenurkendirci/radde/actions/runs/51634150540) |
 | Bilinmeyen seçenek (ilk deneme) | ⚠️ kırmızı, çıkış `2` (yapılandırma hatası) | #51'in ilk commit'i |
+| Düzeltilmiş demo API, tam kural seti (`demo-tam.yaml`, `hedef-ci.yaml`, `--en-az-denenen 100`) | ✅ yeşil, 294/294 hücre uyumlu, 0 bulgu, çıkış `0` | [51664051679](https://github.com/aysenurkendirci/radde/actions/runs/51664051679) |
 
-Her üçünde de özet PR'a yorum olarak yazıldı; ikinci çalıştırma önceki yorumu güncelledi.
+İlk üçü kapı yalnızca `siparis.yaml` ile tararken alındı. Her üçünde de özet PR'a yorum olarak yazıldı; ikinci çalıştırma önceki yorumu güncelledi.
 
 ## Süre
 
-Düzeltilmiş demo API'de, `ornekler/kurallar/siparis.yaml` (168 kombinasyon, 1.370 istek), GitHub'ın `ubuntu-latest` makinesinde:
+Düzeltilmiş demo API, GitHub'ın `ubuntu-latest` makinesi:
 
-| Adım | Süre |
-|---|---|
-| Demo API'yi başlatma (derleme + sağlık denetimi) | 30 sn |
-| Motor imajını derleme | 5 sn |
-| Tarama | 140 sn |
-| Diğer (checkout, özet, artefakt, durdurma) | ~5 sn |
-| **`radde kapısı` işi toplam** | **3 dk 3 sn** |
-| `radde kapısı (PR yorumu)` işi | 7 sn |
+| Adım | Şu an: `demo-tam.yaml`, `hedef-ci.yaml` (294 kombinasyon, 2.530 istek, saniyede 100) | Önce: `siparis.yaml`, `hedef-demo.yaml` (168 kombinasyon, 1.370 istek, saniyede 10) |
+|---|---|---|
+| Demo API'yi başlatma (derleme + sağlık denetimi) | 29 sn | 30 sn |
+| Motor imajını derleme | 8 sn | 5 sn |
+| Tarama | **34 sn** | 140 sn |
+| Diğer (checkout, özet, artefakt, durdurma) | ~7 sn | ~5 sn |
+| **`radde kapısı` işi toplam** | **1 dk 18 sn** | 3 dk 3 sn |
+| Çalıştırma | [51664051679](https://github.com/aysenurkendirci/radde/actions/runs/51664051679) | [51633498751](https://github.com/aysenurkendirci/radde/actions/runs/51633498751) |
 
-Taramanın neredeyse tamamı hedef yapılandırmasındaki hız sınırından geliyor (`saniyede_istek: 10` → 1.370 istek ≈ 137 sn). Hedef yalnızca CI'daki yerel demo API olduğunda bu değer yükseltilebilir (en fazla 100); gerçek ortamlarda düşük tutulmalı.
+`radde kapısı (PR yorumu)` işi ayrıca ~7 sn sürüyor.
+
+Önceki taramanın neredeyse tamamı hız sınırından geliyordu (`saniyede_istek: 10` → 1.370 istek ≈ 137 sn). Saniyede 100'de sınır artık belirleyici değil: 2.530 istek 34 sn'de bitiyor (saniyede ~74 istek; Deney 3'teki ölçümle uyumlu, #61). Bu yüzden kapsam neredeyse iki katına çıktığı halde kapı daha kısa sürüyor.
+
+Hız sınırını yalnızca hedef sizin CI makinenizde ayağa kalkan bir test API'si olduğunda yükseltin (motor en fazla 100'e izin veriyor). Paylaşılan ya da gerçek ortamlarda `hedef-demo.yaml`'daki gibi düşük tutun.
