@@ -1,0 +1,126 @@
+# Deney 3 (T41 2/2): CI'da tarama kapasitesi. Kapıyla (radde-kapisi.yml) aynı ortamda düzeltilmiş demo API'yi
+# ornekler/kurallar/demo-tam.yaml ile farklı hız sınırlarında tarar; süre, istek sayısı ve gerçek istek/sn'yi
+# iş özetine ve "deney3-ci-<hız>" artefaktına yazar. Sonuçlar docs/deneyler/deney3.md'ye işlenir.
+#
+# Her PR'da çalışmaz: elle (Actions → "Deney 3 CI ölçümü" → Run workflow) ya da bu dosya değiştiğinde.
+# Güvenlik: kapıyla aynı. Belirteç yalnızca okur, eylemler SHA ile sabit, gizli değerler rastgele ve maskeli.
+
+name: Deney 3 CI ölçümü
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/deney3-ci.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deney3-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  olc:
+    name: deney 3 (saniyede_istek ${{ matrix.hiz }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        hiz: [10, 50, 100]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Geçici gizli değerler (.env)
+        run: |
+          python3 - <<'PY'
+          import secrets
+          satirlar = [
+              "RADDE_DB_URL=sqlite:////tmp/demo.db",
+              "RADDE_DB_SEMA=",
+              f"RADDE_JWT_ANAHTARI={secrets.token_urlsafe(32)}",
+          ]
+          for ad in ("MUSTERI1", "MUSTERI2", "SATICI1", "SATICI2", "ADMIN1", "ADMIN2"):
+              satirlar.append(f"{ad}_PAROLA={secrets.token_urlsafe(16)}")
+          for s in satirlar:
+              deger = s.split("=", 1)[1]
+              if deger and "sqlite" not in deger:
+                  print(f"::add-mask::{deger}")
+          open(".env", "w").write("\n".join(satirlar) + "\n")
+          PY
+
+      - name: Demo API'yi başlat (düzeltilmiş sürüm)
+        env:
+          RADDE_DEMO_MOD: duzeltilmis
+        run: |
+          docker compose up --build -d
+          for _ in $(seq 1 60); do
+            durum=$(docker inspect --format '{{.State.Health.Status}}' "$(docker compose ps -q demo-api)")
+            [ "$durum" = healthy ] && exit 0
+            sleep 1
+          done
+          docker compose logs demo-api
+          exit 1
+
+      - name: Motor imajını derle
+        run: docker build -t radde .
+
+      - name: Tara ve ölç
+        env:
+          HIZ: ${{ matrix.hiz }}
+        run: |
+          mkdir -p olcum && chmod 777 olcum   # konteyner root olmayan kullanıcıyla yazıyor
+          sed "s/^  saniyede_istek: .*/  saniyede_istek: $HIZ/" ornekler/hedef-demo.yaml > olcum/hedef.yaml
+          grep -q "saniyede_istek: $HIZ\$" olcum/hedef.yaml
+          basla=$(date +%s.%N)
+          set +e
+          docker run --rm --network host -v "$PWD:/calisma" --env-file .env radde \
+            tara --hedef olcum/hedef.yaml --kurallar ornekler/kurallar/demo-tam.yaml \
+            --cikti olcum --en-az-denenen 100 2>&1 | grep -v '^  \[' | tee olcum/tara.log
+          kod=${PIPESTATUS[0]}
+          set -e
+          bitis=$(date +%s.%N)
+          python3 - "$HIZ" "$kod" "$basla" "$bitis" <<'PY'
+          import json, sys
+          hiz, kod, basla, bitis = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
+          r = json.load(open("olcum/rapor.json", encoding="utf-8"))
+          istek = r["tarama"]["istek_sayisi"]
+          sure = round(bitis - basla, 1)
+          sonuc = {
+              "hiz": hiz,
+              "cikis_kodu": kod,
+              "kombinasyon": len(r["harita"]),
+              "bulgu": len(r["bulgular"]),
+              "istek": istek,
+              "tarama_sn": sure,  # konteynerin açılması dahil
+              "motor_sure_sn": r["tarama"]["sure_sn"],
+              "istek_sn": round(istek / r["tarama"]["sure_sn"], 1),
+          }
+          json.dump(sonuc, open("olcum/sonuc.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          print(json.dumps(sonuc, ensure_ascii=False))
+          PY
+          {
+            echo "## Deney 3 CI ölçümü: saniyede_istek $HIZ"
+            echo
+            echo '```json'
+            cat olcum/sonuc.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$kod" = 0 ]   # düzeltilmiş demo API'de bulgu ya da denenemeyen hücre olmamalı
+
+      - name: Sonucu yükle
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: deney3-ci-${{ matrix.hiz }}
+          path: |
+            olcum/sonuc.json
+            olcum/tara.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Demo API'yi durdur
+        if: always()
+        run: docker compose down
