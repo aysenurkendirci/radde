@@ -86,3 +86,29 @@ def test_neden_metni():
     assert "incelenmeli" in deney1.neden(acik, True)
     admin = {"kod": "F-02", "uc": "DELETE /admin/kullanicilar/{id}"}
     assert deney1.neden(admin, False).startswith("Admin ucu")
+
+
+def test_ablasyon_nedensel_ve_bilesik_bulgu():
+    goruntule = bulgu("siparis.goruntule", "musteri", "baskasi", "odendi")
+    iptal = bulgu("siparis.iptal", "musteri", "kendisi", "kargolandi")
+    bilesik = {**bulgu("siparis.iptal", "satici", "baskasi", "kargolandi"), "sinif": "BOLA"}
+    tekil = {"B-01": rapor([goruntule]), "D-01": rapor([iptal, {**iptal, "yok_sayildi": True}])}
+    sonuc = deney1.ablasyon_ozeti(tekil, rapor([goruntule, iptal, bilesik]), ACIKLAR, UCLAR)
+    assert sonuc["aciklar"] == {
+        "B-01": {"bulgu": 1, "kendisine": 1, "baska_ya_da_coklu": 0},
+        "D-01": {"bulgu": 1, "kendisine": 1, "baska_ya_da_coklu": 0},
+    }
+    assert (sonuc["tekil_birlesim"], sonuc["hepsi_acik"], sonuc["yalniz_tekilde"]) == (2, 3, [])
+    assert sonuc["bilesik"] == [
+        {"parmak_izi": bilesik["parmak_izi"], "kural": "siparis.iptal", "sinif": "BOLA", "eslesen": ["D-01"]}
+    ]
+    assert sonuc["nedensel"]
+
+
+def test_ablasyon_bulgusuz_ya_da_baskasina_eslesen_acik_nedensel_degil():
+    baskasinin = bulgu("siparis.goruntule", "musteri", "baskasi", "odendi")  # B-01'e eşleşir
+    tekil = {"D-01": rapor([baskasinin]), "B-01": rapor([])}
+    sonuc = deney1.ablasyon_ozeti(tekil, rapor([]), ACIKLAR, UCLAR)
+    assert sonuc["aciklar"]["D-01"] == {"bulgu": 1, "kendisine": 0, "baska_ya_da_coklu": 1}
+    assert sonuc["aciklar"]["B-01"]["bulgu"] == 0
+    assert sonuc["yalniz_tekilde"] == [baskasinin["parmak_izi"]] and not sonuc["nedensel"]

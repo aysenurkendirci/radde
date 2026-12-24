@@ -128,6 +128,54 @@ def olc(
     return sonuc
 
 
+def ablasyon_ozeti(
+    tekil: Mapping[str, Mapping[str, Any]],
+    hepsi: Mapping[str, Any],
+    aciklar: list[Mapping[str, Any]],
+    uclar: Mapping[str, str],
+) -> dict[str, Any]:
+    """Ablasyon: ``tekil`` her açık kodu için yalnız o açık açıkken alınan rapor; ``hepsi`` tüm açıklar açıkken.
+
+    Her açık için: kaç bulgu üretti, kaçı o açığa eşleşti, kaçı başka bir açığa ya da birden fazla açığa
+    eşleşti (eşleştirme gevşekse bu sayılar sıfırdan büyük olur). Tek başına bulguların birleşiminde
+    olmayıp yalnızca hepsi açıkken çıkanlar **bileşik** bulgulardır: birden fazla açık birlikteyken görünür.
+    """
+
+    def acik_bulgular(r):
+        return [b for b in r["bulgular"] if not b["yok_sayildi"]]
+
+    tablo = {}
+    birlesim: set[str] = set()
+    for kod, r in sorted(tekil.items()):
+        bulgular = acik_bulgular(r)
+        eslesmeler = [eslesen_aciklar(b, uclar[b["kural"]], aciklar) for b in bulgular]
+        birlesim |= {b["parmak_izi"] for b in bulgular}
+        tablo[kod] = {
+            "bulgu": len(bulgular),
+            "kendisine": sum(1 for e in eslesmeler if e == {kod}),
+            "baska_ya_da_coklu": sum(1 for e in eslesmeler if e != {kod}),
+        }
+    hepsi_b = {b["parmak_izi"]: b for b in acik_bulgular(hepsi)}
+    bilesik = [
+        {
+            "parmak_izi": pi,
+            "kural": b["kural"],
+            "sinif": b["sinif"],
+            "eslesen": sorted(eslesen_aciklar(b, uclar[b["kural"]], aciklar)),
+        }
+        for pi, b in hepsi_b.items()
+        if pi not in birlesim
+    ]
+    return {
+        "aciklar": tablo,
+        "tekil_birlesim": len(birlesim),
+        "hepsi_acik": len(hepsi_b),
+        "yalniz_tekilde": sorted(birlesim - set(hepsi_b)),
+        "bilesik": bilesik,
+        "nedensel": all(v["bulgu"] > 0 and v["baska_ya_da_coklu"] == 0 for v in tablo.values()),
+    }
+
+
 # ---------------------------------------------------------------- çalıştırma
 
 
@@ -185,20 +233,58 @@ def calistir() -> dict[str, Any]:
                 karar=karar_fonksiyonu(VARSAYILAN_YONTEM, kurallar, o),
                 karsilastirma_yontemi=YONTEMLER[VARSAYILAN_YONTEM],
             )
-            # 5 saniyeye yuvarlanır: yeniden çalıştırmak her seferinde fark üretmesin.
-            sureler[mod] = int(5 * round((time.monotonic() - basla) / 5))
+            # Süre makineye bağlı: dosyalara yazılmaz, yalnızca ekranda gösterilir (main).
+            sureler[mod] = round(time.monotonic() - basla, 1)
             taslaklar[mod] = kesfet(sema_uclari, o, list(kurallar.roller))
+
+        def secili_acikken(kodlar: Iterable[str]) -> dict:
+            """Düzeltilmiş sürümde yalnız verilen açık kodları açıkken tarama."""
+            os.environ["RADDE_DEMO_ACIKLAR"] = ",".join(kodlar)
+            try:
+                yap = hedef_yukle(
+                    KOK / "ornekler" / "hedef-demo.yaml", ortam=parolalar, roller=kurallar.roller
+                )
+                o = Oturumlar(Istemci(yap.hedef, istemci=c, uyku=lambda _: None), yap)
+                return tara(
+                    kurallar,
+                    o,
+                    kural_dosyasi=KURAL_DOSYASI,
+                    karar=karar_fonksiyonu(VARSAYILAN_YONTEM, kurallar, o),
+                    karsilastirma_yontemi=YONTEMLER[VARSAYILAN_YONTEM],
+                )
+            finally:
+                os.environ.pop("RADDE_DEMO_ACIKLAR", None)
+
+        # Ablasyon: kapsanan her açık tek başına (düzeltilmiş sürüm + yalnız o kod açık).
+        os.environ["RADDE_DEMO_MOD"] = "duzeltilmis"
+        tekil = {kod: secili_acikken([kod]) for kod in sorted(kapsanabilir)}
+        ablasyon = ablasyon_ozeti(tekil, raporlar["acikli"], aciklar, uclar)
+
+        # Her bileşik bulguyu hangi açık ikilisinin ürettiği: aynı uçtaki açıklar ikişer ikişer denenir.
+        for b in ablasyon["bilesik"]:
+            uc = _kalip(uclar[b["kural"]])
+            adaylar = sorted(a["kod"] for a in aciklar if _kalip(a["uc"]) == uc and a["kod"] in kapsanabilir)
+            b["birlikte"] = next(
+                (
+                    [x, y]
+                    for i, x in enumerate(adaylar)
+                    for y in adaylar[i + 1 :]
+                    if any(f["parmak_izi"] == b["parmak_izi"] for f in secili_acikken([x, y])["bulgular"])
+                ),
+                None,
+            )
 
     kesif = kesif_aciklari(taslaklar["acikli"], taslaklar["duzeltilmis"], aciklar)
     sonuc = olc(raporlar["acikli"], raporlar["duzeltilmis"], aciklar, uclar, kesif, kapsanabilir)
+    sonuc["ablasyon"] = ablasyon
     sonuc["ortam"] = {
         "motor": f"radde {__version__}",
         "kural_dosyasi": KURAL_DOSYASI,
         "yontem": VARSAYILAN_YONTEM,
         "kombinasyon": len(raporlar["acikli"]["harita"]),
         "istek": {m: r["tarama"]["istek_sayisi"] for m, r in raporlar.items()},
-        "sure_sn": sureler,
     }
+    sonuc["_sure_sn"] = sureler  # main() ekrana yazar, dosyalara girmez
     sonuc["aciklar"] = [
         {
             "kod": a["kod"],
@@ -249,7 +335,7 @@ def markdown(s: dict[str, Any]) -> str:
         f"**Ortam:** {o['motor']} · kurallar `{o['kural_dosyasi']}` ({o['kombinasyon']} kombinasyon) · "
         f"yöntem `{o['yontem']}` · demo API uygulamanın içinden, bellekte SQLite · "
         f"istek: açıklı {o['istek']['acikli']}, düzeltilmiş {o['istek']['duzeltilmis']} · "
-        f"süre (5 sn'ye yuvarlı): açıklı ~{o['sure_sn']['acikli']} sn, düzeltilmiş ~{o['sure_sn']['duzeltilmis']} sn",
+        "süre makineye bağlı olduğu için yazılmaz (betik ekranda gösterir)",
         "",
         "## Sonuç",
         "",
@@ -283,6 +369,56 @@ def markdown(s: dict[str, Any]) -> str:
         satirlar.append(
             f"| {a['kod']} | {a['sinif']} | `{a['uc']}` | {'✅' if a['kural'] else '—'} | {'✅' if a['kesif'] else '—'} |"
         )
+    ab = s.get("ablasyon")
+    if ab:
+        satirlar += [
+            "",
+            "## Ablasyon: her açık tek başına",
+            "",
+            "Kapsanan her açık düzeltilmiş sürümde **yalnız başına** açılıp tarandı "
+            "(`RADDE_DEMO_MOD=duzeltilmis RADDE_DEMO_ACIKLAR=<kod>`). Eşleştirme sınıfın bozduğu boyutta "
+            "yapıldığı için gevşektir; bu tablo, bir bulgunun tetiklenmemiş bir açığa yazılıp yazılmadığını ölçer.",
+            "",
+            "| Açık | Tek başına bulgu | Kendisine eşleşen | Başka ya da birden fazla açığa eşleşen |",
+            "|---|---|---|---|",
+        ]
+        for kod, v in ab["aciklar"].items():
+            satirlar.append(f"| {kod} | {v['bulgu']} | {v['kendisine']} | {v['baska_ya_da_coklu']} |")
+        satirlar += [
+            "",
+            (
+                "**Sonuç:** her açık tek başına kendi bulgusunu üretiyor ve hiçbir bulgu başka bir açığa "
+                "eşleşmiyor; kapsanan açıklardaki tespit eşleştirme kuralının değil ölçümün sonucu."
+                if ab["nedensel"]
+                else "**Sonuç:** bazı açıklar tek başına bulgu üretmiyor ya da bulguları başka açıklara eşleşiyor; "
+                "tablodaki satırlar incelenmeli."
+            ),
+            "",
+            "## Bileşik bulgular",
+            "",
+            f"Tek başına taramaların birleşimi **{ab['tekil_birlesim']}** bulgu, hepsi açıkken **{ab['hepsi_acik']}**. "
+            "Aradakiler yalnızca birden fazla açık birlikteyken görünür: tek bir yetki ya da durum denetimiyle "
+            "değil, kontrollerin birlikte gevşemesiyle oluşan **duruma bağlı, bileşik** ihlaller. Yanlış alarm "
+            "değildir; açıklı sürümün gerçek davranışıdır.",
+            "",
+            "Birlikte üreten ikili, bulgunun ucundaki açıklar ikişer ikişer açılarak ölçülür. Farklı uçlardaki "
+            'açıklar ya da üç ve daha fazla açık denenmez; böyle bir bileşik bulguda sütunda "bulunamadı" yazar.',
+            "",
+        ]
+        if ab["bilesik"]:
+            satirlar += [
+                "| Parmak izi | Sınıf | Eşleşen açıklar | Birlikte üreten açık ikilisi |",
+                "|---|---|---|---|",
+            ]
+            for b in ab["bilesik"]:
+                birlikte = " + ".join(b.get("birlikte") or []) or "bulunamadı"
+                satirlar.append(
+                    f"| `{b['parmak_izi']}` | {b['sinif']} | {', '.join(b['eslesen']) or '—'} | {birlikte} |"
+                )
+        else:
+            satirlar.append("Yok.")
+        if ab["yalniz_tekilde"]:
+            satirlar += ["", f"Yalnız tek başına taramada görülen: {', '.join(ab['yalniz_tekilde'])}."]
     satirlar += ["", "## Bulunamayan açıklar", ""]
     kapsanabilir = set(s.get("kapsanabilir", []))
     if not s["bulunamayan"]:
@@ -316,6 +452,7 @@ def markdown(s: dict[str, Any]) -> str:
 
 def main() -> None:
     sonuc = calistir()
+    sureler = sonuc.pop("_sure_sn")
     klasor = KOK / "docs" / "deneyler"
     klasor.mkdir(parents=True, exist_ok=True)
     # newline="\n": Windows'ta da LF yazılsın, betiği yeniden çalıştırmak gereksiz fark üretmesin.
@@ -327,6 +464,7 @@ def main() -> None:
         f"recall {sonuc['recall']} (yalnız kural {sonuc['recall_yalniz_kural']}), precision {sonuc['precision']}, "
         f"yanlış alarm oranı {sonuc['yanlis_alarm_orani']} -> docs/deneyler/deney1.md"
     )
+    print(f"süre (bu makine): açıklı {sureler['acikli']} sn, düzeltilmiş {sureler['duzeltilmis']} sn")
 
 
 if __name__ == "__main__":

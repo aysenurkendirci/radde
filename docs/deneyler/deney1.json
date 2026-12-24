@@ -88,6 +88,101 @@
     "F-04"
   ],
   "recall_kapsanabilir": 1.0,
+  "ablasyon": {
+    "aciklar": {
+      "B-01": {
+        "bulgu": 10,
+        "kendisine": 10,
+        "baska_ya_da_coklu": 0
+      },
+      "B-02": {
+        "bulgu": 10,
+        "kendisine": 10,
+        "baska_ya_da_coklu": 0
+      },
+      "B-03": {
+        "bulgu": 3,
+        "kendisine": 3,
+        "baska_ya_da_coklu": 0
+      },
+      "B-04": {
+        "bulgu": 6,
+        "kendisine": 6,
+        "baska_ya_da_coklu": 0
+      },
+      "B-07": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "D-01": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "D-02": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "D-03": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "D-04": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "D-05": {
+        "bulgu": 3,
+        "kendisine": 3,
+        "baska_ya_da_coklu": 0
+      },
+      "D-06": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "F-04": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      }
+    },
+    "tekil_birlesim": 39,
+    "hepsi_acik": 41,
+    "yalniz_tekilde": [],
+    "bilesik": [
+      {
+        "parmak_izi": "siparis.kargola/satici/baskasi/olusturuldu",
+        "kural": "siparis.kargola",
+        "sinif": "BOLA",
+        "eslesen": [
+          "B-07",
+          "D-03"
+        ],
+        "birlikte": [
+          "B-07",
+          "D-03"
+        ]
+      },
+      {
+        "parmak_izi": "iade.onayla/musteri/kendisi/onaylandi",
+        "kural": "iade.onayla",
+        "sinif": "BFLA",
+        "eslesen": [
+          "D-05"
+        ],
+        "birlikte": [
+          "D-04",
+          "D-05"
+        ]
+      }
+    ],
+    "nedensel": true
+  },
   "ortam": {
     "motor": "radde 0.1.0",
     "kural_dosyasi": "ornekler/kurallar/demo-tam.yaml",
@@ -96,10 +191,6 @@
     "istek": {
       "acikli": 2555,
       "duzeltilmis": 2529
-    },
-    "sure_sn": {
-      "acikli": 20,
-      "duzeltilmis": 20
     }
   },
   "aciklar": [
