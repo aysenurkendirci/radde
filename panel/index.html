@@ -3,7 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Radde Panel</title>
+    <link rel="icon" type="image/svg+xml" href="./radde.svg" />
+    <script>
+      // Tema ilk boyamadan önce uygulanır: kayıtlı seçim, yoksa sistem tercihi.
+      (function () {
+        var s = null;
+        try { s = localStorage.getItem("radde-tema"); } catch (e) {}
+        var koyu = s ? s === "koyu" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.tema = koyu ? "koyu" : "acik";
+      })();
+    </script>
   </head>
   <body>
     <div id="kok"></div>

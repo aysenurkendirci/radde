@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import ornekJson from "../../ornekler/rapor-ornek.json";
 import { hashCoz, hashUret } from "./durum";
-import { ozet, raporuAyristir, raporuDogrula, RaporHatasi } from "./veri";
+import { _sozlukler } from "./dil";
+import { dosyaDenetle, ozet, raporuAyristir, raporuDogrula, RaporHatasi } from "./veri";
 
 const ornek = raporuDogrula(ornekJson);
 
@@ -38,5 +39,38 @@ describe("yönlendirme", () => {
     expect(hashCoz(hashUret({ ad: "bulgu", parmakIzi: pi }))).toEqual({ ad: "bulgu", parmakIzi: pi, eski: false });
     expect(hashCoz(hashUret({ ad: "bulgu", parmakIzi: pi, eski: true }))).toEqual({ ad: "bulgu", parmakIzi: pi, eski: true });
     expect(hashCoz("#/bilinmeyen")).toEqual({ ad: "yukle" });
+  });
+});
+
+describe("doğrulama ayrıntıları", () => {
+  it("hata İngilizce metni de taşır", () => {
+    try {
+      raporuAyristir('{"sema_surumu": 2}');
+    } catch (e) {
+      expect((e as RaporHatasi).en).toBe("sema_surumu: expected 1, got 2.");
+    }
+  });
+
+  it("kanıtı eksik bulguyu yakalar", () => {
+    const r = structuredClone(ornekJson) as unknown as { bulgular: Record<string, unknown>[] };
+    delete r.bulgular[0].kanit;
+    expect(() => raporuDogrula(r)).toThrow("bulgular[0].kanit");
+  });
+
+  it("dosya denetimi: uzantı, boş, boyut", () => {
+    expect(dosyaDenetle("rapor.json", 10)).toBeNull();
+    expect(dosyaDenetle("rapor.yaml", 10)?.anahtar).toBe("yukle.hataUzanti");
+    expect(dosyaDenetle("rapor.json", 0)?.anahtar).toBe("yukle.hataBos");
+    expect(dosyaDenetle("RAPOR.JSON", 51 * 1024 * 1024)?.anahtar).toBe("yukle.hataBoyut");
+  });
+
+  it("iki dilin sözlüğü aynı anahtarlara sahip, değerler boş değil", () => {
+    const { tr, en } = _sozlukler;
+    expect(Object.keys(en).sort()).toEqual(Object.keys(tr).sort());
+    for (const v of [...Object.values(tr), ...Object.values(en)]) expect(v.trim()).not.toBe("");
+  });
+
+  it("harita yolu kural parametresini taşır", () => {
+    expect(hashCoz(hashUret({ ad: "harita", kural: "siparis.iptal" }))).toEqual({ ad: "harita", kural: "siparis.iptal" });
   });
 });

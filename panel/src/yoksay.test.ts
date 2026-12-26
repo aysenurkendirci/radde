@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { bugun, yoksayHazirMi, yoksaySatiri } from "./yoksay";
+import { bugun, yoksayHatalari, yoksayHazirMi, yoksaySatiri } from "./yoksay";
 
 describe("yok sayma satırı (T27 biçimi)", () => {
   it("gerekçe ve ekleyen zorunlu", () => {
@@ -31,5 +31,21 @@ describe("yok sayma satırı (T27 biçimi)", () => {
     const satir = yoksaySatiri({ parmakIzi: "a.b/c/kendisi/d", gerekce: "x", ekleyen: "y", tarih: bugun(new Date(2026, 0, 5)) });
     expect(satir).toContain("tarih: 2026-01-05");
     expect(satir).not.toContain("bitis");
+  });
+});
+
+describe("yok sayma formu doğrulaması", () => {
+  it("geçerli girdide hata yok", () => {
+    expect(yoksayHatalari({ gerekce: "Yönetici kaydı, beklenen davranış", ekleyen: "ayse.k" }, "2026-12-24")).toEqual([]);
+  });
+
+  it("boş, kısa ve güvensiz alanları bildirir", () => {
+    const h = yoksayHatalari({ gerekce: "kısa", ekleyen: "a: b", bitis: "2026-12-24" }, "2026-12-24");
+    expect(h.map((x) => x.anahtar)).toEqual(["ya.hataGerekceKisa", "ya.hataEkleyen", "ya.hataBitisGecmis"]);
+    expect(yoksayHatalari({ gerekce: " ", ekleyen: "" }).map((x) => x.anahtar)).toEqual(["ya.hataGerekceBos", "ya.hataEkleyenBos"]);
+  });
+
+  it("Türkçe harfler ekleyende geçerli", () => {
+    expect(yoksayHatalari({ gerekce: "Bu bir test gerekçesi", ekleyen: "Ayşe Nur Ğ" })).toEqual([]);
   });
 });

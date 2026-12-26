@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import ornekJson from "../../ornekler/rapor-ornek.json";
 import type { Hucre } from "./tipler";
-import { asamaAdi, haritaTablosu, kuralListesi, raporuDogrula, sahipAdi, sahipBasligi, sahiplikler } from "./veri";
+import { asamaAdi, delilNumaralari, haritaTablosu, kuralListesi, kuralMatrisi, raporuDogrula, sahipAdi, sahipBasligi, sahiplikler } from "./veri";
 
 const ornek = raporuDogrula(ornekJson);
 
@@ -75,5 +75,23 @@ describe("Radde Haritası", () => {
     expect(sahipAdi("baskasi")).toBe("başkasının kaydı");
     expect(sahipBasligi("-")).toBe("Koleksiyon");
     expect(sahipBasligi("kendisi")).toBe("Kendi kaydı");
+  });
+});
+
+describe("kuralMatrisi ve delil numaraları", () => {
+  it("tüm rolleri tek matriste verir, ilk kırılmayı bulur", () => {
+    const m = kuralMatrisi(ornek, "siparis.iptal");
+    expect(m.roller).toEqual(expect.arrayContaining(["musteri", "satici", "admin"]));
+    expect(m.sahiplikler).toEqual(["kendisi", "baskasi"]);
+    expect(m.ilkKirilma).toBe("kargolandi");
+    expect(m.rolIlkKirilma("musteri")).toBe("kargolandi");
+    expect(m.rolIlkKirilma("admin")).toBeUndefined();
+  });
+
+  it("delil numarası yalnız açık bulgulara, rapor sırasıyla verilir", () => {
+    const n = delilNumaralari(ornek);
+    expect(n.get("siparis.iptal/musteri/baskasi/kargolandi")).toBe(1);
+    expect([...n.values()]).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(n.has("siparis.odeme/musteri/kendisi/iptal_edildi")).toBe(false);
   });
 });

@@ -1,190 +1,197 @@
-import { useMemo, useState, type DragEvent } from "react";
+import { useMemo, useRef, useState, type DragEvent } from "react";
 
-import ornekJson from "../../../ornekler/rapor-ornek.json";
-import { Kart, Rozet, SinifRisk, Yerlesim, tarih } from "../bilesenler/ortak";
+import { BulguTablosu } from "../bilesenler/BulguTablosu";
+import { HataKutusu, Ipucu, Panel, Yerlesim } from "../bilesenler/ortak";
+import { Simge } from "../bilesenler/simge";
+import { RaporUyarilari } from "../bilesenler/Uyarilar";
+import { useDil } from "../dil";
 import { useDurum } from "../durum";
-import { ozet, RISK_ADI } from "../veri";
+import type { Sinif } from "../tipler";
+import { EN_BUYUK_MB, ozet } from "../veri";
 
-export function RaporYukleme() {
-  const { rapor, yukleniyor, hata, dosyaYukle, metinYukle, git } = useDurum();
+const SINIF_RENK: Record<Sinif, string> = { BOLA: "bg-bola", BFLA: "bg-bfla", DURUM: "bg-durum" };
+
+function DosyaSec({ birincil, etiket, id }: { birincil?: boolean; etiket: string; id?: string }) {
+  const { dosyaYukle } = useDurum();
+  const girdi = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <button id={id} type="button" onClick={() => girdi.current?.click()} className={birincil ? "dugme-birincil" : "dugme"}>
+        <Simge ad="yukle" boyut={16} />
+        {etiket}
+      </button>
+      <input
+        ref={girdi}
+        type="file"
+        accept=".json,application/json"
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) void dosyaYukle(f);
+          e.target.value = "";
+        }}
+      />
+    </>
+  );
+}
+
+function YuklemeAlani() {
+  const { yukleniyor, dosyaYukle, ornekYukle } = useDurum();
+  const { t } = useDil();
   const [suruklen, setSuruklen] = useState(false);
-  const [sinif, setSinif] = useState("");
-  const [risk, setRisk] = useState("");
-
   const birak = (e: DragEvent) => {
     e.preventDefault();
     setSuruklen(false);
     const dosya = e.dataTransfer.files[0];
     if (dosya) void dosyaYukle(dosya);
   };
+  return (
+    <section aria-label={t("yukle.baslik")} className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setSuruklen(true);
+        }}
+        onDragLeave={() => setSuruklen(false)}
+        onDrop={birak}
+        className={`relative rounded-sm border-2 border-dashed px-6 py-14 flex flex-col items-center text-center gap-5 transition-colors duration-100 ${suruklen ? "border-vurgu bg-vurgu/5" : "border-cizgi-guclu bg-yuzey"}`}
+      >
+        <span className={`inline-flex items-center justify-center w-14 h-14 rounded-sm border ${suruklen ? "border-vurgu text-vurgu" : "border-cizgi text-soluk"}`}>
+          <Simge ad="dosya" boyut={26} />
+        </span>
+        <div className="flex flex-col gap-1">
+          <h2 className="text-[17px] font-semibold">{t("yukle.birak")}</h2>
+          <p className="text-[13px] text-soluk">{t("yukle.birakAlt", { mb: EN_BUYUK_MB })}</p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          <DosyaSec birincil id="dosya-sec" etiket={t("yukle.sec")} />
+          <button type="button" onClick={ornekYukle} className="dugme">
+            {t("yukle.ornek")}
+          </button>
+        </div>
+        {yukleniyor && (
+          <p role="status" className="text-[13px] font-semibold text-soluk">
+            {t("yukle.okunuyor")}
+          </p>
+        )}
+      </div>
+      <Panel baslik={t("yukle.adres")}>
+        <div className="flex flex-col gap-3">
+          <p className="text-[13px] text-soluk">{t("yukle.adresAciklama")}</p>
+          <div className="flex items-center gap-1 rounded-sm border border-cizgi bg-yuzey-alt pl-3">
+            <Simge ad="baglanti" boyut={15} className="text-soluk" />
+            <code className="flex-1 font-mono text-[12.5px] py-2 break-all">?rapor=raporlar/rapor.json</code>
+          </div>
+        </div>
+      </Panel>
+    </section>
+  );
+}
+
+export function RaporYukleme() {
+  const { rapor, git } = useDurum();
+  const { t, tarih, sayi } = useDil();
+  const [sinif, setSinif] = useState("");
   const o = useMemo(() => (rapor ? ozet(rapor.rapor) : null), [rapor]);
-  const bulgular = (rapor?.rapor.bulgular ?? []).filter((b) => (!sinif || b.sinif === sinif) && (!risk || b.risk === risk));
+
+  if (!rapor || !o) {
+    return (
+      <Yerlesim baslik={t("yukle.baslik")} aciklama={t("yukle.aciklama")}>
+        <YuklemeAlani />
+        <HataKutusu />
+      </Yerlesim>
+    );
+  }
+
+  const r = rapor.rapor;
+  const olcu: [number | string, string][] = [
+    [o.kuralSayisi, t("ozet.kural", { n: o.ihlalliKural })],
+    [o.roller.length, t("ozet.rol")],
+    [r.tarama.istek_sayisi, t("ozet.istek")],
+    [sayi(r.tarama.sure_sn), t("ozet.sure")],
+  ];
 
   return (
     <Yerlesim
-      baslik="Rapor Yükleme ve Özet"
-      aciklama="Motorun ürettiği rapor.json dosyasını sürükleyip bırakın ya da adrese ?rapor= ekleyin."
+      baslik={t("yukle.baslik")}
+      aciklama={<span className="font-mono break-all">{rapor.ad}</span>}
       sag={
-        <button
-          type="button"
-          disabled={!rapor}
-          onClick={() => git({ ad: "harita" })}
-          className="px-4 py-2 rounded bg-birincil text-birincil-yazi text-[13px] font-semibold disabled:opacity-40"
-        >
-          Haritaya geç
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <DosyaSec etiket={t("yukle.degistir")} />
+          <button type="button" onClick={() => git({ ad: "harita" })} className="dugme-birincil">
+            <Simge ad="harita" boyut={16} />
+            {t("yukle.haritayaGec")}
+          </button>
+        </div>
       }
     >
-      <section aria-label="Rapor yükleme yöntemleri" className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setSuruklen(true);
-          }}
-          onDragLeave={() => setSuruklen(false)}
-          onDrop={birak}
-          className={`lg:col-span-2 bg-yuzey border border-dashed rounded p-6 flex flex-col items-center text-center gap-3 ${suruklen ? "border-vurgu bg-birincil-kap" : "border-soluk"}`}
-        >
-          <span aria-hidden className="text-3xl text-vurgu">⇪</span>
-          <div>
-            <h2 className="font-baslik font-semibold">rapor.json dosyasını buraya sürükleyip bırakın</h2>
-            <p className="text-[13px] text-soluk mt-1">Dosya tarayıcıda okunur, hiçbir sunucuya gönderilmez.</p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-2">
-            <label className="cursor-pointer px-4 py-2 rounded bg-birincil text-birincil-yazi text-[13px] font-semibold focus-within:outline focus-within:outline-2 focus-within:outline-vurgu">
-              Dosya seç
-              <input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => e.target.files?.[0] && void dosyaYukle(e.target.files[0])} />
-            </label>
-            <button
-              type="button"
-              onClick={() => metinYukle(JSON.stringify(ornekJson), "ornekler/rapor-ornek.json")}
-              className="px-4 py-2 rounded bg-yuzey border border-cizgi text-[13px] font-semibold hover:bg-yuzey-alt"
-            >
-              Örnek raporu yükle
-            </button>
-          </div>
-        </div>
-        <Kart>
-          <h2 className="font-baslik font-semibold">Adresle açma</h2>
-          <p className="text-[13px] text-soluk mt-2">Panel statik barındırılıyorsa rapor, adres parametresiyle açılır. Dosya panelle aynı sunucuda olmalıdır.</p>
-          <code className="block mt-3 rounded border border-cizgi bg-yuzey-alt font-mono text-xs px-3 py-2 break-all">?rapor=raporlar/rapor.json</code>
-        </Kart>
-      </section>
+      <HataKutusu />
+      <RaporUyarilari uyarilar={rapor.uyarilar} />
 
-      {yukleniyor && (
-        <Kart>
-          <p role="status" className="font-semibold">Rapor okunuyor…</p>
-        </Kart>
-      )}
-      {hata && (
-        <section role="alert" className="bg-hata-kap border border-hata rounded p-4 text-hata-kap-yazi">
-          <h2 className="font-baslik font-semibold">Bu dosya Radde rapor şemasına uymuyor</h2>
-          <code className="block mt-2 rounded bg-yuzey border border-hata font-mono text-xs px-3 py-2 text-yazi break-all">{hata}</code>
-          <p className="text-[13px] mt-2">Dosyanın <span className="font-mono">radde tara</span> ile üretildiğinden emin olun.</p>
-        </section>
-      )}
-      {!rapor && !hata && !yukleniyor && <p className="text-center text-soluk">Özet, rapor yüklendikten sonra burada görünür.</p>}
-
-      {rapor && o && (
-        <>
-          <section aria-labelledby="ozet" className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 id="ozet" className="font-baslik text-lg font-semibold">Tarama özeti</h2>
-              <Rozet tur="iyi">✓ Rapor geçerli</Rozet>
+      <section aria-label={t("ozet.dagilim")} className="bg-yuzey border border-cizgi rounded-sm">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border-b border-cizgi">
+          {(
+            [
+              [t("ozet.hedef"), r.tarama.hedef],
+              [t("ozet.zaman"), tarih(r.tarama.baslangic)],
+              [t("ozet.motor"), `${r.tarama.motor_surumu} · ${r.tarama.karsilastirma_yontemi}`],
+              [t("ozet.kuralDosyasi"), r.tarama.kural_dosyasi || "-"],
+            ] as const
+          ).map(([k, v], i) => (
+            <div key={k} className={`min-w-0 px-4 py-3 ${i ? "border-t sm:border-t-0 sm:border-l border-cizgi" : ""} ${i === 2 ? "sm:border-l-0 sm:border-t xl:border-t-0 xl:border-l" : ""}`}>
+              <dt className="etiket">{k}</dt>
+              <dd className="font-mono text-[12.5px] mt-0.5 break-all">{v}</dd>
             </div>
-            <dl className="bg-yuzey border border-cizgi rounded p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {[
-                ["Hedef", rapor.rapor.tarama.hedef],
-                ["Tarama zamanı", tarih(rapor.rapor.tarama.baslangic)],
-                ["Motor", `${rapor.rapor.tarama.motor_surumu} · ${rapor.rapor.tarama.karsilastirma_yontemi}`],
-                ["Kural dosyası", rapor.rapor.tarama.kural_dosyasi || "-"],
-              ].map(([k, v]) => (
-                <div key={k} className="min-w-0">
-                  <dt className="text-xs font-semibold text-soluk uppercase">{k}</dt>
-                  <dd className="font-mono text-xs break-all">{v}</dd>
+          ))}
+        </dl>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-x-10 gap-y-6 px-4 py-5 items-center">
+          <div className="flex items-end gap-3">
+            <span className={`font-sayi font-semibold text-[56px] leading-[0.85] ${o.bulgu ? "text-yazi" : "text-iyi"}`}>{o.bulgu}</span>
+            <div className="pb-0.5">
+              <p className="font-semibold">{t("ozet.acik")}</p>
+              {o.yokSayilan > 0 && <p className="text-[12.5px] text-soluk">{t("ozet.yokSayilan", { n: o.yokSayilan })}</p>}
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 min-w-0">
+            {o.bulgu > 0 && (
+              <div className="flex flex-col gap-2">
+                <div className="flex h-2.5 w-full overflow-hidden rounded-[1px] bg-yuzey-alt" aria-hidden>
+                  {(["BOLA", "BFLA", "DURUM"] as Sinif[]).map((s) => (
+                    <span key={s} className={SINIF_RENK[s]} style={{ width: `${((o.sinif[s] ?? 0) / o.bulgu) * 100}%` }} />
+                  ))}
+                </div>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]">
+                  {(["BOLA", "BFLA", "DURUM"] as Sinif[]).map((s) => (
+                    <li key={s}>
+                      <button type="button" onClick={() => setSinif(sinif === s ? "" : s)} aria-pressed={sinif === s} className="inline-flex items-center gap-1.5 hover:underline">
+                        <span aria-hidden className={`w-2.5 h-2.5 rounded-[1px] ${SINIF_RENK[s]}`} />
+                        <span className="font-mono font-semibold">{s}</span>
+                        <span className="tabular-nums">{o.sinif[s] ?? 0}</span>
+                        <span className="text-soluk">· {t(`sinif.${s}`)}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <dl className="flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+              {olcu.map(([n, ad]) => (
+                <div key={ad} className="flex items-baseline gap-1.5">
+                  <dt className="sr-only">{ad}</dt>
+                  <dd className="font-sayi font-semibold text-[20px] leading-none">{n}</dd>
+                  <span aria-hidden className="text-soluk">{ad}</span>
                 </div>
               ))}
             </dl>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Kart>
-                <span className="text-xs font-semibold text-soluk uppercase">Toplam bulgu</span>
-                <p className="font-baslik text-2xl font-bold text-hata tabular-nums">{o.bulgu}</p>
-                <p className="text-[13px] text-soluk">
-                  {Object.entries(o.risk).map(([k, v]) => `${v} ${RISK_ADI[k]}`).join(" · ") || "-"}
-                  {o.yokSayilan ? ` · ayrıca ${o.yokSayilan} yok sayıldı` : ""}
-                </p>
-              </Kart>
-              <Kart>
-                <span className="text-xs font-semibold text-soluk uppercase">Test edilen kural</span>
-                <p className="font-baslik text-2xl font-bold tabular-nums">{o.kuralSayisi}</p>
-                <p className="text-[13px] text-soluk">{o.ihlalliKural} kuralda ihlal var</p>
-              </Kart>
-              <Kart>
-                <span className="text-xs font-semibold text-soluk uppercase">Sınıf dağılımı</span>
-                <p className="font-baslik text-2xl font-bold tabular-nums">{`${o.sinif.BOLA ?? 0} / ${o.sinif.BFLA ?? 0} / ${o.sinif.DURUM ?? 0}`}</p>
-                <p className="text-[13px] text-soluk">BOLA · BFLA · DURUM</p>
-              </Kart>
-              <Kart>
-                <span className="text-xs font-semibold text-soluk uppercase">Tarama süresi</span>
-                <p className="font-baslik text-2xl font-bold tabular-nums">{rapor.rapor.tarama.sure_sn.toLocaleString("tr-TR")} sn</p>
-                <p className="text-[13px] text-soluk">{rapor.rapor.tarama.istek_sayisi} HTTP isteği · {o.roller.length} rol</p>
-              </Kart>
-            </div>
-          </section>
+          </div>
+        </div>
+      </section>
 
-          <section aria-labelledby="bulgular" className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 id="bulgular" className="font-baslik text-lg font-semibold">
-                Bulgular <span className="text-[13px] font-normal text-soluk tabular-nums">({bulgular.length} / {rapor.rapor.bulgular.length})</span>
-              </h2>
-              <div className="flex flex-wrap gap-3">
-                <label className="flex flex-col gap-1 text-xs font-semibold text-soluk">
-                  Sınıf
-                  <select value={sinif} onChange={(e) => setSinif(e.target.value)} className="rounded border border-cizgi bg-yuzey px-2 py-1 text-sm text-yazi">
-                    <option value="">Tümü</option>
-                    <option>BOLA</option>
-                    <option>BFLA</option>
-                    <option>DURUM</option>
-                  </select>
-                </label>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-soluk">
-                  Risk
-                  <select value={risk} onChange={(e) => setRisk(e.target.value)} className="rounded border border-cizgi bg-yuzey px-2 py-1 text-sm text-yazi">
-                    <option value="">Tümü</option>
-                    <option value="yuksek">Yüksek</option>
-                    <option value="orta">Orta</option>
-                    <option value="dusuk">Düşük</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-            <div className="overflow-x-auto border border-cizgi rounded bg-yuzey">
-              <table className="w-full min-w-[640px] border-collapse text-left">
-                <thead className="bg-yuzey-alt border-b border-cizgi text-xs font-semibold text-soluk uppercase">
-                  <tr>
-                    <th className="px-4 py-3">Parmak izi (kural / rol / sahip / durum)</th>
-                    <th className="px-4 py-3 border-l border-cizgi">Sınıf · risk</th>
-                    <th className="px-4 py-3 border-l border-cizgi"><span className="sr-only">İşlem</span></th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-cizgi">
-                  {bulgular.map((b) => (
-                    <tr key={b.parmak_izi} className={b.yok_sayildi ? "opacity-60" : ""}>
-                      <td className="px-4 py-3 font-mono text-xs break-all">{b.parmak_izi}</td>
-                      <td className="px-4 py-3 border-l border-cizgi">
-                        <SinifRisk sinif={b.sinif} risk={b.risk} /> {b.yok_sayildi && <Rozet tur="notr">Yok sayıldı</Rozet>}
-                      </td>
-                      <td className="px-4 py-3 border-l border-cizgi">
-                        <a href={`#/bulgu?pi=${encodeURIComponent(b.parmak_izi)}`} className="text-[13px] font-semibold text-vurgu hover:underline">Ayrıntı</a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </>
-      )}
+      {o.bulgu > 0 && <Ipucu anahtar="liste">{t("ipucu.liste")}</Ipucu>}
+      <BulguTablosu rapor={r} sinifSuzgeci={sinif} sinifSec={setSinif} />
     </Yerlesim>
   );
 }

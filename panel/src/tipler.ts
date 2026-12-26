@@ -79,8 +79,17 @@ export interface Rapor {
   bulgular: Bulgu[];
 }
 
+/** Raporu açmayı engellemeyen sorun: gizli bilgi şüphesi ya da alanlar arası tutarsızlık. */
+export interface RaporUyarisi {
+  tur: "gizli" | "tutarsiz";
+  yer: string;
+  tr: string;
+  en: string;
+}
+
 export interface YukluRapor {
   rapor: Rapor;
   ad: string;
   boyut: number;
+  uyarilar: RaporUyarisi[];
 }

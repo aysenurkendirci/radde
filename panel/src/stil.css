@@ -2,52 +2,162 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Renkler RGB üçlüsü olarak tutulur; Tailwind saydamlığı <alpha-value> ile ekler.
+   Tema <html data-tema="acik|koyu"> ile seçilir (index.html sistem tercihini ve kayıtlı seçimi uygular). */
 :root {
-  --zemin: 238 242 247;
-  --yuzey: 248 250 252;
-  --yuzey-alt: 230 236 243;
-  --yazi: 30 41 59;
-  --soluk: 71 85 105;
-  --cizgi: 203 213 225;
-  --birincil: 27 54 93;
-  --birincil-yazi: 255 255 255;
-  --birincil-kap: 220 232 245;
-  --vurgu: 36 91 150;
-  --hata: 186 26 26;
-  --hata-kap: 255 218 214;
-  --hata-kap-yazi: 147 0 10;
-  --iyi: 22 101 52;
-  --iyi-kap: 220 252 231;
-  --iyi-kap-yazi: 20 83 45;
-  --uyari: 133 77 14;
-  --uyari-kap: 254 243 199;
+  --zemin: 241 242 244;
+  --yuzey: 255 255 255;
+  --yuzey-alt: 234 236 239;
+  --yazi: 22 25 30;
+  --soluk: 82 89 100;
+  --cizgi: 213 217 223;
+  --cizgi-guclu: 158 165 176;
+
+  --ray: 27 30 35;
+  --ray-yazi: 226 229 233;
+  --ray-soluk: 156 163 174;
+  --ray-cizgi: 52 57 65;
+  --ray-etkin: 47 52 60;
+
+  --delil: 244 194 13;
+  --delil-yazi: 26 22 0;
+
+  --vurgu: 28 92 186;
+  --hata: 184 28 34;
+  --hata-kap: 252 233 232;
+  --hata-kap-yazi: 128 16 20;
+  --iyi: 21 112 70;
+  --iyi-kap: 228 243 234;
+  --iyi-kap-yazi: 14 79 49;
+  --uyari: 150 86 0;
+  --uyari-kap: 252 240 219;
+
+  --bola: 150 40 112;
+  --bfla: 150 86 0;
+  --durum: 28 92 186;
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --zemin: 15 23 42;
-    --yuzey: 30 41 59;
-    --yuzey-alt: 38 51 72;
-    --yazi: 226 232 240;
-    --soluk: 203 213 225;
-    --cizgi: 71 85 105;
-    --birincil: 147 197 253;
-    --birincil-yazi: 15 35 66;
-    --birincil-kap: 30 58 95;
-    --vurgu: 125 211 252;
-    --hata: 255 180 171;
-    --hata-kap: 147 0 10;
-    --hata-kap-yazi: 255 218 214;
-    --iyi: 134 239 172;
-    --iyi-kap: 20 83 45;
-    --iyi-kap-yazi: 220 252 231;
-    --uyari: 253 230 138;
-    --uyari-kap: 113 63 18;
-    color-scheme: dark;
+:root[data-tema="koyu"] {
+  --zemin: 16 18 21;
+  --yuzey: 24 27 31;
+  --yuzey-alt: 33 37 42;
+  --yazi: 231 233 236;
+  --soluk: 158 165 176;
+  --cizgi: 50 55 62;
+  --cizgi-guclu: 92 99 110;
+  --ray: 10 11 13;
+  --ray-cizgi: 40 44 50;
+  --ray-etkin: 36 40 46;
+  --vurgu: 122 170 245;
+  --hata: 255 128 118;
+  --hata-kap: 70 20 22;
+  --hata-kap-yazi: 255 205 200;
+  --iyi: 108 210 150;
+  --iyi-kap: 16 52 36;
+  --iyi-kap-yazi: 190 240 210;
+  --uyari: 240 180 90;
+  --uyari-kap: 66 44 10;
+  --bola: 236 140 205;
+  --bfla: 240 180 90;
+  --durum: 122 170 245;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-zemin text-yazi font-govde antialiased text-[14px] leading-[1.5];
+    font-variant-numeric: tabular-nums;
+    caret-color: rgb(var(--vurgu));
+  }
+  ::selection {
+    background: rgb(var(--delil) / 0.5);
+    color: rgb(var(--yazi));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--vurgu));
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  * {
+    scrollbar-color: rgb(var(--cizgi-guclu)) transparent;
+    scrollbar-width: thin;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
 
-body {
-  @apply bg-zemin text-yazi font-govde antialiased;
+@layer components {
+  .dugme {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-3 rounded-sm border border-cizgi bg-yuzey text-[13px] font-semibold text-yazi transition-colors duration-100 hover:bg-yuzey-alt hover:border-cizgi-guclu disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap;
+  }
+  .dugme-birincil {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-4 rounded-sm border border-yazi bg-yazi text-zemin text-[13px] font-semibold transition-opacity duration-100 hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap;
+  }
+  .giris {
+    @apply h-9 rounded-sm border border-cizgi bg-yuzey px-3 text-[13px] text-yazi placeholder:text-soluk hover:border-cizgi-guclu;
+  }
+  .etiket {
+    @apply text-[12px] font-semibold text-soluk;
+  }
+  .kod {
+    @apply bg-yuzey-alt border border-cizgi rounded-sm p-3 font-mono text-[12.5px] leading-[1.6] overflow-x-auto whitespace-pre;
+  }
+  .dugme-metin {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-2.5 rounded-sm text-[13px] font-semibold text-soluk transition-colors duration-100 hover:text-yazi hover:bg-yuzey-alt whitespace-nowrap;
+  }
+  .kbd {
+    @apply inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-sm border border-ray-cizgi font-mono text-[11px] text-ray-yazi;
+  }
+  /* Açık yüzeyde (rehber, panel içi) klavye tuşu. */
+  .tus {
+    @apply inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-sm border border-cizgi-guclu bg-yuzey-alt font-mono text-[11.5px] text-yazi;
+  }
+}
+
+/* İlk kırılma satırında bant hücre hücre soldan sağa çizilir. */
+@keyframes bant-hucre {
+  from {
+    background-size: 0 3px;
+  }
+  to {
+    background-size: 100% 3px;
+  }
+}
+.kirilma-hucre {
+  background-image: linear-gradient(rgb(var(--hata)), rgb(var(--hata)));
+  background-position: top left;
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+  animation: bant-hucre 280ms linear both;
+  animation-delay: calc(var(--sira, 0) * 90ms);
+}
+/* Rehberde adım geçişi: içerik gidiş yönünden kısa bir kayma ile gelir; varsayılan hâli zaten görünürdür. */
+@keyframes rehber-adim {
+  from {
+    opacity: 0.4;
+    transform: translateX(calc(var(--yon, 1) * 12px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rehber-adim {
+  animation: rehber-adim 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rehber-adim[data-yon="-1"] {
+  --yon: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kirilma-hucre,
+  .rehber-adim {
+    animation: none;
+  }
 }

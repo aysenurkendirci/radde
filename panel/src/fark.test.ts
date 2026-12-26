@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import ornekJson from "../../ornekler/rapor-ornek.json";
-import { fark, hucreFarki } from "./fark";
+import { fark, hucreFarki, tersSirada } from "./fark";
 import type { Hucre, Rapor } from "./tipler";
 import { raporuDogrula } from "./veri";
 
@@ -38,5 +38,15 @@ describe("sürüm farkı (radde fark ile aynı)", () => {
     expect(hucreFarki(h("izinli", "ihlal"), h("yasak", "uyumlu"))).toBe("kapandi");
     expect(hucreFarki(h("yasak", "uyumlu"), h(null, "denenemedi"))).toBe("degisti");
     expect(hucreFarki(undefined, h("izinli", "ihlal"))).toBe("ayni");
+  });
+});
+
+describe("rapor sırası", () => {
+  it("eski rapor yenisinden sonra alınmışsa ters sırada sayılır", () => {
+    const sonra = structuredClone(ornek);
+    sonra.tarama.baslangic = "2099-01-01T00:00:00Z";
+    expect(tersSirada(sonra, ornek)).toBe(true);
+    expect(tersSirada(ornek, sonra)).toBe(false);
+    expect(tersSirada(ornek, ornek)).toBe(false);
   });
 });

@@ -20,6 +20,10 @@ export function hucreFarki(eski: Hucre | undefined, yeni: Hucre): HucreDegisimi 
   return "degisti";
 }
 
+/** "Eski" rapor yenisinden sonra alınmışsa fark ters okunur: kapanan bulgular yeni çıkmış görünür. */
+export const tersSirada = (eski: Rapor, yeni: Rapor): boolean =>
+  Date.parse(eski.tarama.baslangic) > Date.parse(yeni.tarama.baslangic);
+
 export function fark(eski: Rapor, yeni: Rapor) {
   const eskiB = new Map(acikBulgular(eski).map((b) => [b.parmak_izi, b]));
   const yeniB = new Map(acikBulgular(yeni).map((b) => [b.parmak_izi, b]));
