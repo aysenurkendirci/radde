@@ -95,7 +95,32 @@ kurallar:
 - Hazırlayıcı yalnızca `olustur`'u çağırır; geçiş ve durum doğrulaması yoktur. `oku` verilmişse kaydın okunabildiği doğrulanır ve sahiplik okuma yanıtından çıkarılır; verilmemişse sahiplik oluşturma yanıtından çıkarılır.
 - `gecisler`, `oku.durum_alani`, koşulda `durum` ve `basari.durum` yazılamaz (doğrulama hatası). Başarı yalnızca `basari.kod` ile tanımlanır; bu yüzden `kod+govde+okuma` yöntemi bu kurallarda `kod+govde` gibi karar verir.
 - Durumsuz bir kaynak başka bir kaynağın `olustur.once`'u olabilir; o zaman `once.durum` yazılmaz.
-- Bir kaynağın her durumunda aynı karar verildiği için durumsuz kaynakta `DURUM` sınıfı bulgu çıkmaz; yalnızca `BOLA` ve `BFLA`.
+- Aşama boyutu olmadığı için durumsuz kaynaktaki bulgular normalde `BOLA` ya da `BFLA`'dır. Tek istisna: rol yalnızca başkasının kaydında izinliyse (ör. `izin: { rol: satici, sahip: baskasi }`), kendi kaydındaki ihlal K-04 önceliğinde `DURUM` olarak sınıflanır; sınıf bu durumda aşamadan değil sahiplikten gelir.
+- Markdown ve HTML raporda durumsuz kaynağın aşama sütununda `-` yerine `durumsuz` yazar.
+
+### Var olan kaynak
+
+Bazı kayıtlar test sırasında oluşturulamaz, hedefte zaten vardır (ör. kullanıcı hesabı: her rolün kullanıcısı kendi kaydının sahibidir). Böyle bir kaynak `olustur` yerine `var_olan` ile tanımlanır. Var olan kaynak her zaman durumsuzdur.
+
+```yaml
+kaynaklar:
+  kullanici:
+    var_olan: kimlik                        # kayıt id'si = rolün kullanıcısının giriş kimliği
+    oku: { uc: "GET /kullanicilar/{id}", rol: admin }   # isteğe bağlı
+  magaza:
+    var_olan:                               # ya da rol başına kayıt id'leri
+      satici: [10, 11]                      # rolün 1. kullanıcısının kaydı 10, 2.'sinin 11
+      musteri: [20, 21]
+      admin: [30, 31]
+```
+
+- `var_olan: kimlik`: kayıt id'si, rolün kullanıcısının girişte alınan kimliğidir; bunun için hedefte `giris.kimlik` tanımlı olmalı. Sözlük biçiminde her rol için, kullanıcı sırasıyla kayıt id'leri verilir.
+- Her rol kendi kaydının sahibidir; `sahipler` yazılmaz. `kendisi` hücresinde rolün ilk kullanıcısı kendi kaydını, `baskasi` hücresinde aynı roldeki ikinci kullanıcı bu kaydı dener.
+- Haritada durumsuz kaynaktaki gibi tek durum vardır (`-`); `olustur`, `durumlar` ve `gecisler` yazılamaz. Var olan kaynak başka bir kaynağın `olustur.once`'u olamaz.
+- `oku` verilmişse hazırlıkta kaydın okunabildiği doğrulanır.
+- Okuma dışı (`GET`, `HEAD` dışında) bir işlem kaydı kalıcı olarak değiştirir (silme, rol değiştirme); bu yüzden motor her hücreden önce hedefi `sifirla` ile geri alır. Hedefte `sifirla` tanımlı değilse böyle bir kuralın hücreleri `denenemedi` olur ve nedeni yazılır; okuma kuralları yine denenir.
+- Yeniden üretme betiği kaydı oluşturmaz; başına `KULLANICI_ID=1` gibi bir satırla hangi kaydın kullanıldığını yazar.
+- Sınır: model "aynı roldeki başka kullanıcının kaydı" ile çalışır. Bir rolün başka bir rolün kaydına erişimi (ör. satıcının müşteri kaydını silmesi) bu tanımla denenmez.
 
 ### Yeniden okuma
 

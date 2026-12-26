@@ -17,6 +17,7 @@ from radde.rapor import RaporHatasi, gizli_bilgi_kaldi_mi
 
 SONUC_SIMGE = {"uyumlu": "✅", "ihlal": "🔴", "kisitli": "🟡", "belirsiz": "❔", "denenemedi": "⏸"}
 SAHIP_ADI = {"kendisi": "Kendi kaydı", "baskasi": "Başkasının kaydı"}
+DURUMSUZ_ADI = "durumsuz"  # durumsuz kaynağın tek aşaması ("-"); tabloda çıplak "-" boş hücre gibi okunur
 
 
 def sema() -> dict:
@@ -110,7 +111,8 @@ def markdown(rapor: dict) -> str:
                 _hucre_metni(hucreler[(d, sh)]) if (d, sh) in hucreler else "-"
                 for sh in ("kendisi", "baskasi")
             ]
-            s.append(f"| `{d}` | {satir[0]} | {satir[1]} |")
+            asama = DURUMSUZ_ADI if d == "-" else f"`{d}`"
+            s.append(f"| {asama} | {satir[0]} | {satir[1]} |")
         s.append("")
     s += ["Gösterim: kural → gerçek. ✅ uyumlu · 🔴 ihlal · 🟡 kısıtlı · ❔ belirsiz · ⏸ denenemedi", ""]
 
@@ -200,7 +202,7 @@ def html_rapor(rapor: dict) -> str:
         )
         parcalar.append("<tr><th>Aşama</th><th>Kendi kaydı</th><th>Başkasının kaydı</th></tr>")
         for d in durumlar:
-            satir = [f"<td><code>{e(d)}</code></td>"]
+            satir = [f"<td>{DURUMSUZ_ADI}</td>" if d == "-" else f"<td><code>{e(d)}</code></td>"]
             for sh in ("kendisi", "baskasi"):
                 h = hucreler.get((d, sh))
                 sinif = " class='ihlal'" if h and h["sonuc"] == "ihlal" else ""

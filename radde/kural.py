@@ -23,6 +23,11 @@ kaynakta ``sahipler``, ``olustur``, ``oku``, ``gecisler``; kuralda ``uc``, ``gov
 ``durumlar`` yazılmayan kaynak **durumsuzdur** (#59): tek bir örtük durumu (``-``) vardır. Haritada her rol ve
 sahiplik için tek hücre çıkar, parmak izinde durumun yerinde ``-`` durur (``urun.guncelle/satici/baskasi/-``).
 Durumsuz kaynakta ``gecisler``, ``oku.durum_alani``, koşulda ``durum`` ve ``basari.durum`` yazılamaz.
+
+``olustur`` yerine ``var_olan`` yazılan kaynak **var olan kaynaktır** (#59 2/3): kayıt API'den oluşturulmaz,
+hedefte zaten vardır (seed). ``var_olan: kimlik`` ile kaydın id'si, sahibi olan test kullanıcısının giriş
+yanıtındaki ``kimlik``tir; ``var_olan: {rol: [id, ...]}`` ile id'ler rol başına, yapılandırmadaki kullanıcı
+sırasıyla verilir. Her rol kendi kaydının sahibidir; ``sahipler`` yazılmaz. Var olan kaynak durumsuzdur.
 """
 
 from __future__ import annotations
@@ -41,7 +46,8 @@ DURUMSUZ = "-"  # durumsuz kaynağın tek, örtük durumu
 RISKLER = ("yuksek", "orta", "dusuk")
 _UC = re.compile(r"^(GET|POST|PUT|PATCH|DELETE) /\S*$")
 _KURAL_ALANLARI = {"kaynak", "islem", "izin", "uc", "govde", "basari", "risk"}
-_KAYNAK_ALANLARI = {"durumlar", "sahipler", "olustur", "oku", "gecisler"}
+_KAYNAK_ALANLARI = {"durumlar", "sahipler", "olustur", "var_olan", "oku", "gecisler"}
+VAR_OLAN_KIMLIK = "kimlik"  # var_olan: kimlik -> kaydın id'si sahibinin giriş kimliği
 
 
 class KuralHatasi(ValueError):
@@ -107,6 +113,20 @@ class Olustur:
 
 
 @dataclass(frozen=True)
+class VarOlan:
+    """Hedefte zaten var olan kayıt (#59 2/3). ``kimlikler`` yoksa id, sahibinin giriş kimliğidir."""
+
+    kimlikler: dict[str, tuple[Any, ...]] | None = None  # rol -> id'ler (yapılandırmadaki kullanıcı sırası)
+
+    def kayit_id(self, rol: str, sira: int) -> Any:
+        """``rol``ün ``sira``ıncı kullanıcısının kaydının id'si; ``kimlik`` kipinde ``None``."""
+        if self.kimlikler is None:
+            return None
+        ids = self.kimlikler.get(rol, ())
+        return ids[sira] if sira < len(ids) else None
+
+
+@dataclass(frozen=True)
 class Oku:
     uc: str
     rol: str
@@ -129,6 +149,7 @@ class KaynakTanimi:
     olustur: Olustur | None = None
     oku: Oku | None = None
     gecisler: dict[str, Gecis] = field(default_factory=dict)  # hedef durum -> geçiş
+    var_olan: VarOlan | None = None  # olustur yerine: kayıt hedefte zaten var
 
     @property
     def durumsuz(self) -> bool:
@@ -242,6 +263,11 @@ def _kaynak_tanimi(
         for rol, yol in ham["sahipler"].items():
             sahipler[_rol(rol, roller, f"{yer}.sahipler")] = _json_yolu(yol, f"{yer}.sahipler.{rol}")
 
+    var_olan = None
+    if "var_olan" in ham:
+        var_olan = _var_olan(ham, yer, roller, durumsuz)
+        sahipler = {rol: VAR_OLAN_KIMLIK for rol in sorted(roller)}  # her rol kendi kaydının sahibi
+
     olustur = None
     if "olustur" in ham:
         o = _sozluk(
@@ -325,7 +351,38 @@ def _kaynak_tanimi(
             eksik = ", ".join(ulasilamayan)
             raise KuralHatasi(f"{yer}.gecisler: '{durumlar[0]}' durumundan ulaşılamayan durum(lar): {eksik}")
 
-    return KaynakTanimi(durumlar=durumlar, sahipler=sahipler, olustur=olustur, oku=oku, gecisler=gecisler)
+    return KaynakTanimi(
+        durumlar=durumlar, sahipler=sahipler, olustur=olustur, oku=oku, gecisler=gecisler, var_olan=var_olan
+    )
+
+
+def _var_olan(ham: dict, yer: str, roller: set[str], durumsuz: bool) -> VarOlan:
+    vy = f"{yer}.var_olan"
+    if "olustur" in ham:
+        raise KuralHatasi(f"{yer}: 'olustur' ile 'var_olan' birlikte yazılamaz")
+    if not durumsuz:
+        raise KuralHatasi(f"{yer}: var olan kaynak durumsuz olmalı; 'durumlar' yazılmaz")
+    if "sahipler" in ham:
+        raise KuralHatasi(f"{yer}: var olan kaynakta her rol kendi kaydının sahibidir; 'sahipler' yazılmaz")
+    deger = ham["var_olan"]
+    if deger == VAR_OLAN_KIMLIK:
+        return VarOlan()
+    if not isinstance(deger, dict) or not deger:
+        raise KuralHatasi(f"{vy}: '{VAR_OLAN_KIMLIK}' ya da rol -> kayıt id'leri sözlüğü olmalı")
+    kimlikler: dict[str, tuple[Any, ...]] = {}
+    for rol, ids in deger.items():
+        r = _rol(rol, roller, vy)
+        if (
+            not isinstance(ids, list)
+            or not ids
+            or not all(isinstance(i, int | str) and not isinstance(i, bool) for i in ids)
+        ):
+            raise KuralHatasi(f"{vy}.{rol}: kayıt id'lerinin boş olmayan listesi olmalı")
+        kimlikler[r] = tuple(ids)
+    eksik = sorted(roller - set(kimlikler))
+    if eksik:
+        raise KuralHatasi(f"{vy}: her rol için kayıt id'si verilmeli; eksik: {', '.join(eksik)}")
+    return VarOlan(kimlikler=kimlikler)
 
 
 def _basari(ham: Any, yer: str) -> Basari:
@@ -413,6 +470,11 @@ def ayristir(veri: Any) -> KuralSeti:
     tanimlar = {
         ad: _kaynak_tanimi(ad, tanim, set(roller), kaynaklar) for ad, tanim in veri["kaynaklar"].items()
     }
+    for ad, t in tanimlar.items():
+        if t.olustur and t.olustur.once and tanimlar[t.olustur.once.kaynak].var_olan:
+            raise KuralHatasi(
+                f"kaynaklar.{ad}.olustur.once: var olan kaynak ('{t.olustur.once.kaynak}') üst kaynak olamaz"
+            )
 
     if not isinstance(veri["kurallar"], list) or not veri["kurallar"]:
         raise KuralHatasi("'kurallar' boş olmayan bir liste olmalı")

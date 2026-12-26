@@ -11,6 +11,10 @@ satıcısından, müşterinin sahipliği siparişi verenden gelir.
 Durumsuz kaynakta (#59, ``durumlar`` yok) yalnızca ``olustur`` çağrılır; geçiş ve durum doğrulaması yoktur.
 ``oku`` verilmişse kaydın okunabildiği doğrulanır ve sahiplik okuma yanıtından, verilmemişse oluşturma
 yanıtından çıkarılır.
+
+Var olan kaynakta (#59 2/3, ``var_olan``) hiçbir şey oluşturulmaz: denenen rolün ilk test kullanıcısı kaydın
+sahibidir; kaydın id'si onun giriş kimliği (``var_olan: kimlik``) ya da kural dosyasında o kullanıcıya verilen
+id'dir. ``kendisi`` hücresinde işlemi sahibi, ``baskasi`` hücresinde aynı rolün diğer kullanıcısı dener.
 """
 
 from __future__ import annotations
@@ -126,10 +130,41 @@ class Hazirlayici:
     def durum_oku(self, kaynak: str, parametreler: dict[str, Any]) -> Any:
         return self._durum_oku(kaynak, parametreler)[0]
 
-    def hazirla(self, kaynak: str, durum: str) -> Hazirlik:
+    def _var_olan(self, kaynak: str, rol: str | None) -> Hazirlik:
+        tanim = self.kurallar.tanimlar[kaynak]
+        if rol is None:
+            raise HazirlamaHatasi(f"{kaynak}: var olan kaynak için denenen rol gerekli")
+        kullanicilar = self.oturumlar.yapilandirma.rolun_kullanicilari(rol)
+        if not kullanicilar:
+            raise HazirlamaHatasi(f"'{rol}' rolünde test kullanıcısı yok")
+        sahibi = kullanicilar[0].ad
+        if tanim.var_olan.kimlikler is None:
+            kayit_id = self.oturumlar.kimlik(sahibi)
+            if kayit_id is None:
+                raise HazirlamaHatasi(
+                    f"{kaynak}: var olan kayıt sahibinin kimliğiyle bulunur; "
+                    f"{sahibi} için 'giris.kimlik' tanımlı değil"
+                )
+        else:
+            kayit_id = tanim.var_olan.kayit_id(rol, 0)
+        parametreler: dict[str, Any] = {"id": kayit_id}
+        adimlar: list[Adim] = []
+        if tanim.oku:
+            okuyan = self._ilk(tanim.oku.rol)
+            metot, yol = yol_doldur(tanim.oku.uc, parametreler)
+            y = self.oturumlar.istek(okuyan, metot, yol)
+            adimlar.append(Adim(1, f"{kaynak} oku", tanim.oku.uc, okuyan, kaynak, y.kod))
+            if not y.basarili:
+                raise HazirlamaHatasi(f"{kaynak} {kayit_id} okunamadı: {tanim.oku.uc} {y.kod}")
+        return Hazirlik(kaynak, DURUMSUZ, kayit_id, parametreler, {rol: sahibi}, adimlar)
+
+    def hazirla(self, kaynak: str, durum: str, rol: str | None = None) -> Hazirlik:
+        """``rol``: hücrede denenen rol; yalnızca var olan kaynakta kaydı seçmek için kullanılır."""
         tanim = self.kurallar.tanimlar.get(kaynak)
+        if tanim is not None and tanim.var_olan is not None:
+            return self._var_olan(kaynak, rol)
         if tanim is None or tanim.olustur is None:
-            raise HazirlamaHatasi(f"{kaynak}: kural dosyasında 'olustur' tanımlı değil")
+            raise HazirlamaHatasi(f"{kaynak}: kural dosyasında 'olustur' ya da 'var_olan' tanımlı değil")
         if tanim.oku is None and not tanim.durumsuz:
             raise HazirlamaHatasi(f"{kaynak}: kural dosyasında 'oku' tanımlı değil")
         adimlar: list[Adim] = []

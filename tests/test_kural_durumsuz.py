@@ -140,3 +140,32 @@ def test_mevcut_kural_dosyalari_degismedi(dosya, hucre):
     ks = yukle(KOK / "ornekler" / "kurallar" / dosya)
     assert not any(t.durumsuz for t in ks.tanimlar.values())
     assert len(tum_kombinasyonlar(ks)) == hucre
+
+
+def test_yalniz_baskasinin_kaydinda_izinli_rolde_durum_sinifi():
+    """Durumsuz kaynakta da DURUM çıkabilir: rol yalnızca başkasının kaydında izinliyse kendi kaydı ihlali."""
+    veri = temel()
+    veri["kurallar"][0]["izin"] = {"rol": "satici", "sahip": "baskasi"}
+    ks = ayristir(veri)
+    kural = ks.kurallar[0]
+    assert siniflandir(ks, kural, "satici", "kendisi") == "DURUM"
+    assert siniflandir(ks, kural, "musteri", "baskasi") == "BFLA"
+
+
+def test_md_ve_html_raporda_durumsuz_asama_adi():
+    from radde.cikti import html_rapor, markdown
+
+    hucre = {"kural": "urun.guncelle", "rol": "satici", "durum": DURUMSUZ, "beklenen": "yasak"}
+    rapor = {
+        "tarama": {
+            "hedef": "http://localhost:8000", "kural_dosyasi": "", "baslangic": "2026-12-26T00:00:00+00:00",
+            "sure_sn": 1, "istek_sayisi": 1, "karsilastirma_yontemi": "durum_kodu", "motor_surumu": "radde",
+        },
+        "harita": [
+            {**hucre, "sahip": "kendisi", "beklenen": "izinli", "gercek": "izinli", "sonuc": "uyumlu"},
+            {**hucre, "sahip": "baskasi", "gercek": "izinli", "sonuc": "ihlal"},
+        ],
+        "bulgular": [],
+    }  # fmt: skip
+    assert "| durumsuz | İzinli → İzinli ✅ | Yasak → İzinli 🔴 |" in markdown(rapor)
+    assert "<tr><td>durumsuz</td>" in html_rapor(rapor)

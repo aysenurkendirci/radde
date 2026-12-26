@@ -22,14 +22,25 @@ def _jq(yol: str) -> str:
     return "." + yol[2:] if yol.startswith("$.") else "."
 
 
-def komutlar(adimlar: list[Adim], parametre_kaynagi: dict[str, str] | None = None) -> str:
-    """``parametre_kaynagi``: yoldaki parametre adı -> o id'yi üreten kaynak (ör. siparis_id -> siparis)."""
+def komutlar(
+    adimlar: list[Adim],
+    parametre_kaynagi: dict[str, str] | None = None,
+    degiskenler: dict[str, object] | None = None,
+) -> str:
+    """``parametre_kaynagi``: yoldaki parametre adı -> o id'yi üreten kaynak (ör. siparis_id -> siparis).
+
+    ``degiskenler``: oluşturma adımı olmayan id'ler (var olan kayıt, #59 2/3), ör. ``{"KULLANICI_ID": 2}``.
+    """
     parametre_kaynagi = parametre_kaynagi or {}
     satirlar = [
         "set -e",
         "# Gerekenler: curl, jq. Önce HEDEF ve TOKEN_<KULLANICI> değişkenlerini tanımlayın.",
         "",
     ]
+    if degiskenler:
+        satirlar.append("# Hedefte zaten var olan kayıt(lar):")
+        satirlar += [f"{ad}={shlex.quote(str(deger))}" for ad, deger in degiskenler.items()]
+        satirlar.append("")
     for a in adimlar:
 
         def degisken(m: re.Match, kaynak: str = a.kaynak) -> str:

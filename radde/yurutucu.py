@@ -23,6 +23,8 @@ from radde.istemci import GuvenlikHatasi, Yanit
 from radde.kural import Kural, KuralSeti
 from radde.oturum import OturumHatasi, Oturumlar
 
+OKUMA = {"GET", "HEAD"}
+
 
 class TaramaKesildi(RuntimeError):
     """Tarama ortasında hedefe ulaşılamadı (T37).
@@ -131,11 +133,17 @@ def tara(
         try:
             if kural.uc is None:
                 raise HazirlamaHatasi(f"{k.kural}: kuralda 'uc' yok")
+            var_olan = kurallar.tanimlar[kural.kaynak].var_olan is not None
+            if var_olan and kural.uc.split(" ", 1)[0] not in OKUMA and not yapilandirma.hedef.sifirla:
+                # Var olan kayıt değişir (silme, rol değiştirme); sonraki hücreler bozuk veriyle başlamasın.
+                raise HazirlamaHatasi(
+                    f"{k.kural}: var olan kaydı değiştiriyor; geri almak için hedefte 'sifirla' gerekli"
+                )
             if yapilandirma.hedef.sifirla:
                 metot, yol = yapilandirma.hedef.sifirla.split(" ", 1)
                 if not istemci.istek(metot, yol).basarili:
                     raise HazirlamaHatasi(f"Hedef sıfırlanamadı: {yapilandirma.hedef.sifirla}")
-            h = hazirlayici.hazirla(kural.kaynak, k.durum)
+            h = hazirlayici.hazirla(kural.kaynak, k.durum, rol=k.rol)
             kim = deneyecek_kullanici(kurallar, oturumlar, h, k.rol, k.sahip)
             metot, yol = yol_doldur(kural.uc, h.parametreler)
             y = oturumlar.istek(kim, metot, yol, json_govde=kural.govde)
@@ -190,7 +198,9 @@ def tara(
                 "beklenen": beklenen, "gercek": gercek,
                 "kanit": kanit,
                 "en_kisa_yol": [a.rapor() for a in yol_adimlari],
-                "yeniden_uretme": komutlar(yol_adimlari),
+                "yeniden_uretme": komutlar(
+                    yol_adimlari, degiskenler={f"{kural.kaynak.upper()}_ID": h.id} if var_olan else None
+                ),
                 "yok_sayildi": False,
             }
         )  # fmt: skip
