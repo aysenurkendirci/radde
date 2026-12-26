@@ -1,0 +1,37 @@
+# Bağımlılık güncellemeleri (#77). Ayda bir, her ekosistem tek PR'da gruplu gelir;
+# Dependabot PR'ları da diğerleri gibi onay ve yeşil CI ile birleşir.
+version: 2
+
+updates:
+  - package-ecosystem: pip
+    directories: ["/", "/demo-api"]
+    schedule: { interval: monthly }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      python:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /panel
+    schedule: { interval: monthly }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      panel:
+        patterns: ["*"]
+        update-types: [minor, patch]   # büyük sürümler (React, Vite ...) ayrı PR
+
+  - package-ecosystem: docker
+    directories: ["/", "/demo-api"]
+    schedule: { interval: monthly }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      docker:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      actions:
+        patterns: ["*"]
