@@ -34,7 +34,8 @@ jobs:
       - name: Lint (ruff)
         run: ruff check .
       - name: Test (pytest)
-        run: pytest -q
+        # Kapsam yalnızca CI'da ölçülür (#79); %95'in altına düşerse iş başarısız olur.
+        run: pytest -q --cov=radde --cov-report=term --cov-fail-under=95
       - name: Örnek kurallar geçerli mi?
         run: |
           for f in ornekler/kurallar/*.yaml; do radde dogrula "$f"; done
