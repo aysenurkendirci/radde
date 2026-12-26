@@ -25,7 +25,7 @@ from typing import Any
 KOK = Path(__file__).resolve().parents[1]
 KURAL_DOSYASI = "ornekler/kurallar/demo-tam.yaml"
 SINIFLAR = ("BOLA", "BFLA", "DURUM")
-HEDEF_RECALL = 0.90  # docs/gereksinim-analizi/README.md: danışmanla kesinleşecek hedef
+HEDEF_RECALL = 0.90  # docs/gereksinim-analizi/README.md: taslak hedef, ekipçe kesinleşecek
 
 
 def _kalip(uc: str) -> str:
@@ -444,7 +444,7 @@ def markdown(s: dict[str, Any]) -> str:
         "kapsanan açıklarda %100 recall bu yüzden üst sınır olarak okunmalı; kuralların bağımsız yazıldığı "
         "gerçek uygulamalardaki ölçüm Deney 4'ün (crAPI, VAmPI) konusu.",
         "- Demo API dürüst yanıt kodları döndürüyor; yanıltıcı yanıtlarda yöntemlerin farkı Deney 2'nin konusu.",
-        "- Hedef sayılar gereksinim belgesinde danışmanla kesinleşecek (docs/gereksinim-analizi/README.md); "
+        "- Hedef sayılar taslak, ekipçe kesinleşecek (docs/gereksinim-analizi/README.md); "
         "belge repoya eklenince bu tablo güncellenir.",
     ]
     return "\n".join(satirlar) + "\n"

@@ -110,8 +110,8 @@ Ayşenur F2'de daha az iş alır. Bu sürede F3 ve F4'teki işlerine (bulgu yön
 
 - Gereksinim analizi belgesini `docs/gereksinim-analizi/` altına Markdown ve PDF olarak ekle.
 - 47 işlevsel gereksinimi bu listedeki işlerle eşleştir. Karşılığı olmayanları "Gelecek çalışma" olarak işaretle.
-- "Zorunlu" sayısını iki kişilik ekibe göre azalt. Hedef sayıları (tespit başarısı, tarama süresi, saklama) danışmanla kesinleştir.
-- Kapak bilgilerini ve kaynakçadaki eksik yazarları ([11], [12]) tamamla.
+- "Zorunlu" sayısını iki kişilik ekibe göre azalt. Hedef sayıları (tespit başarısı, tarama süresi, saklama) ekip olarak kesinleştir.
+- Kaynakçadaki eksik yazarları ([11], [12]) tamamla.
 
 **Kabul:** Belge repoda. Her "Zorunlu" gereksinimin yanında bir T kodu var. `docs/gereksinim-analizi/README.md` içindeki açık maddeler kapandı.
 

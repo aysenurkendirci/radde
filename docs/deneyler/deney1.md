@@ -98,4 +98,4 @@ Birlikte üreten ikili, bulgunun ucundaki açıklar ikişer ikişer açılarak �
 
 - **Kurallar açıkları bilen ekip tarafından yazıldı** ve demo API de aynı ekibin. %100 precision ve kapsanan açıklarda %100 recall bu yüzden üst sınır olarak okunmalı; kuralların bağımsız yazıldığı gerçek uygulamalardaki ölçüm Deney 4'ün (crAPI, VAmPI) konusu.
 - Demo API dürüst yanıt kodları döndürüyor; yanıltıcı yanıtlarda yöntemlerin farkı Deney 2'nin konusu.
-- Hedef sayılar gereksinim belgesinde danışmanla kesinleşecek (docs/gereksinim-analizi/README.md); belge repoya eklenince bu tablo güncellenir.
+- Hedef sayılar taslak, ekipçe kesinleşecek (docs/gereksinim-analizi/README.md); belge repoya eklenince bu tablo güncellenir.

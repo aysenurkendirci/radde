@@ -38,7 +38,7 @@ KURAL_DOSYASI = "ornekler/kurallar/demo-tam.yaml"
 HEDEF_DOSYASI = "ornekler/hedef-demo.yaml"
 SANAL_KAYNAKLAR = ("musteri", "satici", "admin")  # sırayla kopyalanan roller
 ROL_SAYILARI = (3, 4, 5, 6)
-# docs/gereksinim-analizi/README.md: "10 dakikalık tarama" hedefi (danışmanla kesinleşecek).
+# docs/gereksinim-analizi/README.md: "10 dakikalık tarama" hedefi (taslak, ekipçe kesinleşecek).
 CI_SINIRI_SN = 600
 
 # GitHub'da "radde kapısı" işinin ölçülen adım süreleri (ubuntu-latest, düzeltilmiş demo API,
