@@ -22,8 +22,8 @@ jobs:
     name: motor (lint + pytest)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: pip
@@ -47,7 +47,7 @@ jobs:
     name: motor (docker)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: İmajı derle
         run: docker build -t radde .
       - name: İmajı dene
@@ -73,7 +73,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: demo-api projesi var mı?
         id: check
         run: |
@@ -83,7 +83,7 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
             echo "demo-api/requirements.txt yok, atlanıyor."
           fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.check.outputs.exists == 'true'
         with:
           python-version: '3.11'
@@ -110,7 +110,7 @@ jobs:
     name: panel (build)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: panel projesi var mı?
         id: check
         run: |
@@ -120,7 +120,7 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
             echo "panel/package.json yok, atlanıyor."
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.check.outputs.exists == 'true'
         with:
           node-version: '22'
