@@ -18,7 +18,18 @@ updates:
     groups:
       panel:
         patterns: ["*"]
-        update-types: [minor, patch]   # büyük sürümler (React, Vite ...) ayrı PR
+        update-types: [minor, patch]
+      # Büyük sürümler aile aile gelir: birbirinin eşi olan paketler tek PR'da
+      # yükselmezse npm kurulumu ERESOLVE ile kırılır (#104, #106, #107).
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+        update-types: [major]
+      vite:
+        patterns: ["vite", "vitest", "@vitejs/*", "@vitest/*"]
+        update-types: [major]
+      eslint:
+        patterns: ["eslint", "@eslint/*", "eslint-plugin-*", "typescript-eslint", "globals"]
+        update-types: [major]
 
   - package-ecosystem: docker
     directories: ["/", "/demo-api"]
