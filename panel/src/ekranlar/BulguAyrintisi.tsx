@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Kart, RaporYok, Rozet, SinifRisk, Yerlesim } from "../bilesenler/ortak";
 import { useDurum } from "../durum";
 import type { Bulgu, Istek } from "../tipler";
-import { acikBulgular, KARAR_ADI } from "../veri";
+import { acikBulgular, asamaAdi, KARAR_ADI } from "../veri";
 import { bugun, yoksayHazirMi, yoksaySatiri } from "../yoksay";
 
 function KopyalaDugmesi({ metin, etiket }: { metin: string; etiket: string }) {
@@ -155,7 +155,7 @@ export function BulguAyrintisi({ parmakIzi, eski }: { parmakIzi: string; eski?: 
               ["Rol", b.rol],
               ["İsteği yapan", istek.kullanici],
               ["Kaydın sahibi", `${sahibi ?? "?"} (${b.sahip})`],
-              ["Aşama", b.durum],
+              ["Aşama", asamaAdi(b.durum)],
               ["Kural", KARAR_ADI[b.beklenen]],
               ["Gerçek", `${KARAR_ADI[b.gercek]}${dogrulama ? " · yeniden okumayla doğrulandı" : ""}`],
             ].map(([k, v]) => (

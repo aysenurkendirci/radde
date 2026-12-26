@@ -80,14 +80,24 @@ export function roller(r: Rapor): string[] {
   return [...new Set(r.harita.map((h) => h.rol))];
 }
 
+/** Durumsuz kaynağın tek, örtük durumu (docs/sozlesmeler.md, "Durumsuz kaynak"). */
+export const DURUMSUZ = "-";
+
+/** Aşamanın ekranda gösterilen adı: durumsuz kaynakta "-" yerine açıklama. */
+export const asamaAdi = (durum: string) => (durum === DURUMSUZ ? "durumsuz kaynak" : durum);
+
 /** Bir kural ve rol için harita: aşamalar (rapordaki sırayla) × sahiplik. */
 export function haritaTablosu(r: Rapor, kural: string, rol: string) {
   const hucreler = r.harita.filter((h) => h.kural === kural && h.rol === rol);
   const durumlar = [...new Set(hucreler.map((h) => h.durum))];
+  const durumsuz = durumlar.length === 1 && durumlar[0] === DURUMSUZ;
   const bul = (durum: string, sahip: string): Hucre | undefined =>
     hucreler.find((h) => h.durum === durum && h.sahip === sahip);
-  const ilkKirilma = durumlar.find((d) => ["kendisi", "baskasi"].some((s) => bul(d, s)?.sonuc === "ihlal"));
-  return { durumlar, bul, ilkKirilma };
+  // Durumsuz kaynakta tek aşama var; "ilk kırılma" anlamsız.
+  const ilkKirilma = durumsuz
+    ? undefined
+    : durumlar.find((d) => ["kendisi", "baskasi"].some((s) => bul(d, s)?.sonuc === "ihlal"));
+  return { durumlar, bul, ilkKirilma, durumsuz };
 }
 
 export const parmakIzi = (h: Pick<Hucre, "kural" | "rol" | "sahip" | "durum">) =>

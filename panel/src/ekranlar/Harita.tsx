@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { HucreIcerik, Kart, RaporYok, Rozet, Secici, Yerlesim } from "../bilesenler/ortak";
 import { useDurum } from "../durum";
-import { haritaTablosu, kuralListesi, ozet, parmakIzi, roller } from "../veri";
+import { asamaAdi, haritaTablosu, kuralListesi, ozet, parmakIzi, roller } from "../veri";
 
 export function Harita() {
   const { rapor } = useDurum();
@@ -82,7 +82,7 @@ export function Harita() {
               {t.durumlar.map((d) => (
                 <tr key={d} className={d === t.ilkKirilma ? "bg-hata-kap" : ""}>
                   <th scope="row" className="px-4 py-3 align-top text-left font-normal">
-                    <span className="block font-mono text-[13px] font-semibold">{d}</span>
+                    <span className="block font-mono text-[13px] font-semibold">{asamaAdi(d)}</span>
                     {d === t.ilkKirilma && <span className="inline-flex mt-1"><Rozet tur="hata">İlk kırılma</Rozet></span>}
                   </th>
                   {(["kendisi", "baskasi"] as const).map((s) => {
@@ -94,7 +94,7 @@ export function Harita() {
                         {h.sonuc === "ihlal" ? (
                           <a
                             href={`#/bulgu?pi=${encodeURIComponent(pi)}`}
-                            aria-label={`${d}, ${s === "kendisi" ? "kendi kaydı" : "başkasının kaydı"}: ${sinifi(pi)} bulgusu, ayrıntıyı aç`}
+                            aria-label={`${asamaAdi(d)}, ${s === "kendisi" ? "kendi kaydı" : "başkasının kaydı"}: ${sinifi(pi)} bulgusu, ayrıntıyı aç`}
                             className="block rounded hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-vurgu"
                           >
                             <HucreIcerik h={h} sinif={sinifi(pi)} />

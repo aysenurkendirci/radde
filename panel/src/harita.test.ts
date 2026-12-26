@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import ornekJson from "../../ornekler/rapor-ornek.json";
-import { haritaTablosu, kuralListesi, raporuDogrula } from "./veri";
+import type { Hucre } from "./tipler";
+import { asamaAdi, haritaTablosu, kuralListesi, raporuDogrula } from "./veri";
 
 const ornek = raporuDogrula(ornekJson);
 
@@ -28,5 +29,26 @@ describe("Radde Haritası", () => {
 
   it("ihlalsiz tabloda ilk kırılma yok", () => {
     expect(haritaTablosu(ornek, "iade.onayla", "admin").ilkKirilma).toBeUndefined();
+  });
+
+  it("durumsuz kaynakta tek aşama, ilk kırılma yok", () => {
+    // #59: durumsuz kaynağın tek durumu "-"; ihlal olsa da "ilk kırılma" gösterilmez.
+    const hucre = { kural: "urun.guncelle", rol: "satici", durum: "-" };
+    const harita: Hucre[] = [
+      { ...hucre, sahip: "kendisi", beklenen: "izinli", gercek: "izinli", sonuc: "uyumlu" },
+      { ...hucre, sahip: "baskasi", beklenen: "yasak", gercek: "izinli", sonuc: "ihlal" },
+    ];
+    const r = { ...ornek, harita };
+    const t = haritaTablosu(r, "urun.guncelle", "satici");
+    expect(t.durumlar).toEqual(["-"]);
+    expect(t.durumsuz).toBe(true);
+    expect(t.bul("-", "baskasi")?.sonuc).toBe("ihlal");
+    expect(t.ilkKirilma).toBeUndefined();
+    expect(haritaTablosu(ornek, "siparis.iptal", "musteri").durumsuz).toBe(false);
+  });
+
+  it("aşama adı: durumsuz kaynakta açıklama", () => {
+    expect(asamaAdi("-")).toBe("durumsuz kaynak");
+    expect(asamaAdi("kargolandi")).toBe("kargolandi");
   });
 });
