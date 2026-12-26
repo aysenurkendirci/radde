@@ -4,7 +4,7 @@ import { Kart, RaporYok, Rozet, Secici, Yerlesim, tarih } from "../bilesenler/or
 import { useDurum } from "../durum";
 import { fark, type HucreFarki } from "../fark";
 import type { Bulgu, YukluRapor } from "../tipler";
-import { KARAR_ADI, parmakIzi, RISK_ADI } from "../veri";
+import { asamaAdi, KARAR_ADI, parmakIzi, RISK_ADI, sahipBasligi, sahiplikler } from "../veri";
 
 function RaporKarti({ baslik, y, hangisi }: { baslik: string; y: YukluRapor | null; hangisi: "yeni" | "eski" }) {
   const { dosyaYukle } = useDurum();
@@ -110,6 +110,7 @@ export function SurumFarki() {
             const satirlar = f.hucreler.filter((h) => h.yeni.kural === k && h.yeni.rol === rl);
             const durumlar = [...new Set(satirlar.map((h) => h.yeni.durum))];
             const bul = (d: string, s: string) => satirlar.find((h) => h.yeni.durum === d && h.yeni.sahip === s);
+            const sutunlar = sahiplikler(satirlar.map((h) => h.yeni.sahip));
             return (
               <>
                 <Kart className="flex flex-wrap items-end gap-4">
@@ -135,15 +136,16 @@ export function SurumFarki() {
                       <thead className="bg-yuzey-alt border-b border-cizgi text-xs font-semibold text-soluk uppercase">
                         <tr>
                           <th className="px-4 py-3 w-[180px]">Aşama</th>
-                          <th className="px-4 py-3 border-l border-cizgi">Kendi kaydı</th>
-                          <th className="px-4 py-3 border-l border-cizgi">Başkasının kaydı</th>
+                          {sutunlar.map((s) => (
+                            <th key={s} className="px-4 py-3 border-l border-cizgi">{sahipBasligi(s)}</th>
+                          ))}
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-cizgi">
                         {durumlar.map((d) => (
                           <tr key={d}>
-                            <th scope="row" className="px-4 py-3 font-mono text-xs font-normal">{d}</th>
-                            {(["kendisi", "baskasi"] as const).map((s) => {
+                            <th scope="row" className="px-4 py-3 font-mono text-xs font-normal">{asamaAdi(d, sutunlar[0])}</th>
+                            {sutunlar.map((s) => {
                               const h = bul(d, s);
                               const zemin = h?.tur === "yeni_ihlal" ? "bg-hata-kap" : h?.tur === "kapandi" ? "bg-iyi-kap" : "";
                               return (

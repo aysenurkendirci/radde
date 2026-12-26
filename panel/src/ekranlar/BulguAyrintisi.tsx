@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Kart, RaporYok, Rozet, SinifRisk, Yerlesim } from "../bilesenler/ortak";
 import { useDurum } from "../durum";
 import type { Bulgu, Istek } from "../tipler";
-import { acikBulgular, asamaAdi, KARAR_ADI } from "../veri";
+import { acikBulgular, asamaAdi, KARAR_ADI, SAHIPSIZ, sahipAdi } from "../veri";
 import { bugun, yoksayHazirMi, yoksaySatiri } from "../yoksay";
 
 function KopyalaDugmesi({ metin, etiket }: { metin: string; etiket: string }) {
@@ -31,8 +31,6 @@ function istekMetni(i: Istek): string {
   if (i.govde !== undefined) satirlar.push("", JSON.stringify(i.govde, null, 2));
   return satirlar.join("\n");
 }
-
-const sahipAdi = (s: string) => (s === "kendisi" ? "kendi kaydı" : "başkasının kaydı");
 
 function YanlisAlarm({ bulgu, kapat }: { bulgu: Bulgu; kapat: () => void }) {
   const [gerekce, setGerekce] = useState("");
@@ -154,8 +152,8 @@ export function BulguAyrintisi({ parmakIzi, eski }: { parmakIzi: string; eski?: 
             {[
               ["Rol", b.rol],
               ["İsteği yapan", istek.kullanici],
-              ["Kaydın sahibi", `${sahibi ?? "?"} (${b.sahip})`],
-              ["Aşama", asamaAdi(b.durum)],
+              ["Kaydın sahibi", b.sahip === SAHIPSIZ ? "— (kaynaksız işlem, kayıt yok)" : `${sahibi ?? "?"} (${b.sahip})`],
+              ["Aşama", asamaAdi(b.durum, b.sahip)],
               ["Kural", KARAR_ADI[b.beklenen]],
               ["Gerçek", `${KARAR_ADI[b.gercek]}${dogrulama ? " · yeniden okumayla doğrulandı" : ""}`],
             ].map(([k, v]) => (

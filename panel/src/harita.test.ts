@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import ornekJson from "../../ornekler/rapor-ornek.json";
 import type { Hucre } from "./tipler";
-import { asamaAdi, haritaTablosu, kuralListesi, raporuDogrula } from "./veri";
+import { asamaAdi, haritaTablosu, kuralListesi, raporuDogrula, sahipAdi, sahipBasligi, sahiplikler } from "./veri";
 
 const ornek = raporuDogrula(ornekJson);
 
@@ -50,5 +50,30 @@ describe("Radde Haritası", () => {
   it("aşama adı: durumsuz kaynakta açıklama", () => {
     expect(asamaAdi("-")).toBe("durumsuz kaynak");
     expect(asamaAdi("kargolandi")).toBe("kargolandi");
+  });
+
+  it("kaynaksız işlemde tek sütun, tek hücre", () => {
+    // #59 3/3: koleksiyon işleminde sahip ve durum "-".
+    const harita: Hucre[] = ["musteri", "admin"].map((rol) => ({
+      kural: "kullanici.listele", rol, sahip: "-", durum: "-", beklenen: rol === "admin" ? "izinli" : "yasak",
+      gercek: "izinli", sonuc: rol === "admin" ? "uyumlu" : "ihlal",
+    }));
+    const t = haritaTablosu({ ...ornek, harita }, "kullanici.listele", "musteri");
+    expect(t.sahiplikler).toEqual(["-"]);
+    expect(t.kaynaksiz).toBe(true);
+    expect(t.bul("-", "-")?.sonuc).toBe("ihlal");
+    expect(t.ilkKirilma).toBeUndefined();
+    expect(haritaTablosu(ornek, "siparis.iptal", "musteri").sahiplikler).toEqual(["kendisi", "baskasi"]);
+  });
+
+  it("sahiplik ve aşama adları", () => {
+    expect(sahiplikler(["-", "-"])).toEqual(["-"]);
+    expect(sahiplikler(["kendisi"])).toEqual(["kendisi", "baskasi"]);
+    expect(sahiplikler([])).toEqual(["kendisi", "baskasi"]);
+    expect(asamaAdi("-", "-")).toBe("kaynaksız işlem");
+    expect(asamaAdi("-", "baskasi")).toBe("durumsuz kaynak");
+    expect(sahipAdi("baskasi")).toBe("başkasının kaydı");
+    expect(sahipBasligi("-")).toBe("Koleksiyon");
+    expect(sahipBasligi("kendisi")).toBe("Kendi kaydı");
   });
 });

@@ -4,7 +4,8 @@ export type Karar = "izinli" | "yasak";
 export type Sonuc = "uyumlu" | "ihlal" | "kisitli" | "belirsiz" | "denenemedi";
 export type Sinif = "BOLA" | "BFLA" | "DURUM";
 export type Risk = "yuksek" | "orta" | "dusuk";
-export type Sahip = "kendisi" | "baskasi";
+// "-": kaynaksız işlem (koleksiyon), kayıt ve sahiplik yok (docs/sozlesmeler.md, "Kaynaksız işlem").
+export type Sahip = "kendisi" | "baskasi" | "-";
 
 export interface Istek {
   metot: string;

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { HucreIcerik, Kart, RaporYok, Rozet, Secici, Yerlesim } from "../bilesenler/ortak";
 import { useDurum } from "../durum";
-import { asamaAdi, haritaTablosu, kuralListesi, ozet, parmakIzi, roller } from "../veri";
+import { asamaAdi, haritaTablosu, kuralListesi, ozet, parmakIzi, roller, sahipAdi, sahipBasligi } from "../veri";
 
 export function Harita() {
   const { rapor } = useDurum();
@@ -74,18 +74,19 @@ export function Harita() {
             <thead className="bg-yuzey-alt border-b border-cizgi text-xs font-semibold text-soluk uppercase">
               <tr>
                 <th className="px-4 py-3 w-[200px]">Aşama</th>
-                <th className="px-4 py-3 border-l border-cizgi">Kendi kaydı <span className="font-mono normal-case">(kendisi)</span></th>
-                <th className="px-4 py-3 border-l border-cizgi">Başkasının kaydı <span className="font-mono normal-case">(baskasi)</span></th>
+                {t.sahiplikler.map((s) => (
+                  <th key={s} className="px-4 py-3 border-l border-cizgi">{sahipBasligi(s)} <span className="font-mono normal-case">({s})</span></th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-cizgi">
               {t.durumlar.map((d) => (
                 <tr key={d} className={d === t.ilkKirilma ? "bg-hata-kap" : ""}>
                   <th scope="row" className="px-4 py-3 align-top text-left font-normal">
-                    <span className="block font-mono text-[13px] font-semibold">{asamaAdi(d)}</span>
+                    <span className="block font-mono text-[13px] font-semibold">{asamaAdi(d, t.sahiplikler[0])}</span>
                     {d === t.ilkKirilma && <span className="inline-flex mt-1"><Rozet tur="hata">İlk kırılma</Rozet></span>}
                   </th>
-                  {(["kendisi", "baskasi"] as const).map((s) => {
+                  {t.sahiplikler.map((s) => {
                     const h = t.bul(d, s);
                     if (!h) return <td key={s} className="px-4 py-3 border-l border-cizgi text-soluk">-</td>;
                     const pi = parmakIzi(h);
@@ -94,7 +95,7 @@ export function Harita() {
                         {h.sonuc === "ihlal" ? (
                           <a
                             href={`#/bulgu?pi=${encodeURIComponent(pi)}`}
-                            aria-label={`${asamaAdi(d)}, ${s === "kendisi" ? "kendi kaydı" : "başkasının kaydı"}: ${sinifi(pi)} bulgusu, ayrıntıyı aç`}
+                            aria-label={`${asamaAdi(d, s)}, ${sahipAdi(s)}: ${sinifi(pi)} bulgusu, ayrıntıyı aç`}
                             className="block rounded hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-vurgu"
                           >
                             <HucreIcerik h={h} sinif={sinifi(pi)} />
