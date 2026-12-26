@@ -59,10 +59,10 @@ kurallar:
 
 | Alan | Anlamı |
 |---|---|
-| `kaynaklar.<k>.durumlar` | Sıralı durum listesi. **İlki**, `olustur` sonrası durumdur. |
+| `kaynaklar.<k>.durumlar` | Sıralı durum listesi. **İlki**, `olustur` sonrası durumdur. Yazılmazsa kaynak **durumsuzdur**; bkz. aşağıdaki **Durumsuz kaynak**. |
 | `kaynaklar.<k>.sahipler` | Rol başına, kaynağın sahibinin kullanıcı id'sini veren JSON yolu. Listede olmayan rolün sahipliği yoktur (ör. admin); bkz. aşağıdaki **Sahipliği olmayan roller**. |
 | `olustur` | Kaynağı oluşturan istek. `id`: yanıttan kaynak id'sinin yolu. `once`: önce hazırlanacak üst kaynak; id'si `parametre` adıyla yola konur. |
-| `oku` | Kaynağın güncel durumunu okuyan istek. `durum_alani`: yanıtta durumun yolu. |
+| `oku` | Kaynağın güncel durumunu okuyan istek. `durum_alani`: yanıtta durumun yolu (durumsuz kaynakta yazılmaz). |
 | `gecisler.<hedef>` | `onceki` durumdan `hedef`e geçiren istek ve onu yapan rol. `sahip: kendisi` ise isteği kaynağın sahibi yapar. |
 | `kurallar[].uc` | Test edilen işlemin isteği, `"METOT /yol"` biçiminde. `{id}` kaynak id'siyle doldurulur. |
 | `kurallar[].basari` | İşlemin gerçekleştiğini gösteren: `durum` (yeniden okuma) ya da `kod` (yanıt kodları listesi). |
@@ -72,6 +72,31 @@ kurallar:
 
 `sahipler`'de yer almayan bir rol (ör. admin) için "kendi kaydı" yoktur. Haritada bu rol için de `kendisi` ve `baskasi` hücreleri bulunur, ama motor ikisini de **başka bir kullanıcının** kaydıyla dener; iki hücrenin beklenen değeri de aynı olmalıdır. Bu yüzden böyle bir rolün koşulunda `sahip` yazılmaz (`herhangi`). Kural dosyasında `sahipler` tanımlıysa, listede olmayan bir rol için `sahip: kendisi` ya da `sahip: baskasi` yazmak doğrulama hatasıdır.
 
+### Durumsuz kaynak
+
+Durumu olmayan bir kaynak (ör. ürün: oluşturulur, güncellenir, ama bir yaşam döngüsü yoktur) `durumlar` yazılmadan tanımlanır. Kaynağın tek, örtük bir durumu olur ve bu durum her yerde `-` ile gösterilir.
+
+```yaml
+kaynaklar:
+  urun:
+    sahipler: { satici: "$.satici_id" }
+    olustur: { uc: "POST /urunler", rol: satici, id: "$.id", govde: { ad: "Test ürünü", fiyat: 100 } }
+    oku:     { uc: "GET /urunler/{id}", rol: musteri }     # isteğe bağlı; durum_alani yok
+kurallar:
+  - kaynak: urun
+    islem: guncelle
+    uc: "PATCH /urunler/{id}"
+    govde: { fiyat: 150 }
+    basari: { kod: 200 }
+    izin: { rol: satici, sahip: kendisi }
+```
+
+- Haritada her rol ve sahiplik için **tek hücre** vardır (durum `-`). Parmak izinin biçimi değişmez, durumun yerinde `-` durur: `urun.guncelle/satici/baskasi/-`. Yok sayma kayıtları ve `--yalniz-yeni` aynı biçimle çalışır.
+- Hazırlayıcı yalnızca `olustur`'u çağırır; geçiş ve durum doğrulaması yoktur. `oku` verilmişse kaydın okunabildiği doğrulanır ve sahiplik okuma yanıtından çıkarılır; verilmemişse sahiplik oluşturma yanıtından çıkarılır.
+- `gecisler`, `oku.durum_alani`, koşulda `durum` ve `basari.durum` yazılamaz (doğrulama hatası). Başarı yalnızca `basari.kod` ile tanımlanır; bu yüzden `kod+govde+okuma` yöntemi bu kurallarda `kod+govde` gibi karar verir.
+- Durumsuz bir kaynak başka bir kaynağın `olustur.once`'u olabilir; o zaman `once.durum` yazılmaz.
+- Bir kaynağın her durumunda aynı karar verildiği için durumsuz kaynakta `DURUM` sınıfı bulgu çıkmaz; yalnızca `BOLA` ve `BFLA`.
+
 ### Yeniden okuma
 
 Doğrulama isteği kaynağın `oku` tanımındaki rolle yapılır (demo API'de `admin1`); böylece işlemi yapan kullanıcının okuma yetkisinden bağımsızdır. Panel ve örnek rapor da bu kullanıcıyı gösterir.
@@ -80,6 +105,7 @@ Doğrulama isteği kaynağın `oku` tanımındaki rolle yapılır (demo API'de `
 
 - `uc` değerleri `"METOT /yol"` biçiminde olmalı; OpenAPI şeması verilirse şemada bulunmalı.
 - `gecisler` tanımlıysa her durum, başlangıç durumundan geçişlerle **ulaşılabilir** olmalı.
+- `-` durum adı olarak kullanılamaz; durumsuz kaynağa ayrılmıştır.
 - `gecisler.<hedef>.onceki` ve `basari.durum` kaynakta tanımlı durumlar olmalı. İstisna: `basari.durum` kaynağın durum listesinde olmayan bir bitiş durumu olabilir (ör. `iptal_edildi`); bu durumda harita o aşamayı denemez.
 
 ## 2. Rapor biçimi (`rapor.json`)
@@ -103,14 +129,14 @@ Doğrulama isteği kaynağın `oku` tanımındaki rolle yapılır (demo API'de `
 |---|---|
 | `harita[].beklenen`, `gercek` | `izinli`, `yasak`; `gercek` denenemediyse `null` |
 | `harita[].sonuc` | `uyumlu`; `ihlal` (kural yasak, API izin verdi: bulgu); `kisitli` (kural izinli, API reddetti: güvenlik bulgusu değil, kural ya da API hatası); `belirsiz` (yanıt karşılaştırması karar veremedi, ör. gövde yapısı izinli yanıttan farklı; nedeni `aciklama`'da); `denenemedi` (kaynak o aşamaya getirilemedi; nedeni `aciklama`'da) |
-| `bulgular[].parmak_izi` | `<kaynak>.<islem>/<rol>/<sahip>/<durum>` (K-04) |
+| `bulgular[].parmak_izi` | `<kaynak>.<islem>/<rol>/<sahip>/<durum>` (K-04); durumsuz kaynakta durum `-` |
 | `bulgular[].sinif` | `BOLA`, `BFLA`, `DURUM`; öncelik BFLA → BOLA → DURUM (K-04) |
 | `bulgular[].risk` | `yuksek`, `orta`, `dusuk` |
 | `tarama.karsilastirma_yontemi` | `durum_kodu`, `govde_farki`, `yeniden_okuma` |
 
 ### Kurallar
 
-- Haritada her kural × rol × sahiplik (`kendisi`, `baskasi`) × durum için bir hücre vardır.
+- Haritada her kural × rol × sahiplik (`kendisi`, `baskasi`) × durum için bir hücre vardır (durumsuz kaynakta tek durum: `-`).
 - `sonuc: ihlal` olan her hücre için tam olarak bir bulgu vardır; eşleşme parmak iziyle yapılır.
 - **Token ve parola raporda hiç yer almaz.** `Authorization` başlığı yalnızca `Bearer $TOKEN_<KULLANICI>` biçiminde olabilir; şema başka bir değeri reddeder. `yeniden_uretme` komutları da aynı değişkenleri ve hedef için `$HEDEF`'i kullanır.
 - Yok sayılan bulgu raporda kalır: `yok_sayildi: true` ve `yok_sayma` alanı `.radde-yoksay.yaml` kaydını taşır.

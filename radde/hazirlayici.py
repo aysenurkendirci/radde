@@ -7,6 +7,10 @@ Sahiplik, kaynak oluşturulduktan sonra okunarak belirlenir: kural dosyasındaki
 (rol -> JSON yolu) kaynağın o roldeki sahibinin id'sini verir; id, test kullanıcısının giriş
 yanıtındaki ``kimlik`` ile eşleştirilir. Böylece satıcının sahipliği siparişteki ürünün
 satıcısından, müşterinin sahipliği siparişi verenden gelir.
+
+Durumsuz kaynakta (#59, ``durumlar`` yok) yalnızca ``olustur`` çağrılır; geçiş ve durum doğrulaması yoktur.
+``oku`` verilmişse kaydın okunabildiği doğrulanır ve sahiplik okuma yanıtından, verilmemişse oluşturma
+yanıtından çıkarılır.
 """
 
 from __future__ import annotations
@@ -17,7 +21,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from radde import jsonyol
-from radde.kural import Gecis, KuralSeti
+from radde.kural import DURUMSUZ, Gecis, KuralSeti
 from radde.oturum import Oturumlar
 
 _PARAMETRE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
@@ -101,14 +105,21 @@ class Hazirlayici:
             d = onceki[d].onceki
         return list(reversed(yol))
 
-    def _durum_oku(self, kaynak: str, parametreler: dict[str, Any]) -> tuple[Any, Any]:
+    def _kayit_oku(self, kaynak: str, parametreler: dict[str, Any]) -> Any:
         oku = self.kurallar.tanimlar[kaynak].oku
         metot, yol = yol_doldur(oku.uc, parametreler)
         y = self.oturumlar.istek(self._ilk(oku.rol), metot, yol)
         if not y.basarili:
             raise HazirlamaHatasi(f"{kaynak} okunamadı: {oku.uc} {y.kod}")
+        return y.govde
+
+    def _durum_oku(self, kaynak: str, parametreler: dict[str, Any]) -> tuple[Any, Any]:
+        oku = self.kurallar.tanimlar[kaynak].oku
+        if oku.durum_alani is None:
+            raise HazirlamaHatasi(f"{kaynak}: kaynak durumsuz, durumu okunamaz")
+        govde = self._kayit_oku(kaynak, parametreler)
         try:
-            return jsonyol.oku(y.govde, oku.durum_alani), y.govde
+            return jsonyol.oku(govde, oku.durum_alani), govde
         except jsonyol.JsonYoluHatasi as e:
             raise HazirlamaHatasi(f"{kaynak} okuma yanıtında durum yok: {e}") from None
 
@@ -117,8 +128,10 @@ class Hazirlayici:
 
     def hazirla(self, kaynak: str, durum: str) -> Hazirlik:
         tanim = self.kurallar.tanimlar.get(kaynak)
-        if tanim is None or tanim.olustur is None or tanim.oku is None:
-            raise HazirlamaHatasi(f"{kaynak}: kural dosyasında 'olustur' ve 'oku' tanımlı değil")
+        if tanim is None or tanim.olustur is None:
+            raise HazirlamaHatasi(f"{kaynak}: kural dosyasında 'olustur' tanımlı değil")
+        if tanim.oku is None and not tanim.durumsuz:
+            raise HazirlamaHatasi(f"{kaynak}: kural dosyasında 'oku' tanımlı değil")
         adimlar: list[Adim] = []
         parametreler: dict[str, Any] = {}
 
@@ -145,7 +158,11 @@ class Hazirlayici:
             raise HazirlamaHatasi(f"{kaynak} oluşturma yanıtında id yok: {e}") from None
         parametreler["id"] = kaynak_id
 
-        mevcut, govde = self._durum_oku(kaynak, parametreler)
+        if tanim.durumsuz:
+            mevcut = DURUMSUZ
+            govde = self._kayit_oku(kaynak, parametreler) if tanim.oku else y.govde
+        else:
+            mevcut, govde = self._durum_oku(kaynak, parametreler)
         sahipler: dict[str, str] = {}
         for rol, yol_ifadesi in tanim.sahipler.items():
             try:

@@ -34,7 +34,8 @@ KISISEL_ALANLAR = {"ad", "soyad", "adres", "telefon", "eposta", "email", "tc", "
 OKUMA_METOTLARI = {"GET", "HEAD"}
 
 _AD = r"[a-z][a-z0-9_]*"
-_PARMAK_IZI = re.compile(rf"^({_AD})\.({_AD})/({_AD})/(kendisi|baskasi)/({_AD})$")
+# Durum yerinde "-": durumsuz kaynağın tek durumu (radde/kural.py, DURUMSUZ).
+_PARMAK_IZI = re.compile(rf"^({_AD})\.({_AD})/({_AD})/(kendisi|baskasi)/({_AD}|-)$")
 
 
 class BulguHatasi(ValueError):
