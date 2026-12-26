@@ -19,6 +19,7 @@
   <a href="#hızlı-başlangıç">Hızlı başlangıç</a> ·
   <a href="#repo-yapısı">Repo yapısı</a> ·
   <a href="#yol-haritası">Yol haritası</a> ·
+  <a href="#sonuçlar">Sonuçlar</a> ·
   <a href="#ekip-çalışması">Ekip çalışması</a>
 </p>
 
@@ -145,25 +146,31 @@ radde/
 
 ## Yol haritası
 
-| Kilometre taşı | Kapsam |
-|---|---|
-| **M1 – Temel** | Repo, CI, kural biçimi ve doğrulayıcı, beklenen harita |
-| **M2 – Demo API** | Müşteri/satıcı/admin rolleri, sipariş akışı, bilerek eklenmiş 20 açık (8 BOLA, 6 BFLA, 6 durum) ve düzeltilmiş sürüm |
-| **M3 – Motor** | OpenAPI ayrıştırıcı, test kullanıcı profilleri, istek şablonları, durum hazırlama, BOLA/BFLA/durum testleri |
-| **M4 – Analiz** | Durum kodu + yanıt gövdesi farkı, yeniden okuma ile doğrulama, false-positive yönetimi |
-| **M5 – Harita ve panel** | Radde Haritası, en kısa ihlal yolu, kanıtlı rapor (JSON/HTML), web paneli |
-| **M6 – CI kapısı** | Docker imajı, GitHub Actions güvenlik kapısı, sürüm farkı |
-| **M7 – Değerlendirme** | Recall, precision, süre; crAPI/VAmPI üzerinde ayarsız deneme; Hadrian ile karşılaştırma |
+| Kilometre taşı | Kapsam | Durum |
+|---|---|---|
+| **M1 – Temel** | Repo, CI, kural biçimi ve doğrulayıcı, beklenen harita | ✅ Bitti |
+| **M2 – Demo API** | Müşteri/satıcı/admin rolleri, sipariş akışı, bilerek eklenmiş 20 açık (8 BOLA, 6 BFLA, 6 durum) ve düzeltilmiş sürüm | ✅ Bitti |
+| **M3 – Motor** | OpenAPI ayrıştırıcı, test kullanıcı profilleri, istek şablonları, durum hazırlama, BOLA/BFLA/durum testleri | ✅ Bitti |
+| **M4 – Analiz** | Durum kodu + yanıt gövdesi farkı, yeniden okuma ile doğrulama, false-positive yönetimi | ✅ Bitti |
+| **M5 – Harita ve panel** | Radde Haritası, en kısa ihlal yolu, kanıtlı rapor (JSON/HTML), web paneli | ✅ Bitti |
+| **M6 – CI kapısı** | Docker imajı, GitHub Actions güvenlik kapısı, sürüm farkı | ✅ Bitti |
+| **M7 – Değerlendirme** | Recall, precision, süre; crAPI/VAmPI üzerinde ayarsız deneme; Hadrian ile karşılaştırma | Sürüyor: crAPI deneyleri kaldı |
 
-## Değerlendirme planı
+## Sonuçlar
 
-- **Recall:** Demo API'deki 20 bilinen açığın kaçı bulundu?
-- **Precision / false-positive:** Bulguların kaçı gerçek? Düzeltilmiş sürümde kaç yanlış alarm çıktı?
-- **Süre:** Rol ve uç sayısına göre tarama süresi; CI içinde kabul edilebilir mi?
-- **Genellenebilirlik:** Hiç ayar yapmadan OWASP crAPI ve VAmPI üzerinde sonuçlar.
-- **Karşılaştırma:** Aynı hedeflerde Hadrian'ın sonuçları.
+Her deney tek komutla yeniden üretilir (`python deneyler/deneyN.py`). Yöntem, ham sayılar ve geçerlilik sınırları [docs/deneyler/](docs/deneyler/) altında. crAPI sonuçları henüz yok.
 
-Sonuçlar `docs/` altına deney bazında yazılır ve bu bölüm gerçek sayılarla güncellenir.
+| Soru | Sonuç | Ayrıntı |
+|---|---|---|
+| **Recall:** Demo API'deki 20 bilinen açığın kaçı bulundu? | **14/20 (%70).** 12'si kural dosyasıyla, 2'si kuraldan bağımsız BFLA keşfiyle bulundu. Kural biçiminin yazabildiği 12 açığın hepsi bulundu; 6 durum ihlali de bunların içinde. Kalan 8 açığın kuralı bugünkü biçimle yazılamıyor ([#59](https://github.com/aysenurkendirci/radde/issues/59)). | [Deney 1](docs/deneyler/deney1.md) |
+| **Precision:** Bulguların kaçı gerçek? | **%100.** 41 doğru bulgu, 0 yanlış alarm. Düzeltilmiş sürümdeki 218 yasak hücrede de 0 yanlış alarm. | [Deney 1](docs/deneyler/deney1.md) |
+| **Yanıt karşılaştırması:** Yöntem yanlış alarmı ve kaçırmayı nasıl etkiler? | Yanıt dürüstse üç yöntem aynı sonucu veriyor. Reddi `200 {"hata": ...}` ile dönen bir API'de yalnız durum koduna bakan `kod` yönteminin precision'ı %9,4'e düşüyor, gövdeye bakınca %100'e çıkıyor. İşlemi yapıp `403` dönen bir API'de yazma ihlallerini yalnız yeniden okuma yakalıyor: 3/12 açık yerine 9/12. Varsayılan `kod+govde+okuma` hiçbir profilde diğerlerinden kötü değil; bedeli %8,4 fazla istek. | [Deney 2](docs/deneyler/deney2.md) |
+| **Süre:** Tarama CI'da kabul edilebilir mi? | İstek sayısı kombinasyonla doğrusal büyüyor, kombinasyon başına 8,6 istek. Tam kural dosyası (294 kombinasyon, 2.529 istek) saniyede 10 istek sınırıyla CI'da yaklaşık 5 dk 11 sn sürüyor; sınır 100 olunca kapı işi 1 dk 17 sn. 10 dakikalık bir işe en çok 5.318 istek sığıyor. | [Deney 3](docs/deneyler/deney3.md) |
+| **Genellenebilirlik:** Ayar yapmadan başka bir API'de? | VAmPI'de 4 belgelenmiş yetki açığından 3'ünün kuralı yazılabildi, 2'si bulundu: kuralı yazılabilenlerde %67, hepsinde %50. Düzeltilmiş modda 12 yasak hücreden 4'ü yanlış alarm verdi. crAPI deneyi sürüyor. | [Deney 4](docs/deneyler/deney4.md) |
+| **Karşılaştırma:** Hadrian aynı hedefte ne buluyor? | Demo API'de Hadrian 11/20 açık buldu (%55), precision %34, düzeltilmiş sürümde 50 bulgu. Radde'de bu sayılar 14/20, %100 ve 0. Hadrian BOLA'da önde (6/8'e karşı 5/8), durum ihlallerinde geride (3/6'ya karşı 6/6). | [Deney 5](docs/deneyler/deney5.md) |
+
+> [!NOTE]
+> Demo API'yi de kuralları da açıkları bilen aynı ekip yazdı. Demo API'deki recall ve precision bu yüzden bir üst sınır olarak okunmalı. Ekibin yazmadığı VAmPI'de sayılar düşüyor.
 
 ## Belgeler
 
@@ -172,6 +179,9 @@ Sonuçlar `docs/` altına deney bazında yazılır ve bu bölüm gerçek sayıla
 - [Mimari kararlar](docs/MIMARI-KARARLAR.md)
 - [Sözleşmeler: kural ve rapor biçimi](docs/sozlesmeler.md)
 - [Demo API sözleşmesi](docs/demo-api.md) ve [açık listesi](docs/acik-listesi.md)
+- [Deney sonuçları](docs/deneyler/)
+- [CI güvenlik kapısı](docs/ci-kullanimi.md) ve [motoru Docker ile çalıştırma](docs/motor-docker.md)
+- [Demo senaryosu](docs/demo-senaryosu.md)
 - [GitHub kurulumu (dal koruma)](docs/github-kurulumu.md)
 - [Katkı ve çalışma kuralları](CONTRIBUTING.md)
 - [Güvenlik ve kapsam](SECURITY.md)
