@@ -15,17 +15,20 @@
   "$defs": {
     "ad": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
     "durum": {
-      "description": "Kaynağın durumu; durumsuz kaynakta '-'",
+      "description": "Kaynağın durumu; durumsuz kaynakta ve kaynaksız işlemde '-'",
       "type": "string",
       "pattern": "^([a-z][a-z0-9_]*|-)$"
     },
     "kural_adi": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$" },
-    "sahip": { "enum": ["kendisi", "baskasi"] },
+    "sahip": {
+      "description": "Denenen kaydın sahibi; kaynaksız işlemde '-'",
+      "enum": ["kendisi", "baskasi", "-"]
+    },
     "karar": { "enum": ["izinli", "yasak"] },
     "parmak_izi": {
-      "description": "K-04: <kaynak>.<islem>/<rol>/<sahip>/<durum>",
+      "description": "K-04: <kaynak>.<islem>/<rol>/<sahip>/<durum>; kaynaksız işlemde <koleksiyon>.<islem>/<rol>/-/-",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*/[a-z][a-z0-9_]*/(kendisi|baskasi)/([a-z][a-z0-9_]*|-)$"
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*/[a-z][a-z0-9_]*/((kendisi|baskasi)/([a-z][a-z0-9_]*|-)|-/-)$"
     },
     "tarih": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "tarama": {

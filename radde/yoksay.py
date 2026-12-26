@@ -25,6 +25,7 @@ from typing import Any
 import yaml
 
 from radde.bulgu import BulguHatasi, parmak_izi_coz
+from radde.harita import sahiplikler
 from radde.kural import KuralSeti
 
 VARSAYILAN_DOSYA = ".radde-yoksay.yaml"
@@ -153,7 +154,11 @@ def parmak_izi_sorunu(parmak_izi: str, kurallar: KuralSeti) -> str | None:
         return f"{parmak_izi}: tanımsız kural '{pi.kural}'"
     if pi.rol not in kurallar.roller:
         return f"{parmak_izi}: tanımsız rol '{pi.rol}'"
-    if pi.durum not in kurallar.kaynaklar[kural.kaynak]:
+    if pi.sahip not in sahiplikler(kural):
+        if kural.kaynaksiz:
+            return f"{parmak_izi}: '{kural.ad}' kaynaksız işlem; sahip ve durum '-' olmalı"
+        return f"{parmak_izi}: '{kural.ad}' kaynağa bağlı; sahip 'kendisi' ya da 'baskasi' olmalı"
+    if pi.durum not in kurallar.durumlari(kural):
         return f"{parmak_izi}: '{kural.kaynak}' kaynağında tanımsız durum '{pi.durum}'"
     return None
 

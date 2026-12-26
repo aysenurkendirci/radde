@@ -24,7 +24,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
-from radde.harita import TEST_SAHIPLIKLERI, Kombinasyon
+from radde.harita import Kombinasyon, sahiplikler
 from radde.kural import Kural, KuralSeti
 
 SINIFLAR = ("BFLA", "BOLA", "DURUM")
@@ -34,8 +34,9 @@ KISISEL_ALANLAR = {"ad", "soyad", "adres", "telefon", "eposta", "email", "tc", "
 OKUMA_METOTLARI = {"GET", "HEAD"}
 
 _AD = r"[a-z][a-z0-9_]*"
-# Durum yerinde "-": durumsuz kaynağın tek durumu (radde/kural.py, DURUMSUZ).
-_PARMAK_IZI = re.compile(rf"^({_AD})\.({_AD})/({_AD})/(kendisi|baskasi)/({_AD}|-)$")
+# Durum yerinde "-": durumsuz kaynağın tek durumu (radde/kural.py, DURUMSUZ). Sahip yerinde "-": kaynaksız
+# işlem (#59 3/3, SAHIPSIZ); o zaman durum da "-".
+_PARMAK_IZI = re.compile(rf"^({_AD})\.({_AD})/({_AD})/(?:(kendisi|baskasi)/({_AD}|-)|(-)/(-))$")
 
 
 class BulguHatasi(ValueError):
@@ -73,9 +74,11 @@ def parmak_izi_coz(metin: str) -> ParmakIzi:
     m = _PARMAK_IZI.match(metin) if isinstance(metin, str) else None
     if not m:
         raise BulguHatasi(
-            f"Geçersiz parmak izi: {metin!r}. Biçim: <kaynak>.<islem>/<rol>/<kendisi|baskasi>/<durum>"
+            f"Geçersiz parmak izi: {metin!r}. Biçim: <kaynak>.<islem>/<rol>/<kendisi|baskasi>/<durum> "
+            "(kaynaksız işlemde <koleksiyon>.<islem>/<rol>/-/-)"
         )
-    return ParmakIzi(*m.groups())
+    kaynak, islem, rol, sahip, durum, sahipsiz, durumsuz = m.groups()
+    return ParmakIzi(kaynak, islem, rol, sahip or sahipsiz, durum or durumsuz)
 
 
 def kombinasyon_parmak_izi(k: Kombinasyon) -> str:
@@ -105,10 +108,10 @@ def siniflandir(kurallar: KuralSeti, kural: Kural, rol: str, sahip: str) -> str:
     """
     if rol not in kurallar.roller:
         raise BulguHatasi(f"{kural.ad}: tanımsız rol '{rol}'")
-    if sahip not in TEST_SAHIPLIKLERI:
-        raise BulguHatasi(f"{kural.ad}: sahip şunlardan biri olmalı: {', '.join(TEST_SAHIPLIKLERI)}")
-    durumlar = kurallar.kaynaklar[kural.kaynak]
-    if not any(kural.izinli_mi(rol, s, d) for s in TEST_SAHIPLIKLERI for d in durumlar):
+    if sahip not in sahiplikler(kural):
+        raise BulguHatasi(f"{kural.ad}: sahip şunlardan biri olmalı: {', '.join(sahiplikler(kural))}")
+    durumlar = kurallar.durumlari(kural)
+    if not any(kural.izinli_mi(rol, s, d) for s in sahiplikler(kural) for d in durumlar):
         return "BFLA"
     if sahip == "baskasi" and not any(kural.izinli_mi(rol, "baskasi", d) for d in durumlar):
         return "BOLA"
@@ -171,8 +174,10 @@ def bulgu_olustur(
         kural = kurallar.kural(k.kural)
     except KeyError:
         raise BulguHatasi(f"Kural setinde olmayan kural: {k.kural}") from None
-    if k.durum not in kurallar.kaynaklar[kural.kaynak]:
+    if k.durum not in kurallar.durumlari(kural):
         raise BulguHatasi(f"{k.kural}: kaynakta tanımsız durum '{k.durum}'")
+    if k.sahip not in sahiplikler(kural):
+        raise BulguHatasi(f"{k.kural}: sahip şunlardan biri olmalı: {', '.join(sahiplikler(kural))}")
     beklenen = kural.izinli_mi(k.rol, k.sahip, k.durum)
     if beklenen != k.beklenen_izinli:
         raise BulguHatasi(

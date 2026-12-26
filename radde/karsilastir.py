@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from radde.harita import TEST_SAHIPLIKLERI
+from radde.harita import sahiplikler
 from radde.hazirlayici import HazirlamaHatasi, Hazirlayici, yol_doldur
 from radde.kural import KuralSeti
 from radde.oturum import Oturumlar
@@ -88,7 +88,7 @@ def govde_karari(
 def _referans(kurallar: KuralSeti, oturumlar: Oturumlar, d: Deneme) -> tuple[bool, Any]:
     """Okuma işleminde aynı isteği bu aşamada izinli bir kullanıcıyla tekrarlar (yan etkisiz)."""
     for rol in kurallar.roller:
-        for sahip in TEST_SAHIPLIKLERI:
+        for sahip in sahiplikler(d.kural):
             if not d.kural.izinli_mi(rol, sahip, d.kombinasyon.durum):
                 continue
             try:

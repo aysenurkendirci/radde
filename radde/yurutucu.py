@@ -20,7 +20,7 @@ from radde.bulgu import parmak_izi, risk, siniflandir
 from radde.harita import Kombinasyon, tum_kombinasyonlar
 from radde.hazirlayici import Adim, HazirlamaHatasi, Hazirlayici, Hazirlik, yol_doldur
 from radde.istemci import GuvenlikHatasi, Yanit
-from radde.kural import Kural, KuralSeti
+from radde.kural import DURUMSUZ, SAHIPSIZ, Kural, KuralSeti
 from radde.oturum import OturumHatasi, Oturumlar
 
 OKUMA = {"GET", "HEAD"}
@@ -60,11 +60,11 @@ def durum_kodu_karari(deneme: Deneme, _: Hazirlayici) -> tuple[str, dict | None,
 
 def deneyecek_kullanici(kurallar: KuralSeti, oturumlar: Oturumlar, h: Hazirlik, rol: str, sahip: str) -> str:
     """T20: ``kendisi`` için kaynağın o roldeki sahibi, ``baskasi`` için aynı rolden diğer kullanıcı.
-    Sahipliği olmayan rol (ör. admin) için ikisi de rolün ilk kullanıcısıdır."""
+    Sahipliği olmayan rol (ör. admin) ve kaynaksız işlem (sahip ``-``) için rolün ilk kullanıcısıdır."""
     adaylar = [k.ad for k in oturumlar.yapilandirma.rolun_kullanicilari(rol)]
     if not adaylar:
         raise HazirlamaHatasi(f"'{rol}' rolünde test kullanıcısı yok")
-    if rol not in kurallar.tanimlar[h.kaynak].sahipler:
+    if sahip == SAHIPSIZ or rol not in kurallar.tanimlar[h.kaynak].sahipler:
         return adaylar[0]
     sahibi = h.sahipler.get(rol)
     if sahip == "kendisi":
@@ -133,7 +133,7 @@ def tara(
         try:
             if kural.uc is None:
                 raise HazirlamaHatasi(f"{k.kural}: kuralda 'uc' yok")
-            var_olan = kurallar.tanimlar[kural.kaynak].var_olan is not None
+            var_olan = not kural.kaynaksiz and kurallar.tanimlar[kural.kaynak].var_olan is not None
             if var_olan and kural.uc.split(" ", 1)[0] not in OKUMA and not yapilandirma.hedef.sifirla:
                 # Var olan kayıt değişir (silme, rol değiştirme); sonraki hücreler bozuk veriyle başlamasın.
                 raise HazirlamaHatasi(
@@ -143,7 +143,10 @@ def tara(
                 metot, yol = yapilandirma.hedef.sifirla.split(" ", 1)
                 if not istemci.istek(metot, yol).basarili:
                     raise HazirlamaHatasi(f"Hedef sıfırlanamadı: {yapilandirma.hedef.sifirla}")
-            h = hazirlayici.hazirla(kural.kaynak, k.durum, rol=k.rol)
+            if kural.kaynaksiz:  # koleksiyon işlemi: hazırlanacak kayıt yok
+                h = Hazirlik(kural.kaynak, DURUMSUZ, None, {}, {})
+            else:
+                h = hazirlayici.hazirla(kural.kaynak, k.durum, rol=k.rol)
             kim = deneyecek_kullanici(kurallar, oturumlar, h, k.rol, k.sahip)
             metot, yol = yol_doldur(kural.uc, h.parametreler)
             y = oturumlar.istek(kim, metot, yol, json_govde=kural.govde)

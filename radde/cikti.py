@@ -18,6 +18,7 @@ from radde.rapor import RaporHatasi, gizli_bilgi_kaldi_mi
 SONUC_SIMGE = {"uyumlu": "✅", "ihlal": "🔴", "kisitli": "🟡", "belirsiz": "❔", "denenemedi": "⏸"}
 SAHIP_ADI = {"kendisi": "Kendi kaydı", "baskasi": "Başkasının kaydı"}
 DURUMSUZ_ADI = "durumsuz"  # durumsuz kaynağın tek aşaması ("-"); tabloda çıplak "-" boş hücre gibi okunur
+SAHIPSIZ = "-"  # kaynaksız işlem (#59 3/3): tek hücre, sahip ve durum "-"
 
 
 def sema() -> dict:
@@ -100,6 +101,10 @@ def markdown(rapor: dict) -> str:
     if not tablolar:
         s += ["Tüm hücreler kurala uyuyor. ✅", ""]
     for kural, rol, durumlar, hucreler in tablolar:
+        if (SAHIPSIZ, SAHIPSIZ) in hucreler:
+            hucre = _hucre_metni(hucreler[(SAHIPSIZ, SAHIPSIZ)])
+            s += [f"### `{kural}` · rol: `{rol}`", "", "| Kaynaksız işlem |", "|---|", f"| {hucre} |", ""]
+            continue
         s += [
             f"### `{kural}` · rol: `{rol}`",
             "",
@@ -200,10 +205,17 @@ def html_rapor(rapor: dict) -> str:
         parcalar.append(
             f"<h3><code>{e(kural)}</code> · rol <code>{e(rol)}</code></h3><div class='tablo'><table>"
         )
-        parcalar.append("<tr><th>Aşama</th><th>Kendi kaydı</th><th>Başkasının kaydı</th></tr>")
+        kaynaksiz = (SAHIPSIZ, SAHIPSIZ) in hucreler
+        if kaynaksiz:
+            parcalar.append("<tr><th>Kaynaksız işlem</th></tr>")
+        else:
+            parcalar.append("<tr><th>Aşama</th><th>Kendi kaydı</th><th>Başkasının kaydı</th></tr>")
         for d in durumlar:
-            satir = [f"<td>{DURUMSUZ_ADI}</td>" if d == "-" else f"<td><code>{e(d)}</code></td>"]
-            for sh in ("kendisi", "baskasi"):
+            if kaynaksiz:
+                satir = []
+            else:
+                satir = [f"<td>{DURUMSUZ_ADI}</td>" if d == "-" else f"<td><code>{e(d)}</code></td>"]
+            for sh in (SAHIPSIZ,) if kaynaksiz else ("kendisi", "baskasi"):
                 h = hucreler.get((d, sh))
                 sinif = " class='ihlal'" if h and h["sonuc"] == "ihlal" else ""
                 baslik = f" title='{e(h.get('aciklama', ''))}'" if h and h.get("aciklama") else ""

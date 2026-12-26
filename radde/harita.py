@@ -8,10 +8,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from radde.kural import Kural, KuralSeti
+from radde.kural import SAHIPSIZ, Kural, KuralSeti
 
 # Haritada denenen sahiplikler. "herhangi" bir kural koşuludur, test durumu değildir.
 TEST_SAHIPLIKLERI = ("kendisi", "baskasi")
+
+
+def sahiplikler(kural: Kural) -> tuple[str, ...]:
+    """Kuralın haritadaki sahiplikleri; kaynaksız işlemde (#59 3/3) yalnızca ``-``."""
+    return (SAHIPSIZ,) if kural.kaynaksiz else TEST_SAHIPLIKLERI
 
 
 @dataclass(frozen=True)
@@ -34,8 +39,8 @@ def kombinasyonlar(kurallar: KuralSeti, kural: Kural) -> list[Kombinasyon]:
             beklenen_izinli=kural.izinli_mi(rol, sahip, durum),
         )
         for rol in kurallar.roller
-        for sahip in TEST_SAHIPLIKLERI
-        for durum in kurallar.kaynaklar[kural.kaynak]
+        for sahip in sahiplikler(kural)
+        for durum in kurallar.durumlari(kural)
     ]
 
 
@@ -45,13 +50,16 @@ def tum_kombinasyonlar(kurallar: KuralSeti) -> list[Kombinasyon]:
 
 def tablo(kurallar: KuralSeti, kural: Kural, rol: str) -> str:
     """Bir kural ve rol için beklenen haritayı Markdown tablosu olarak verir."""
+    if kural.kaynaksiz:
+        sonuc = "İzinli" if kural.izinli_mi(rol, SAHIPSIZ, kurallar.durumlari(kural)[0]) else "Yasak"
+        return "\n".join([f"### {kural.ad} · rol: {rol}", "", "| Kaynaksız işlem |", "|---|", f"| {sonuc} |"])
     satirlar = [
         f"### {kural.ad} · rol: {rol}",
         "",
         "| Aşama | Kendi kaydı | Başkasının kaydı |",
         "|---|---|---|",
     ]
-    for durum in kurallar.kaynaklar[kural.kaynak]:
+    for durum in kurallar.durumlari(kural):
         hucreler = ["İzinli" if kural.izinli_mi(rol, s, durum) else "Yasak" for s in TEST_SAHIPLIKLERI]
         satirlar.append(f"| {durum} | {hucreler[0]} | {hucreler[1]} |")
     return "\n".join(satirlar)

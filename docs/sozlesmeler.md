@@ -64,6 +64,7 @@ kurallar:
 | `olustur` | Kaynağı oluşturan istek. `id`: yanıttan kaynak id'sinin yolu. `once`: önce hazırlanacak üst kaynak; id'si `parametre` adıyla yola konur. |
 | `oku` | Kaynağın güncel durumunu okuyan istek. `durum_alani`: yanıtta durumun yolu (durumsuz kaynakta yazılmaz). |
 | `gecisler.<hedef>` | `onceki` durumdan `hedef`e geçiren istek ve onu yapan rol. `sahip: kendisi` ise isteği kaynağın sahibi yapar. |
+| `kurallar[].koleksiyon` | `kaynak` yerine: kuralın bir kayda değil koleksiyona yapıldığını belirtir; bkz. aşağıdaki **Kaynaksız işlem**. |
 | `kurallar[].uc` | Test edilen işlemin isteği, `"METOT /yol"` biçiminde. `{id}` kaynak id'siyle doldurulur. |
 | `kurallar[].basari` | İşlemin gerçekleştiğini gösteren: `durum` (yeniden okuma) ya da `kod` (yanıt kodları listesi). |
 | `kurallar[].risk` | `yuksek`, `orta`, `dusuk`. Yazılmazsa T26 kuralı uygulanır. |
@@ -122,6 +123,30 @@ kaynaklar:
 - Yeniden üretme betiği kaydı oluşturmaz; başına `KULLANICI_ID=1` gibi bir satırla hangi kaydın kullanıldığını yazar.
 - Sınır: model "aynı roldeki başka kullanıcının kaydı" ile çalışır. Bir rolün başka bir rolün kaydına erişimi (ör. satıcının müşteri kaydını silmesi) bu tanımla denenmez.
 
+### Kaynaksız işlem
+
+Bazı işlemler tek bir kayda değil bir koleksiyona yapılır (ör. kullanıcı listesi, ürün ekleme, satış raporu). Bunlarda sahiplik ve durum yoktur; yalnızca "bu rol bu işlemi yapabilir mi" sorusu vardır. Böyle bir kural `kaynak` yerine `koleksiyon` ile yazılır.
+
+```yaml
+kurallar:
+  - koleksiyon: kullanici
+    islem: listele
+    uc: "GET /admin/kullanicilar"
+    izin: { rol: admin }
+  - koleksiyon: urun                 # bir kaynakla aynı ad olabilir; kural adı urun.ekle
+    islem: ekle
+    uc: "POST /urunler"
+    govde: { ad: "Test ürünü", fiyat: 100 }
+    basari: { kod: 201 }
+    izin: { rol: satici }
+```
+
+- Koleksiyon adı `kaynaklar`'da tanımlanmaz; yalnızca kural adının ilk parçasıdır (`kullanici.listele`). Aynı adlı bir kaynak varsa (ör. `urun`) iki kural birbirinden bağımsızdır, yalnız `<ad>.<islem>` tekil olmalıdır. Yalnızca kaynaksız işlemlerden oluşan bir dosyada `kaynaklar: {}` yazılır.
+- Haritada her rol için **tek hücre** vardır; parmak izinde sahip ve durumun yerinde `-` durur: `kullanici.listele/musteri/-/-`. Yasak bir hücre ihlal verirse sınıfı her zaman `BFLA`'dır.
+- Hazırlık yoktur: işlemi rolün ilk test kullanıcısı dener, en kısa yol tek adımdır.
+- Koşulda `sahip` ve `durum`, uçta `{parametre}` ve `basari.durum` yazılamaz (doğrulama hatası). Uç bir kayda bağlıysa (`{id}`) kural `kaynak` ile yazılmalıdır.
+- Yazma işlemi (ör. `POST /urunler`) her denemede yeni kayıt oluşturur; hedefte `sifirla` tanımlıysa her hücreden önce çağrılır.
+
 ### Yeniden okuma
 
 Doğrulama isteği kaynağın `oku` tanımındaki rolle yapılır (demo API'de `admin1`); böylece işlemi yapan kullanıcının okuma yetkisinden bağımsızdır. Panel ve örnek rapor da bu kullanıcıyı gösterir.
@@ -154,14 +179,14 @@ Doğrulama isteği kaynağın `oku` tanımındaki rolle yapılır (demo API'de `
 |---|---|
 | `harita[].beklenen`, `gercek` | `izinli`, `yasak`; `gercek` denenemediyse `null` |
 | `harita[].sonuc` | `uyumlu`; `ihlal` (kural yasak, API izin verdi: bulgu); `kisitli` (kural izinli, API reddetti: güvenlik bulgusu değil, kural ya da API hatası); `belirsiz` (yanıt karşılaştırması karar veremedi, ör. gövde yapısı izinli yanıttan farklı; nedeni `aciklama`'da); `denenemedi` (kaynak o aşamaya getirilemedi; nedeni `aciklama`'da) |
-| `bulgular[].parmak_izi` | `<kaynak>.<islem>/<rol>/<sahip>/<durum>` (K-04); durumsuz kaynakta durum `-` |
+| `bulgular[].parmak_izi` | `<kaynak>.<islem>/<rol>/<sahip>/<durum>` (K-04); durumsuz kaynakta durum `-`, kaynaksız işlemde sahip ve durum `-` |
 | `bulgular[].sinif` | `BOLA`, `BFLA`, `DURUM`; öncelik BFLA → BOLA → DURUM (K-04) |
 | `bulgular[].risk` | `yuksek`, `orta`, `dusuk` |
 | `tarama.karsilastirma_yontemi` | `durum_kodu`, `govde_farki`, `yeniden_okuma` |
 
 ### Kurallar
 
-- Haritada her kural × rol × sahiplik (`kendisi`, `baskasi`) × durum için bir hücre vardır (durumsuz kaynakta tek durum: `-`).
+- Haritada her kural × rol × sahiplik (`kendisi`, `baskasi`) × durum için bir hücre vardır (durumsuz kaynakta tek durum: `-`; kaynaksız işlemde rol başına tek hücre, sahip ve durum `-`).
 - `sonuc: ihlal` olan her hücre için tam olarak bir bulgu vardır; eşleşme parmak iziyle yapılır.
 - **Token ve parola raporda hiç yer almaz.** `Authorization` başlığı yalnızca `Bearer $TOKEN_<KULLANICI>` biçiminde olabilir; şema başka bir değeri reddeder. `yeniden_uretme` komutları da aynı değişkenleri ve hedef için `$HEDEF`'i kullanır.
 - Yok sayılan bulgu raporda kalır: `yok_sayildi: true` ve `yok_sayma` alanı `.radde-yoksay.yaml` kaydını taşır.

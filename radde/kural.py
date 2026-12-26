@@ -28,6 +28,12 @@ Durumsuz kaynakta ``gecisler``, ``oku.durum_alani``, koşulda ``durum`` ve ``bas
 hedefte zaten vardır (seed). ``var_olan: kimlik`` ile kaydın id'si, sahibi olan test kullanıcısının giriş
 yanıtındaki ``kimlik``tir; ``var_olan: {rol: [id, ...]}`` ile id'ler rol başına, yapılandırmadaki kullanıcı
 sırasıyla verilir. Her rol kendi kaydının sahibidir; ``sahipler`` yazılmaz. Var olan kaynak durumsuzdur.
+
+``kaynak`` yerine ``koleksiyon`` yazılan kural **kaynaksız işlemdir** (#59 3/3): tek bir kayda değil
+koleksiyona yapılır (``GET /admin/kullanicilar``, ``POST /urunler``). Hazırlık yoktur, yalnızca rol boyutu
+vardır: haritada her rol için tek hücre çıkar, parmak izinde sahip ve durumun yerinde ``-`` durur
+(``kullanici.listele/admin/-/-``). Koleksiyon adı ``kaynaklar``da tanımlanmaz; koşulda ``sahip`` ve
+``durum``, uçta ``{parametre}`` yazılamaz.
 """
 
 from __future__ import annotations
@@ -43,9 +49,12 @@ import yaml
 
 SAHIPLIKLER = ("kendisi", "baskasi", "herhangi")
 DURUMSUZ = "-"  # durumsuz kaynağın tek, örtük durumu
+SAHIPSIZ = "-"  # kaynaksız işlemin tek, örtük sahipliği
 RISKLER = ("yuksek", "orta", "dusuk")
 _UC = re.compile(r"^(GET|POST|PUT|PATCH|DELETE) /\S*$")
-_KURAL_ALANLARI = {"kaynak", "islem", "izin", "uc", "govde", "basari", "risk"}
+_KURAL_ALANLARI = {"kaynak", "koleksiyon", "islem", "izin", "uc", "govde", "basari", "risk"}
+_AD = re.compile(r"^[a-z][a-z0-9_]*$")
+_PARAMETRE = re.compile(r"\{[^}]*\}")
 _KAYNAK_ALANLARI = {"durumlar", "sahipler", "olustur", "var_olan", "oku", "gecisler"}
 VAR_OLAN_KIMLIK = "kimlik"  # var_olan: kimlik -> kaydın id'si sahibinin giriş kimliği
 
@@ -85,6 +94,7 @@ class Kural:
     govde: dict | None = None
     basari: Basari | None = None
     risk: str | None = None
+    kaynaksiz: bool = False  # koleksiyon işlemi (#59 3/3): ``kaynak`` koleksiyonun adıdır
 
     @property
     def ad(self) -> str:
@@ -162,6 +172,10 @@ class KuralSeti:
     kaynaklar: dict[str, tuple[str, ...]]  # kaynak -> durumlar (sıralı)
     kurallar: tuple[Kural, ...]
     tanimlar: dict[str, KaynakTanimi] = field(default_factory=dict)
+
+    def durumlari(self, kural: Kural) -> tuple[str, ...]:
+        """Kuralın haritadaki durumları; kaynaksız işlemde ve durumsuz kaynakta ``("-",)``."""
+        return (DURUMSUZ,) if kural.kaynaksiz else self.kaynaklar[kural.kaynak]
 
     def kural(self, ad: str) -> Kural:
         for k in self.kurallar:
@@ -448,8 +462,8 @@ def ayristir(veri: Any) -> KuralSeti:
 
     roller = _liste(veri["roller"], "roller", "roller")
 
-    if not isinstance(veri["kaynaklar"], dict) or not veri["kaynaklar"]:
-        raise KuralHatasi("'kaynaklar' boş olmayan bir sözlük olmalı")
+    if not isinstance(veri["kaynaklar"], dict):
+        raise KuralHatasi("'kaynaklar' bir sözlük olmalı (kaynaksız işlemlerden oluşan dosyada boş: {})")
     kaynaklar: dict[str, tuple[str, ...]] = {}
     for ad, tanim in veri["kaynaklar"].items():
         if not isinstance(tanim, dict):
@@ -484,14 +498,21 @@ def ayristir(veri: Any) -> KuralSeti:
         yer = f"kurallar[{i}]"
         if not isinstance(ham, dict):
             raise KuralHatasi(f"{yer}: kural bir sözlük olmalı")
-        for alan in ("kaynak", "islem", "izin"):
+        for alan in ("islem", "izin"):
             if alan not in ham:
                 raise KuralHatasi(f"{yer}: '{alan}' zorunlu")
+        if ("kaynak" in ham) == ("koleksiyon" in ham):
+            raise KuralHatasi(
+                f"{yer}: 'kaynak' ya da 'koleksiyon' (kaynaksız işlem) alanlarından tam olarak biri olmalı"
+            )
         bilinmeyen = set(ham) - _KURAL_ALANLARI
         if bilinmeyen:
             raise KuralHatasi(f"{yer}: bilinmeyen alan(lar): {', '.join(sorted(bilinmeyen))}")
-        kaynak = ham["kaynak"]
-        if kaynak not in kaynaklar:
+        kaynaksiz = "koleksiyon" in ham
+        kaynak = ham["koleksiyon"] if kaynaksiz else ham["kaynak"]
+        if kaynaksiz and not (isinstance(kaynak, str) and _AD.match(kaynak)):
+            raise KuralHatasi(f"{yer}: 'koleksiyon' küçük harf, rakam ve '_' içeren bir ad olmalı")
+        if not kaynaksiz and kaynak not in kaynaklar:
             raise KuralHatasi(f"{yer}: tanımsız kaynak '{kaynak}'")
         yer = f"{yer} ({kaynak}.{ham['islem']})"
         if f"{kaynak}.{ham['islem']}" in gorulen:
@@ -504,14 +525,25 @@ def ayristir(veri: Any) -> KuralSeti:
         ham_kosullar = izin if isinstance(izin, list) else [izin]
         if not ham_kosullar:
             raise KuralHatasi(f"{yer}: 'izin' en az bir koşul içermeli")
+        if kaynaksiz:
+            for j, k in enumerate(ham_kosullar, start=1):
+                if isinstance(k, dict) and {"sahip", "durum"} & set(k):
+                    raise KuralHatasi(f"{yer} izin[{j}]: kaynaksız işlemde 'sahip' ve 'durum' yazılmaz")
         kosullar = tuple(
-            _kosul(k, set(roller), set(kaynaklar[kaynak]), f"{yer} izin[{j}]")
+            _kosul(k, set(roller), {DURUMSUZ} if kaynaksiz else set(kaynaklar[kaynak]), f"{yer} izin[{j}]")
             for j, k in enumerate(ham_kosullar, start=1)
         )
-        _sahiplik_tanimli_mi(tanimlar[kaynak], kosullar, yer)
+        if not kaynaksiz:
+            _sahiplik_tanimli_mi(tanimlar[kaynak], kosullar, yer)
         basari = _basari(ham["basari"], yer) if "basari" in ham else None
-        if basari and basari.durum and tanimlar[kaynak].durumsuz:
-            raise KuralHatasi(f"{yer} basari: kaynak durumsuz; başarı yalnızca 'kod' ile tanımlanabilir")
+        if basari and basari.durum and (kaynaksiz or tanimlar[kaynak].durumsuz):
+            neden = "işlem kaynaksız" if kaynaksiz else "kaynak durumsuz"
+            raise KuralHatasi(f"{yer} basari: {neden}; başarı yalnızca 'kod' ile tanımlanabilir")
+        uc = _uc(ham["uc"], yer) if "uc" in ham else None
+        if kaynaksiz and uc and _PARAMETRE.search(uc):
+            raise KuralHatasi(
+                f"{yer}: kaynaksız işlemin ucunda parametre olamaz ({uc}); kayda bağlıysa 'kaynak' kullan"
+            )
         risk = ham.get("risk")
         if risk is not None and risk not in RISKLER:
             raise KuralHatasi(f"{yer}: 'risk' şunlardan biri olmalı: {', '.join(RISKLER)}")
@@ -520,10 +552,11 @@ def ayristir(veri: Any) -> KuralSeti:
                 kaynak=kaynak,
                 islem=str(ham["islem"]),
                 kosullar=kosullar,
-                uc=_uc(ham["uc"], yer) if "uc" in ham else None,
+                uc=uc,
                 govde=_govde(ham.get("govde"), yer),
                 basari=basari,
                 risk=risk,
+                kaynaksiz=kaynaksiz,
             )
         )
 
