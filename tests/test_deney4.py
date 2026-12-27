@@ -121,3 +121,28 @@ def test_vampi_dosyalari_motorla_yuklenir():
         a["kural"] for a in deney4.VAMPI_ACIKLARI if a["kural"]
     } | set(deney4.VAMPI_KONTROL_KURALLARI)
     assert sum(len(kombinasyonlar(kurallar, k)) for k in kurallar.kurallar) == 24
+
+
+def test_crapi_dosyalari_yerel_ve_salt_okunur_kapsamda_yuklenir():
+    from radde.harita import kombinasyonlar
+    from radde.kural import yukle
+    from radde.yapilandirma import yukle as hedef_yukle
+
+    klasor = YOL.parents[1] / "ornekler" / "deney4"
+    kurallar = yukle(klasor / "crapi.yaml")
+    salt_okunur = deney4._crapi_okuma_kurallari(kurallar)
+    ortam = {ad: "deneme" for ad in deney4.CRAPI_PAROLALARI}
+    hedef = hedef_yukle(klasor / "hedef-crapi.yaml", ortam=ortam, roller=kurallar.roller)
+
+    assert hedef.hedef.adres == deney4.CRAPI_ADRES
+    assert hedef.hedef.sifirla is None
+    assert {k.ad for k in salt_okunur.kurallar} == set(deney4.CRAPI_OKUMA_KURALLARI)
+    assert all(k.uc and k.uc.startswith("GET ") for k in salt_okunur.kurallar)
+    assert sum(len(kombinasyonlar(salt_okunur, k)) for k in salt_okunur.kurallar) == 12
+
+
+def test_crapi_hedefi_uzak_adres_olamaz():
+    import pytest
+
+    with pytest.raises(RuntimeError, match="yalnızca"):
+        deney4._crapi_adresini_dogrula("http://example.com")

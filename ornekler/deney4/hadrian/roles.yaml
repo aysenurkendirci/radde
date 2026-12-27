@@ -1,0 +1,44 @@
+# Hadrian v1.0.0, crAPI yerel seed kullanıcıları. Seviye sırası yalnızca test rol çiftlerini belirler.
+# Token değerleri bu dosyada tutulmaz; auth.yaml ortam değişkeni başvurularını kullanır.
+objects:
+  - users
+  - vehicles
+  - reports
+  - videos
+
+roles:
+  - name: admin
+    level: 100
+    permissions: ["*:*:*"]
+    auth:
+      token: "${CRAPI_ADMIN_TOKEN}"
+
+  - name: user
+    level: 20
+    permissions: ["read:users:own", "read:vehicles:own", "read:reports:own"]
+    auth:
+      token: "${CRAPI_USER_TOKEN}"
+
+  - name: user2
+    level: 10
+    permissions: ["read:users:own", "read:vehicles:own", "read:reports:own"]
+    auth:
+      token: "${CRAPI_USER2_TOKEN}"
+
+  - name: anonymous
+    level: 0
+    permissions: []
+    auth:
+      token: ""
+
+endpoints:
+  - path: "/identity/api/v2/user/dashboard"
+    object: users
+  - path: "/identity/api/v2/vehicle/vehicles"
+    object: vehicles
+  - path: "/identity/api/v2/vehicle/{vehicleId}/location"
+    object: vehicles
+  - path: "/workshop/api/mechanic/mechanic_report"
+    object: reports
+  - path: "/identity/api/v2/admin/videos/{video_id}"
+    object: videos

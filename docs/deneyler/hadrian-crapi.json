@@ -1,0 +1,284 @@
+{
+  "findings": [
+    {
+      "id": "api1-bola-read-GET--identity-api-v2-vehicle-{vehicleId}-location-user-admin",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "method": "GET",
+      "attacker_role": "user",
+      "victim_role": "admin",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json",
+            "Date": "Sun, 27 Dec 2026 11:37:32 GMT",
+            "Expires": "0",
+            "Pragma": "no-cache",
+            "Server": "openresty/1.25.3.1",
+            "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains",
+            "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "X-Xss-Protection": "0"
+          },
+          "body": "{\"carId\":\"[redacted]\",\"vehicleLocation\":{\"id\":4,\"latitude\":\"[redacted]\",\"longitude\":\"[redacted]\"},\"fullName\":\"[redacted]\",\"email\":\"[redacted]\"}",
+          "body_hash": "e59dd25cdaaf6f004c76b30be206c2988212543875dcded2841f975c8e1701c3",
+          "size": 168,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "99655169-7dbf-9a7a-1119-71bd27971edf"
+      ],
+      "timestamp": "2026-12-27T14:37:32.7811416+03:00"
+    },
+    {
+      "id": "api1-bola-read-GET--identity-api-v2-vehicle-{vehicleId}-location-user2-admin",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "method": "GET",
+      "attacker_role": "user2",
+      "victim_role": "admin",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json",
+            "Date": "Sun, 27 Dec 2026 11:37:33 GMT",
+            "Expires": "0",
+            "Pragma": "no-cache",
+            "Server": "openresty/1.25.3.1",
+            "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains",
+            "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "X-Xss-Protection": "0"
+          },
+          "body": "{\"carId\":\"[redacted]\",\"vehicleLocation\":{\"id\":4,\"latitude\":\"[redacted]\",\"longitude\":\"[redacted]\"},\"fullName\":\"[redacted]\",\"email\":\"[redacted]\"}",
+          "body_hash": "e59dd25cdaaf6f004c76b30be206c2988212543875dcded2841f975c8e1701c3",
+          "size": 168,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "2fc243a4-94ce-bd5f-7944-7f594281c154"
+      ],
+      "timestamp": "2026-12-27T14:37:33.776758+03:00"
+    },
+    {
+      "id": "api1-bola-read-GET--identity-api-v2-vehicle-{vehicleId}-location-user2-user",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "method": "GET",
+      "attacker_role": "user2",
+      "victim_role": "user",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json",
+            "Date": "Sun, 27 Dec 2026 11:37:34 GMT",
+            "Expires": "0",
+            "Pragma": "no-cache",
+            "Server": "openresty/1.25.3.1",
+            "Strict-Transport-Security": "max-age=31536000 ; includeSubDomains",
+            "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "X-Xss-Protection": "0"
+          },
+          "body": "{\"carId\":\"[redacted]\",\"vehicleLocation\":{\"id\":4,\"latitude\":\"[redacted]\",\"longitude\":\"[redacted]\"},\"fullName\":\"[redacted]\",\"email\":\"[redacted]\"}",
+          "body_hash": "e59dd25cdaaf6f004c76b30be206c2988212543875dcded2841f975c8e1701c3",
+          "size": 168,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "c99e2aa0-2073-1abd-f19a-74c0f3afdc1a"
+      ],
+      "timestamp": "2026-12-27T14:37:34.7786938+03:00"
+    },
+    {
+      "id": "api1-bola-read-GET--workshop-api-shop-orders-{order_id}-user-admin",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/workshop/api/shop/orders/{order_id}",
+      "method": "GET",
+      "attacker_role": "user",
+      "victim_role": "admin",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Allow": "GET, POST, PUT, HEAD, OPTIONS",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json",
+            "Cross-Origin-Opener-Policy": "same-origin",
+            "Date": "Sun, 27 Dec 2026 11:37:35 GMT",
+            "Referrer-Policy": "same-origin",
+            "Server": "openresty/1.25.3.1",
+            "Vary": "origin, Cookie",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY"
+          },
+          "body": "{\"order\":{\"id\":1,\"user\":{\"email\":\"[redacted]\",\"number\":\"[redacted]\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":2,\"status\":\"delivered\",\"transaction_id\":\"c6121397-2c5c-460e-b3c3-ee87e2da12ff\",\"created_on\":\"2026-12-27T10:48:08.044332\"},\"payment\":{\"transaction_id\":\"c6121397-2c5c-460e-b3c3-ee87e2da12ff\",\"order_id\":1,\"amount\":20,\"paid_on\":\"2026-12-27T10:48:08.044332\",\"card_number\":\"XXXXXXXXXXXX9541\",\"card_owner_name\":\"[redacted]\",\"card_type\":\"Visa\",\"card_expiry\":\"12/2027\",\"currency\":\"USD\"}}",
+          "body_hash": "1b8292baea54b191500cdf609687d686f68f4b1fe367650f80c37ab6e15fa85e",
+          "size": 540,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "1ed52d1c-b831-4362-a267-a50596526c54"
+      ],
+      "timestamp": "2026-12-27T14:37:35.8511325+03:00"
+    },
+    {
+      "id": "api1-bola-read-GET--workshop-api-shop-orders-{order_id}-user2-admin",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/workshop/api/shop/orders/{order_id}",
+      "method": "GET",
+      "attacker_role": "user2",
+      "victim_role": "admin",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Allow": "GET, POST, PUT, HEAD, OPTIONS",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json",
+            "Cross-Origin-Opener-Policy": "same-origin",
+            "Date": "Sun, 27 Dec 2026 11:37:36 GMT",
+            "Referrer-Policy": "same-origin",
+            "Server": "openresty/1.25.3.1",
+            "Vary": "origin, Cookie",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY"
+          },
+          "body": "{\"order\":{\"id\":1,\"user\":{\"email\":\"[redacted]\",\"number\":\"[redacted]\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":2,\"status\":\"delivered\",\"transaction_id\":\"c6121397-2c5c-460e-b3c3-ee87e2da12ff\",\"created_on\":\"2026-12-27T10:48:08.044332\"},\"payment\":{\"transaction_id\":\"c6121397-2c5c-460e-b3c3-ee87e2da12ff\",\"order_id\":1,\"amount\":20,\"paid_on\":\"2026-12-27T10:48:08.044332\",\"card_number\":\"XXXXXXXXXXXX9541\",\"card_owner_name\":\"[redacted]\",\"card_type\":\"Visa\",\"card_expiry\":\"12/2027\",\"currency\":\"USD\"}}",
+          "body_hash": "1b8292baea54b191500cdf609687d686f68f4b1fe367650f80c37ab6e15fa85e",
+          "size": 540,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "e569faea-73bb-0a88-0504-222d0805eca7"
+      ],
+      "timestamp": "2026-12-27T14:37:36.8466262+03:00"
+    },
+    {
+      "id": "api1-bola-read-GET--workshop-api-shop-orders-{order_id}-user2-user",
+      "category": "API1:2023",
+      "name": "BOLA - Cross-User Resource Access",
+      "description": "",
+      "severity": "HIGH",
+      "confidence": 0,
+      "is_vulnerability": true,
+      "endpoint": "/workshop/api/shop/orders/{order_id}",
+      "method": "GET",
+      "attacker_role": "user2",
+      "victim_role": "user",
+      "evidence": {
+        "request": {
+          "method": "",
+          "url": "",
+          "headers": null
+        },
+        "response": {
+          "status_code": 200,
+          "headers": {
+            "Allow": "GET, POST, PUT, HEAD, OPTIONS",
+            "Connection": "keep-alive",
+            "Content-Type": "application/json",
+            "Cross-Origin-Opener-Policy": "same-origin",
+            "Date": "Sun, 27 Dec 2026 11:37:37 GMT",
+            "Referrer-Policy": "same-origin",
+            "Server": "openresty/1.25.3.1",
+            "Vary": "origin, Cookie",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY"
+          },
+          "body": "{\"order\":{\"id\":1,\"user\":{\"email\":\"[redacted]\",\"number\":\"[redacted]\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":2,\"status\":\"delivered\",\"transaction_id\":\"c6121397-2c5c-460e-b3c3-ee87e2da12ff\",\"created_on\":\"2026-12-27T10:48:08.044332\"},\"payment\":{\"transaction_id\":\"c6121397-2c5c-460e-b3c3-ee87e2da12ff\",\"order_id\":1,\"amount\":20,\"paid_on\":\"2026-12-27T10:48:08.044332\",\"card_number\":\"XXXXXXXXXXXX9541\",\"card_owner_name\":\"[redacted]\",\"card_type\":\"Visa\",\"card_expiry\":\"12/2027\",\"currency\":\"USD\"}}",
+          "body_hash": "1b8292baea54b191500cdf609687d686f68f4b1fe367650f80c37ab6e15fa85e",
+          "size": 540,
+          "truncated": false
+        }
+      },
+      "request_ids": [
+        "c028a30a-aca6-caed-aefa-95f248027e2d"
+      ],
+      "timestamp": "2026-12-27T14:37:37.8469667+03:00"
+    }
+  ],
+  "stats": {
+    "total_tests": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "findings": 6,
+    "critical": 0,
+    "high": 6,
+    "medium": 0,
+    "low": 0,
+    "info": 0,
+    "duration": 10116483600,
+    "operation_count": 44,
+    "role_count": 4,
+    "templates_loaded": 1
+  }
+}

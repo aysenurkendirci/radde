@@ -1,0 +1,55 @@
+# T42 · Deney 4: crAPI hedefi (docs/deneyler/deney4.md). crAPI yalnızca yerelde, Docker ile ve 127.0.0.1'e
+# bağlı çalışır (SECURITY.md). Sürüm: OWASP crAPI v1.1.6-rc8 (git etiketi ve imajlar, VERSION=1.1.6-rc8).
+# Parolalar ortamdan okunur: CRAPI_KULLANICI1_PAROLA, CRAPI_KULLANICI2_PAROLA, CRAPI_ADMIN_PAROLA.
+hedef:
+  adres: http://127.0.0.1:8888
+  # crAPI OpenAPI belgesini sunmuyor; belge crAPI deposunda (openapi-spec/crapi-openapi-spec.json).
+  # Tarama bu adresi yalnızca rapora yazar; "radde dogrula --openapi" ve "radde uclar" yerel dosyayı alır.
+  openapi: /openapi-spec/crapi-openapi-spec.json
+  izinli_hostlar: [127.0.0.1, localhost]
+  saniyede_istek: 10
+  # crAPI'nin sıfırlama ucu yok ("sifirla" yazılmaz). Temiz başlangıç için:
+  #   docker compose -p radde-crapi down -v && docker compose -p radde-crapi up -d
+
+# crAPI'nin TestUsers.java seed hesapları kullanılır; parolalar ortamdan okunur. `test` bir normal kullanıcı,
+# `pogba006` başka bir seed kullanıcısı, `admin` hazır yöneticidir. Motor her rol için iki kullanıcı ister;
+# ikinci kayıt aynı hesaba giriş yapar ("-yedek"). Kaynaklarda "sahipler" olmadığından motor rolün ilk
+# kullanıcısını kullanır (T20).
+kullanicilar:
+  test:
+    rol: sahip
+    giris:
+      uc: "POST /identity/api/auth/login"
+      govde: { email: test@example.com, password: "${CRAPI_KULLANICI1_PAROLA}" }
+      token: "$.token"
+  pogba:
+    rol: diger
+    giris:
+      uc: "POST /identity/api/auth/login"
+      govde: { email: pogba006@example.com, password: "${CRAPI_KULLANICI2_PAROLA}" }
+      token: "$.token"
+  # crAPI'nin hazır admin hesabı (crAPI kaynağında TestUsers.java); parolası ortamdan.
+  admin:
+    rol: admin
+    giris:
+      uc: "POST /identity/api/auth/login"
+      govde: { email: admin@example.com, password: "${CRAPI_ADMIN_PAROLA}" }
+      token: "$.token"
+  admin-yedek:
+    rol: admin
+    giris:
+      uc: "POST /identity/api/auth/login"
+      govde: { email: admin@example.com, password: "${CRAPI_ADMIN_PAROLA}" }
+      token: "$.token"
+  test-yedek:
+    rol: sahip
+    giris:
+      uc: "POST /identity/api/auth/login"
+      govde: { email: test@example.com, password: "${CRAPI_KULLANICI1_PAROLA}" }
+      token: "$.token"
+  pogba-yedek:
+    rol: diger
+    giris:
+      uc: "POST /identity/api/auth/login"
+      govde: { email: pogba006@example.com, password: "${CRAPI_KULLANICI2_PAROLA}" }
+      token: "$.token"

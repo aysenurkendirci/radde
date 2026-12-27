@@ -1,0 +1,13 @@
+# Hadrian v1.0.0, crAPI. JWT'ler çalışma anında yerel ortam değişkenlerinden okunur.
+method: bearer
+location: header
+
+roles:
+  admin:
+    token: "${CRAPI_ADMIN_TOKEN}"
+  user:
+    token: "${CRAPI_USER_TOKEN}"
+  user2:
+    token: "${CRAPI_USER2_TOKEN}"
+  anonymous:
+    token: ""

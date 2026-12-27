@@ -134,3 +134,8 @@ yaklaşık 45 dakikada yazıldı (keşif dahil). Sürenin çoğu kodlamaya deği
 - Kurallar VAmPI'nin kaynak kodu görülerek yazıldı; kara kutu bir hedefte yetki kuralını çıkarmak daha
   uzun sürer ve eksik kalabilir.
 - Doğruluk, açığın kuralı üzerinden eşleştirildi: bir kuraldaki her ihlal o kuralın açığına sayıldı.
+
+## crAPI
+
+crAPI'nin yerel, salt-okunur ölçümleri ve bu deneyin kapsam sınırları ayrı rapordadır:
+[`deney4-crapi.md`](./deney4-crapi.md).

@@ -1,0 +1,78 @@
+{
+  "aciklar": [
+    {
+      "kod": "C-01",
+      "ad": "Başka kullanıcının araç konumunu görüntüleme",
+      "sinif": "BOLA",
+      "kural": "arac.konum",
+      "duzeltilmis": false,
+      "kapsam": "kural var",
+      "acikli_ihlal": 2,
+      "acikli_ihlal_tekil": 1,
+      "raporlanan_sinif": [
+        "BFLA"
+      ]
+    },
+    {
+      "kod": "C-02",
+      "ad": "Başka kullanıcının mekanik raporunu görüntüleme",
+      "sinif": "BOLA",
+      "kural": "rapor.goruntule",
+      "duzeltilmis": false,
+      "kapsam": "kural var",
+      "acikli_ihlal": 2,
+      "acikli_ihlal_tekil": 1,
+      "raporlanan_sinif": [
+        "BFLA"
+      ]
+    }
+  ],
+  "belgelenen": 2,
+  "kural_yazilabilen": 2,
+  "bulunan": [
+    "C-01",
+    "C-02"
+  ],
+  "ayirt_edilemeyen": [],
+  "yanlis_sinif": [
+    "C-01",
+    "C-02"
+  ],
+  "recall_kapsanan": 1.0,
+  "recall_hepsi": 1.0,
+  "denenemedi": {
+    "acikli": 0
+  },
+  "uygulama": "OWASP crAPI",
+  "surum": "1.1.6-rc8 (yerel kurulum; kullanıcı tarafından sağlanır)",
+  "hedef": "http://127.0.0.1:8888",
+  "radde": "0.1.0",
+  "kurallar": "ornekler/deney4/crapi.yaml",
+  "kural_sayisi": 2,
+  "kombinasyon": 12,
+  "yontem": "kod+govde+okuma",
+  "calisma": {
+    "acikli": {
+      "istek": 42,
+      "sure_sn": 4.58
+    }
+  },
+  "yetki_disi": [
+    "C-07: admin video silme (yıkıcı; bu çalıştırmada kapsam dışı)",
+    "C-14: kimlik doğrulamasız uç (mevcut kural biçimi oturum açmış rollerle sınırlı)"
+  ],
+  "kontrol_kurallari": [],
+  "bulgular": {
+    "acikli": [
+      "arac.konum/diger/baskasi/-",
+      "arac.konum/diger/kendisi/-",
+      "rapor.goruntule/diger/baskasi/-",
+      "rapor.goruntule/diger/kendisi/-"
+    ]
+  },
+  "siniflar": {
+    "acikli": {
+      "BFLA": 4
+    }
+  }
+}

@@ -5,17 +5,21 @@ Uygulama yerelde, Docker ile ve yalnızca 127.0.0.1'e bağlı çalıştırılır
 modda taranır: açıklı ve (destekliyorsa) düzeltilmiş. Bulgular uygulamanın belgelenmiş yetki açıklarıyla
 kural adı üzerinden eşleştirilir.
 
-Kullanım (repo kökünden, Docker çalışıyor):
+Kullanım (repo kökünden; VAmPI için Docker, crAPI için yerel servis çalışıyor):
 
-    export VAMPI_NAME1_PAROLA=... VAMPI_NAME2_PAROLA=... VAMPI_ADMIN_PAROLA=...
-    python deneyler/deney4.py          # docs/deneyler/deney4.json ve deney4.md'yi yazar
+    python deneyler/deney4.py          # VAmPI: docs/deneyler/deney4.json ve deney4.md
+    python deneyler/deney4.py --crapi  # crAPI: docs/deneyler/deney4-crapi.*
 
-Parolalar VAmPI'nin örnek kullanıcılarınındır (docs/deneyler/deney4.md, "Hazırlık"). Ölçüm fonksiyonu
-(``olc``) saf; tests/test_deney4.py sınar.
+crAPI yerelde ayrıca çalışıyorsa, ``--crapi`` yalnızca iki GET tabanlı BOLA kuralını tarar;
+video silme kuralını çalıştırmaz. Rapor ``docs/deneyler/deney4-crapi.*`` dosyalarına yazılır.
+
+VAmPI kullanıcıları için parola notları docs/deneyler/deney4.md'de; crAPI ön koşulları
+docs/deneyler/crapi-hazirlik.md'de. Ölçüm fonksiyonu (``olc``) saf; tests/test_deney4.py sınar.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -23,8 +27,10 @@ import sys
 import time
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 KOK = Path(__file__).resolve().parents[1]
 
@@ -34,6 +40,29 @@ VAMPI_ADRES = "http://127.0.0.1:5002"
 VAMPI_KONTEYNER = "radde-deney4-vampi"
 VAMPI_PAROLALARI = ("VAMPI_NAME1_PAROLA", "VAMPI_NAME2_PAROLA", "VAMPI_ADMIN_PAROLA")
 EN_FAZLA_DENEME = 3  # VAmPI'nin /createdb'si arada bir 500 veriyor (örnek kitap başlığı çakışması)
+CRAPI_ADRES = "http://127.0.0.1:8888"
+CRAPI_PAROLALARI = ("CRAPI_KULLANICI1_PAROLA", "CRAPI_KULLANICI2_PAROLA", "CRAPI_ADMIN_PAROLA")
+CRAPI_OKUMA_KURALLARI = ("arac.konum", "rapor.goruntule")
+CRAPI_YETKI_DISI = [
+    "C-07: admin video silme (yıkıcı; bu çalıştırmada kapsam dışı)",
+    "C-14: kimlik doğrulamasız uç (mevcut kural biçimi oturum açmış rollerle sınırlı)",
+]
+CRAPI_ACIKLARI: list[dict[str, Any]] = [
+    {
+        "kod": "C-01",
+        "ad": "Başka kullanıcının araç konumunu görüntüleme",
+        "sinif": "BOLA",
+        "kural": "arac.konum",
+        "duzeltilmis": False,
+    },
+    {
+        "kod": "C-02",
+        "ad": "Başka kullanıcının mekanik raporunu görüntüleme",
+        "sinif": "BOLA",
+        "kural": "rapor.goruntule",
+        "duzeltilmis": False,
+    },
+]
 
 # VAmPI README'sindeki yetkiyle ilgili açıklar. "kural": eşleşen kural adı (yoksa kural yazılamadı).
 # "duzeltilmis": vulnerable=0 modunda da var mı (VAmPI bu açığı bayrağa bağlamamış).
@@ -276,6 +305,73 @@ def vampi_calistir() -> dict[str, Any]:
     return sonuc
 
 
+def _crapi_okuma_kurallari(kurallar):
+    secilen = tuple(k for k in kurallar.kurallar if k.ad in CRAPI_OKUMA_KURALLARI)
+    bulunan = {k.ad for k in secilen}
+    if bulunan != set(CRAPI_OKUMA_KURALLARI):
+        raise RuntimeError(f"crAPI salt-okunur kuralları eksik: {', '.join(sorted(set(CRAPI_OKUMA_KURALLARI) - bulunan))}")
+    if any(k.uc is None or k.uc.split(" ", 1)[0] != "GET" for k in secilen):
+        raise RuntimeError("crAPI salt-okunur tarama kapsamına GET dışı bir kural girdi")
+    return replace(kurallar, kurallar=secilen)
+
+
+def _crapi_adresini_dogrula(adres: str) -> None:
+    ayrismis = urlsplit(adres)
+    if ayrismis.scheme != "http" or ayrismis.hostname not in {"127.0.0.1", "localhost"}:
+        raise RuntimeError("crAPI hedefi yalnızca http://127.0.0.1 veya http://localhost olabilir")
+
+
+def crapi_calistir() -> dict[str, Any]:
+    from radde import __version__
+    from radde.istemci import Istemci
+    from radde.karsilastir import VARSAYILAN_YONTEM, YONTEMLER, karar_fonksiyonu
+    from radde.kural import yukle
+    from radde.oturum import Oturumlar
+    from radde.yapilandirma import yukle as hedef_yukle
+    from radde.yurutucu import tara
+
+    kural_dosyasi = "ornekler/deney4/crapi.yaml"
+    kurallar = yukle(KOK / kural_dosyasi)
+    kurallar = _crapi_okuma_kurallari(kurallar)
+    yap = hedef_yukle(
+        KOK / "ornekler" / "deney4" / "hedef-crapi.yaml",
+        ortam=os.environ,
+        roller=kurallar.roller,
+    )
+    _crapi_adresini_dogrula(yap.hedef.adres)
+    if yap.hedef.sifirla:
+        raise RuntimeError("crAPI salt-okunur ölçümünde hedef sıfırlama ucu kullanılamaz")
+
+    oturumlar = Oturumlar(Istemci(yap.hedef), yap)
+    oturumlar.hepsi_giris()
+    basla = time.monotonic()
+    rapor = tara(
+        kurallar,
+        oturumlar,
+        kural_dosyasi=kural_dosyasi,
+        karar=karar_fonksiyonu(VARSAYILAN_YONTEM, kurallar, oturumlar),
+        karsilastirma_yontemi=YONTEMLER[VARSAYILAN_YONTEM],
+    )
+    sure = round(time.monotonic() - basla, 2)
+    sonuc = olc(rapor, None, CRAPI_ACIKLARI, [])
+    sonuc.update(
+        uygulama="OWASP crAPI",
+        surum="1.1.6-rc8 (yerel kurulum; kullanıcı tarafından sağlanır)",
+        hedef=yap.hedef.adres,
+        radde=__version__,
+        kurallar=kural_dosyasi,
+        kural_sayisi=len(kurallar.kurallar),
+        kombinasyon=len(rapor["harita"]),
+        yontem=VARSAYILAN_YONTEM,
+        calisma={"acikli": {"istek": rapor["tarama"]["istek_sayisi"], "sure_sn": sure}},
+        yetki_disi=CRAPI_YETKI_DISI,
+        kontrol_kurallari=[],
+        bulgular={"acikli": sorted(b["parmak_izi"] for b in rapor["bulgular"])},
+        siniflar={"acikli": dict(sorted(Counter(b["sinif"] for b in rapor["bulgular"]).items()))},
+    )
+    return sonuc
+
+
 # ---------------------------------------------------------------- rapor
 
 
@@ -367,6 +463,61 @@ def markdown(s: Mapping[str, Any]) -> str:
     return "\n".join(satirlar).rstrip() + "\n"
 
 
+def crapi_markdown(s: Mapping[str, Any]) -> str:
+    satirlar = [
+        "# Deney 4: OWASP crAPI (yerel, salt-okunur kontroller)",
+        "",
+        "> Bu dosya `python deneyler/deney4.py --crapi` ile üretilir.",
+        "",
+        f"**Ortam:** radde {s['radde']} · crAPI {s['surum']} · hedef `{s['hedef']}` · "
+        f"kurallar `{s['kurallar']}` ({s['kural_sayisi']} kural, {s['kombinasyon']} kombinasyon) · "
+        f"yöntem `{s['yontem']}` · istek {s['calisma']['acikli']['istek']} · "
+        f"süre {s['calisma']['acikli']['sure_sn']:.2f} sn",
+        "",
+        "## Özet",
+        "",
+        "| Ölçüt | Değer |",
+        "|---|---|",
+        f"| Belgelenmiş ve kapsamdaki yetki açığı | {s['belgelenen']} |",
+        f"| Kuralı yazılabilen | {s['kural_yazilabilen']} |",
+        f"| Bulunan | {len(s['bulunan'])} ({', '.join(s['bulunan']) or '—'}) |",
+        f"| Recall (kuralı yazılabilenler) | {_yuzde(s['recall_kapsanan'])} |",
+        f"| Denenemeyen hücre | {s['denenemedi']['acikli']} |",
+        "",
+        "## Açıklar",
+        "",
+        "| Kod | Açık | Belgelenen sınıf | Raporlanan sınıf | Kural | İhlal hücresi | Sonuç |",
+        "|---|---|---|---|---|---:|---|",
+    ]
+    for a in s["aciklar"]:
+        sonuc = "bulundu" if a["kod"] in s["bulunan"] else "bulunamadı"
+        satirlar.append(
+            f"| {a['kod']} | {a['ad']} | {a['sinif']} | {', '.join(a['raporlanan_sinif']) or '—'} | "
+            f"`{a['kural']}` | {a['acikli_ihlal']} | {sonuc} |"
+        )
+    satirlar += [
+        "",
+        "## Kapsam sınırı",
+        "",
+        "- Yalnızca `arac.konum` ve `rapor.goruntule` GET kuralları tarandı.",
+        "- crAPI C-07 video silme kuralı yıkıcı olduğu için hiç çalıştırılmadı; C-14 kimliksiz uç mevcut "
+        "oturum açmış rol modeliyle ölçülemiyor.",
+        "- Rapor kuralının 6 hücresini hazırlarken `contact_mechanic` POST ucu çağrılır; başarılı istekler "
+        "yeni mekanik raporu kayıtları oluşturdu.",
+        "- Bu kurulum için düzeltilmiş crAPI modu kullanılmadı; düzeltilmiş sürümle yanlış alarm ölçülmedi.",
+        "",
+        "## Bulgular",
+        "",
+        "Sınıflar: " + (", ".join(f"{k} {v}" for k, v in s["siniflar"]["acikli"].items()) or "yok"),
+        "",
+    ]
+    satirlar += [f"- `{p}`" for p in s["bulgular"]["acikli"]] or ["- yok"]
+    satirlar += ["", "Kapsam dışı:", ""]
+    satirlar += [f"- {neden}" for neden in s["yetki_disi"]]
+    satirlar.append("")
+    return "\n".join(satirlar)
+
+
 _YORUM = """## Hazırlık
 
 Docker çalışırken repo kökünden:
@@ -436,13 +587,27 @@ yaklaşık 45 dakikada yazıldı (keşif dahil). Sürenin çoğu kodlamaya deği
 - Kurallar VAmPI'nin kaynak kodu görülerek yazıldı; kara kutu bir hedefte yetki kuralını çıkarmak daha
   uzun sürer ve eksik kalabilir.
 - Doğruluk, açığın kuralı üzerinden eşleştirildi: bir kuraldaki her ihlal o kuralın açığına sayıldı.
+
+## crAPI
+
+crAPI'nin yerel, salt-okunur ölçümleri ve bu deneyin kapsam sınırları ayrı rapordadır:
+[`deney4-crapi.md`](./deney4-crapi.md).
 """
 
 
 def main() -> None:
-    sonuc = vampi_calistir()
+    parser = argparse.ArgumentParser(description="Deney 4: yerel yetki ölçümleri")
+    parser.add_argument("--crapi", action="store_true", help="yerel crAPI'de salt-okunur kuralları çalıştır")
+    args = parser.parse_args()
+    sonuc = crapi_calistir() if args.crapi else vampi_calistir()
     klasor = KOK / "docs" / "deneyler"
     klasor.mkdir(parents=True, exist_ok=True)
+    if args.crapi:
+        (klasor / "deney4-crapi.json").write_text(
+            json.dumps(sonuc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        (klasor / "deney4-crapi.md").write_text(crapi_markdown(sonuc), encoding="utf-8", newline="\n")
+        return
     # newline="\n": Windows'ta da LF yazılsın, betiği yeniden çalıştırmak gereksiz fark üretmesin.
     (klasor / "deney4.json").write_text(
         json.dumps(sonuc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"

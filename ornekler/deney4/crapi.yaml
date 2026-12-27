@@ -1,0 +1,62 @@
+# T42 · Deney 4: crAPI kuralları (docs/deneyler/deney4.md). Motor koduna dokunmadan yazıldı.
+# Hedef: ornekler/deney4/hedef-crapi.yaml (crAPI v1.1.6-rc8, yalnızca 127.0.0.1).
+#
+# crAPI'nin belgelediği yetki açıkları (crAPI deposu, docs/challenges.md):
+#   C-01 BOLA  başka kullanıcının aracının konumu          -> arac.konum
+#   C-02 BOLA  başka kullanıcının mekanik raporu           -> rapor.goruntule
+#   C-07 BFLA  başka kullanıcının videosunu silmek         -> video.admin_sil
+#   C-14       kimlik doğrulaması yapmayan uç              -> kural yazılamadı: Radde her isteği giriş
+#              yapmış bir rolle atar, kimliksiz istek kural biçiminde yazılamaz.
+#
+# Biçim zorlamaları:
+# - crAPI giriş yanıtında kullanıcı kimliği yok; sahiplik rol ayrımıyla modellenir (hedef-crapi.yaml).
+#   "diger" rolünün yaptığı ihlal BOLA'dır ama motor onu rol farkı olarak BFLA sınıfında raporlar (VAmPI'deki gibi).
+# - Araç API'den JSON ile oluşturulamıyor; seeded `test@example.com` aracının listesi okunur ve ID yanıtından alınır.
+# - Mekanik raporunun gövdesindeki VIN crAPI'nin TestUsers.java seed hesabı `test@example.com` içindir.
+# - video.admin_sil yıkıcıdır ve geri alınamaz. deneyler/deney4.py --crapi bu kuralı kapsam dışı bırakır.
+#
+# - rapor.goruntule hazırlığı her hücrede bir mekanik raporu oluşturmayı dener (toplam 6 hücre).
+#
+# Ön koşul: crAPI'nin TestUsers.java seed verisi yüklü olmalı (hedef-crapi.yaml).
+
+roller: [sahip, diger, admin]
+
+kaynaklar:
+  arac:
+    olustur: { uc: "GET /identity/api/v2/vehicle/vehicles", rol: sahip, id: "$[0].uuid" }
+
+  rapor:
+    olustur:
+      uc: "POST /workshop/api/merchant/contact_mechanic"
+      rol: sahip
+      id: "$.response_from_mechanic_api.id"
+      govde:
+        mechanic_code: TRAC_JHN
+        problem_details: Radde deney 4
+        vin: 8IGEF39BZUJ159285   # TestUsers.java içindeki test@example.com seed aracı
+        mechanic_api: http://127.0.0.1:8888/workshop/api/mechanic/receive_report   # web arayüzünün gönderdiği
+        repeat_request_if_failed: false
+        number_of_repeats: 1
+
+  video:
+    olustur: { uc: "GET /identity/api/v2/user/dashboard", rol: sahip, id: "$.video_id" }
+
+kurallar:
+  # Aracın konumunu yalnızca sahibi (ve admin) görür (crAPI C-01).
+  - kaynak: arac
+    islem: konum
+    uc: "GET /identity/api/v2/vehicle/{id}/location"
+    izin: [{ rol: sahip }, { rol: admin }]
+
+  # Mekanik raporunu yalnızca raporu açan (ve admin) görür (crAPI C-02).
+  - kaynak: rapor
+    islem: goruntule
+    uc: "GET /workshop/api/mechanic/mechanic_report?report_id={id}"
+    izin: [{ rol: sahip }, { rol: admin }]
+
+  # Admin video silme ucunu yalnızca admin kullanır (crAPI C-07). Yıkıcı; --crapi çalıştırıcısı atlar.
+  - kaynak: video
+    islem: admin_sil
+    uc: "DELETE /identity/api/v2/admin/videos/{id}"
+    basari: { kod: [200, 204] }
+    izin: { rol: admin }
