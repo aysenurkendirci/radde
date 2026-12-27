@@ -1,6 +1,6 @@
 {
   "radde": "0.1.0",
-  "kurallar": "ornekler/kurallar/demo-tam.yaml",
+  "kurallar": "ornekler/deney3/demo-tam.yaml",
   "mod": "duzeltilmis",
   "yontem": "kod+govde+okuma",
   "rol_sayisi": [

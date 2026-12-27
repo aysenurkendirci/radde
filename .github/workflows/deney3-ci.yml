@@ -1,5 +1,5 @@
 # Deney 3 (T41 2/2): CI'da tarama kapasitesi. Kapıyla (radde-kapisi.yml) aynı ortamda düzeltilmiş demo API'yi
-# ornekler/kurallar/demo-tam.yaml ile farklı hız sınırlarında tarar; süre, istek sayısı ve gerçek istek/sn'yi
+# ornekler/deney3/demo-tam.yaml (ölçümün kural seti) ile farklı hız sınırlarında tarar; süre, istek sayısı ve gerçek istek/sn'yi
 # iş özetine ve "deney3-ci-<hız>" artefaktına yazar. Sonuçlar docs/deneyler/deney3.md'ye işlenir.
 #
 # Her PR'da çalışmaz: elle (Actions → "Deney 3 CI ölçümü" → Run workflow) ya da bu dosya değiştiğinde.
@@ -77,7 +77,7 @@ jobs:
           basla=$(date +%s.%N)
           set +e
           docker run --rm --network host -v "$PWD:/calisma" --env-file .env radde \
-            tara --hedef olcum/hedef.yaml --kurallar ornekler/kurallar/demo-tam.yaml \
+            tara --hedef olcum/hedef.yaml --kurallar ornekler/deney3/demo-tam.yaml \
             --cikti olcum --en-az-denenen 100 2>&1 | grep -v '^  \[' | tee olcum/tara.log
           kod=${PIPESTATUS[0]}
           set -e

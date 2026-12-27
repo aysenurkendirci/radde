@@ -5,7 +5,10 @@
     "B-02",
     "B-03",
     "B-04",
+    "B-05",
+    "B-06",
     "B-07",
+    "B-08",
     "D-01",
     "D-02",
     "D-03",
@@ -13,7 +16,9 @@
     "D-05",
     "D-06",
     "F-01",
+    "F-03",
     "F-04",
+    "F-05",
     "F-06"
   ],
   "kuralla_bulunan": [
@@ -21,39 +26,38 @@
     "B-02",
     "B-03",
     "B-04",
+    "B-05",
+    "B-06",
     "B-07",
+    "B-08",
     "D-01",
     "D-02",
     "D-03",
     "D-04",
     "D-05",
     "D-06",
-    "F-04"
-  ],
-  "yalniz_kesifle_bulunan": [
     "F-01",
+    "F-03",
+    "F-04",
+    "F-05",
     "F-06"
   ],
+  "yalniz_kesifle_bulunan": [],
   "bulunamayan": [
-    "B-05",
-    "B-06",
-    "B-08",
-    "F-02",
-    "F-03",
-    "F-05"
+    "F-02"
   ],
-  "recall": 0.7,
-  "recall_yalniz_kural": 0.6,
+  "recall": 0.95,
+  "recall_yalniz_kural": 0.95,
   "sinif": {
     "BOLA": {
       "toplam": 8,
-      "bulunan": 5,
-      "recall": 0.625
+      "bulunan": 8,
+      "recall": 1.0
     },
     "BFLA": {
       "toplam": 6,
-      "bulunan": 3,
-      "recall": 0.5
+      "bulunan": 5,
+      "recall": 0.833
     },
     "DURUM": {
       "toplam": 6,
@@ -62,30 +66,37 @@
     }
   },
   "bulgu": {
-    "acikli": 41,
+    "acikli": 53,
     "duzeltilmis": 0
   },
-  "dogru_bulgu": 41,
+  "dogru_bulgu": 53,
   "yanlis_alarm": {
     "acikli_aciklanamayan": [],
     "duzeltilmis": []
   },
   "precision": 1.0,
   "yanlis_alarm_orani": 0.0,
-  "duzeltilmis_yasak_hucre": 218,
+  "duzeltilmis_yasak_hucre": 237,
   "kapsanabilir": [
     "B-01",
     "B-02",
     "B-03",
     "B-04",
+    "B-05",
+    "B-06",
     "B-07",
+    "B-08",
     "D-01",
     "D-02",
     "D-03",
     "D-04",
     "D-05",
     "D-06",
-    "F-04"
+    "F-01",
+    "F-03",
+    "F-04",
+    "F-05",
+    "F-06"
   ],
   "recall_kapsanabilir": 1.0,
   "ablasyon": {
@@ -110,9 +121,24 @@
         "kendisine": 6,
         "baska_ya_da_coklu": 0
       },
+      "B-05": {
+        "bulgu": 2,
+        "kendisine": 2,
+        "baska_ya_da_coklu": 0
+      },
+      "B-06": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
       "B-07": {
         "bulgu": 1,
         "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "B-08": {
+        "bulgu": 2,
+        "kendisine": 2,
         "baska_ya_da_coklu": 0
       },
       "D-01": {
@@ -145,14 +171,34 @@
         "kendisine": 1,
         "baska_ya_da_coklu": 0
       },
+      "F-01": {
+        "bulgu": 2,
+        "kendisine": 2,
+        "baska_ya_da_coklu": 0
+      },
+      "F-03": {
+        "bulgu": 2,
+        "kendisine": 2,
+        "baska_ya_da_coklu": 0
+      },
       "F-04": {
+        "bulgu": 1,
+        "kendisine": 1,
+        "baska_ya_da_coklu": 0
+      },
+      "F-05": {
+        "bulgu": 2,
+        "kendisine": 2,
+        "baska_ya_da_coklu": 0
+      },
+      "F-06": {
         "bulgu": 1,
         "kendisine": 1,
         "baska_ya_da_coklu": 0
       }
     },
-    "tekil_birlesim": 39,
-    "hepsi_acik": 41,
+    "tekil_birlesim": 51,
+    "hepsi_acik": 53,
     "yalniz_tekilde": [],
     "bilesik": [
       {
@@ -187,10 +233,10 @@
     "motor": "radde 0.1.0",
     "kural_dosyasi": "ornekler/kurallar/demo-tam.yaml",
     "yontem": "kod+govde+okuma",
-    "kombinasyon": 294,
+    "kombinasyon": 327,
     "istek": {
-      "acikli": 2555,
-      "duzeltilmis": 2529
+      "acikli": 2639,
+      "duzeltilmis": 2608
     }
   },
   "aciklar": [
@@ -226,14 +272,14 @@
       "kod": "B-05",
       "sinif": "BOLA",
       "uc": "GET /kullanicilar/{id}",
-      "kural": false,
+      "kural": true,
       "kesif": false
     },
     {
       "kod": "B-06",
       "sinif": "BOLA",
       "uc": "PATCH /urunler/{id}",
-      "kural": false,
+      "kural": true,
       "kesif": false
     },
     {
@@ -247,14 +293,14 @@
       "kod": "B-08",
       "sinif": "BOLA",
       "uc": "PATCH /kullanicilar/{id}",
-      "kural": false,
+      "kural": true,
       "kesif": false
     },
     {
       "kod": "F-01",
       "sinif": "BFLA",
       "uc": "GET /admin/kullanicilar",
-      "kural": false,
+      "kural": true,
       "kesif": true
     },
     {
@@ -268,7 +314,7 @@
       "kod": "F-03",
       "sinif": "BFLA",
       "uc": "POST /urunler",
-      "kural": false,
+      "kural": true,
       "kesif": false
     },
     {
@@ -282,14 +328,14 @@
       "kod": "F-05",
       "sinif": "BFLA",
       "uc": "PATCH /admin/kullanicilar/{id}/rol",
-      "kural": false,
+      "kural": true,
       "kesif": false
     },
     {
       "kod": "F-06",
       "sinif": "BFLA",
       "uc": "GET /admin/raporlar/satis",
-      "kural": false,
+      "kural": true,
       "kesif": true
     },
     {

@@ -59,7 +59,7 @@ Windows ve macOS'ta Docker Desktop için ağ ayarı: `docs/motor-docker.md`.
 Sunumdan önce iki dal hazırlayın, PR'ı sunumda açın:
 
 1. `main`'den bir dal açıp `demo-api/app/durum.py`'de müşterinin iptal edebildiği durumlara `"kargolandi"` ekleyin (kasıtlı açık). PR'ı **taslak** olarak açın, başlığa "BİRLEŞTİRİLMEYECEK" yazın.
-2. Kapı ~1,5 dakikada **kırmızı** yanar. Kapı tam kural setiyle (294 kombinasyon) taradığı halde PR yorumunda tek bulgu çıkar: `siparis.iptal/musteri/kendisi/kargolandi` (DURUM, yüksek).
+2. Kapı ~1,5 dakikada **kırmızı** yanar. Kapı tam kural setiyle (327 kombinasyon) taradığı halde PR yorumunda tek bulgu çıkar: `siparis.iptal/musteri/kendisi/kargolandi` (DURUM, yüksek).
 3. Aynı dala açığı geri alan commit'i atın: kapı **yeşile** döner, yorum güncellenir.
 4. Sunumdan sonra PR'ı kapatın ve dalı silin.
 

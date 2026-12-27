@@ -135,9 +135,10 @@ def test_durumlu_ust_kaynakta_once_durumu_zorunlu():
         ayristir(veri)
 
 
-@pytest.mark.parametrize(("dosya", "hucre"), [("siparis.yaml", 168), ("demo-tam.yaml", 294)])
+# demo-tam.yaml #59 ile genişledi; öncesi Deney 3 için ornekler/deney3/demo-tam.yaml'da sabit.
+@pytest.mark.parametrize(("dosya", "hucre"), [("kurallar/siparis.yaml", 168), ("deney3/demo-tam.yaml", 294)])
 def test_mevcut_kural_dosyalari_degismedi(dosya, hucre):
-    ks = yukle(KOK / "ornekler" / "kurallar" / dosya)
+    ks = yukle(KOK / "ornekler" / dosya)
     assert not any(t.durumsuz for t in ks.tanimlar.values())
     assert len(tum_kombinasyonlar(ks)) == hucre
 

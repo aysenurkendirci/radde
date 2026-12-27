@@ -158,7 +158,10 @@
       "B-02",
       "B-03",
       "B-04",
+      "B-05",
+      "B-06",
       "B-07",
+      "B-08",
       "D-01",
       "D-02",
       "D-03",
@@ -166,36 +169,45 @@
       "D-05",
       "D-06",
       "F-01",
+      "F-03",
       "F-04",
+      "F-05",
       "F-06"
     ],
-    "recall": 0.7,
+    "recall": 0.95,
     "kuralla_bulunan": [
       "B-01",
       "B-02",
       "B-03",
       "B-04",
+      "B-05",
+      "B-06",
       "B-07",
+      "B-08",
       "D-01",
       "D-02",
       "D-03",
       "D-04",
       "D-05",
       "D-06",
-      "F-04"
+      "F-01",
+      "F-03",
+      "F-04",
+      "F-05",
+      "F-06"
     ],
-    "recall_yalniz_kural": 0.6,
+    "recall_yalniz_kural": 0.95,
     "precision": 1.0,
     "sinif": {
       "BOLA": {
         "toplam": 8,
-        "bulunan": 5,
-        "recall": 0.625
+        "bulunan": 8,
+        "recall": 1.0
       },
       "BFLA": {
         "toplam": 6,
-        "bulunan": 3,
-        "recall": 0.5
+        "bulunan": 5,
+        "recall": 0.833
       },
       "DURUM": {
         "toplam": 6,
@@ -209,32 +221,31 @@
       "B-01",
       "B-02",
       "B-04",
+      "B-05",
+      "B-06",
+      "B-08",
       "D-04",
       "D-05",
       "D-06",
       "F-01",
       "F-06"
     ],
-    "yalniz_hadrian": [
-      "B-05",
-      "B-06",
-      "B-08"
-    ],
+    "yalniz_hadrian": [],
     "yalniz_radde": [
       "B-03",
       "B-07",
       "D-01",
       "D-02",
       "D-03",
-      "F-04"
-    ],
-    "hicbiri": [
-      "F-02",
       "F-03",
+      "F-04",
       "F-05"
     ],
-    "birlesim_recall": 0.85,
-    "birlesim_recall_yalniz_kural": 0.85
+    "hicbiri": [
+      "F-02"
+    ],
+    "birlesim_recall": 0.95,
+    "birlesim_recall_yalniz_kural": 0.95
   },
   "acik_bulgulari": {
     "B-01": [
@@ -293,9 +304,9 @@
       "duzeltilmis": 691
     },
     "radde_istek": {
-      "acikli": 2555,
-      "duzeltilmis": 2529
+      "acikli": 2639,
+      "duzeltilmis": 2608
     },
-    "radde_kombinasyon": 294
+    "radde_kombinasyon": 327
   }
 }

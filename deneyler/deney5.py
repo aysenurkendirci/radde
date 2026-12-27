@@ -513,9 +513,9 @@ def markdown(s: dict[str, Any], aciklar: list[Mapping[str, Any]]) -> str:
         "",
         *TARTISMA.format(
             ikisi=", ".join(k["ikisi"]),
-            yalniz_h=", ".join(k["yalniz_hadrian"]),
-            yalniz_r=", ".join(k["yalniz_radde"]),
-            hicbiri=", ".join(k["hicbiri"]),
+            yalniz_h=", ".join(k["yalniz_hadrian"]) or "yok",
+            yalniz_r=", ".join(k["yalniz_radde"]) or "yok",
+            hicbiri=", ".join(k["hicbiri"]) or "yok",
             birlesim=_yuzde(k["birlesim_recall"]),
             h_istek=o["toplam_istek"]["acikli"],
             r_istek=o["radde_istek"]["acikli"],
@@ -551,10 +551,11 @@ TARTISMA = """## Yöntem
 
 ## Tartışma
 
-- **İki araç farklı açıkları buluyor.** İkisinin birlikte bulduğu: {ikisi}. Yalnız Hadrian: {yalniz_h}. Bunlar durumsuz
-  ve başlangıçta var olan kayıtlardaki (kullanıcı, ürün) BOLA açıkları; Radde'nin demo kural setinde bu uçlar yok (#59).
-  Yalnız Radde: {yalniz_r}. Bunlar kaydın belirli bir durumda olmasını gerektiren açıklar. Hiçbiri: {hicbiri}.
-  Birlikte kullanıldıklarında recall {birlesim}.
+- **İki aracın bulduğu açıklar.** İkisinin birlikte bulduğu: {ikisi}. Yalnız Hadrian: {yalniz_h}.
+  Yalnız Radde: {yalniz_r}. Hiçbiri: {hicbiri}. Birlikte kullanıldıklarında recall {birlesim}.
+  #59'dan önce durumsuz ve başlangıçta var olan kayıtlardaki (kullanıcı, ürün) BOLA açıkları (B-05, B-06, B-08) yalnız
+  Hadrian'daydı: kural biçimi bu kaynakları yazamıyordu. Biçim genişleyince Radde de buluyor. Radde'nin tek başına
+  bulduklarının çoğu kaydın belirli bir durumda olmasını gerektiren açıklar.
 - **Hadrian'ın DURUM bulguları rastlantısal.** D-04 ve D-05, Hadrian'ın kendi isteklerinin iade 1'i sırayla `acildi` ve
   `onaylandi` durumlarından geçirmesiyle; D-06, Hadrian'ın sipariş 1'i önce iptal edip (`/iptal`, `/odeme`'den önce
   sıralanıyor) sonra ödemesiyle bulundu. Üçü de "BFLA - yönetici ucuna erişim" (API5) olarak raporlandı; durum

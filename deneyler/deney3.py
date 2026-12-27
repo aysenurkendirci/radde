@@ -3,9 +3,9 @@
 Soru: tarama süresi ve istek sayısı rol, kural (uç) ve durum sayısıyla nasıl büyür; CI'da kaç dakika sürer?
 
 Demo API uygulamanın içinden (ağ olmadan, bellekte SQLite) **düzeltilmiş** modda çalıştırılır ve
-``ornekler/kurallar/demo-tam.yaml`` ile taranır. İstek sayıları her çalıştırmada aynıdır; süreler makineye
-bağlı olduğu için JSON'a yazılmaz. CI süresi, ``radde kapısı`` işinin GitHub'daki ölçülen adım sürelerinden
-(``CI_OLCUMLERI``) kurulan modelle hesaplanır.
+``ornekler/deney3/demo-tam.yaml`` (ölçümün yapıldığı, #59 öncesi tam kural seti) ile taranır. İstek
+sayıları her çalıştırmada aynıdır; süreler makineye bağlı olduğu için JSON'a yazılmaz. CI süresi,
+``radde kapısı`` işinin GitHub'daki ölçülen adım sürelerinden (``CI_OLCUMLERI``) kurulan modelle hesaplanır.
 
 - **Kural sayısı:** her kural tek başına taranır; toplamın tam taramayla aynı olduğu (toplanabilirlik) denetlenir.
 - **Rol sayısı:** demo API'nin üç rolü de durum makinesinde gerekli (müşteri oluşturur, satıcı kargolar, admin
@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any
 
 KOK = Path(__file__).resolve().parents[1]
-KURAL_DOSYASI = "ornekler/kurallar/demo-tam.yaml"
+KURAL_DOSYASI = "ornekler/deney3/demo-tam.yaml"  # #59 öncesi demo-tam.yaml, 294 kombinasyon
 HEDEF_DOSYASI = "ornekler/hedef-demo.yaml"
 SANAL_KAYNAKLAR = ("musteri", "satici", "admin")  # sırayla kopyalanan roller
 ROL_SAYILARI = (3, 4, 5, 6)
@@ -56,7 +56,7 @@ GIRIS = ("POST", "/auth/giris")  # hedef-demo.yaml: kullanıcıların giriş ucu
 CI_HIZ = 10
 
 # Yüksek hızlarda CI kapasitesi: .github/workflows/deney3-ci.yml (#62), çalıştırma 51652766010. Kapıyla aynı
-# ortam, düzeltilmiş demo API, ornekler/kurallar/demo-tam.yaml, --en-az-denenen 100 (üçünde de çıkış 0, 0 bulgu).
+# ortam, düzeltilmiş demo API, ornekler/deney3/demo-tam.yaml, --en-az-denenen 100 (üçünde de çıkış 0, 0 bulgu).
 # "istek_sn": motorun rapordaki süresiyle gerçek istek/sn; "tara_sn" ve "is_sn" GitHub'ın adım süreleri.
 CI_HIZ_OLCUMLERI: list[dict[str, Any]] = [
     {"hiz": 10, "istek": 2530, "tara_sn": 254, "is_sn": 300, "istek_sn": 10.0},

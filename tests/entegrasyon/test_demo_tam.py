@@ -1,7 +1,7 @@
 """T39 (1/2): demo API'nin tam kural dosyası (ornekler/kurallar/demo-tam.yaml).
 
 - Düzeltilmiş sürümde hiç bulgu, kısıtlı ya da denenemeyen hücre çıkmamalı (yanlış alarm yok).
-- Açıklı sürümde dosyanın kapsadığı 12 açığın hepsi bulunmalı ve her bulgu bilinen bir açıkla
+- Açıklı sürümde dosyanın kapsadığı 19 açığın hepsi bulunmalı ve her bulgu bilinen bir açıkla
   açıklanmalı. Eşleştirme açığın sınıfının bozduğu boyutta yapılır (docs/acik-listesi.md, "Etki alanı").
 """
 
@@ -25,9 +25,13 @@ KURALLAR = yukle(KOK / "ornekler" / "kurallar" / "demo-tam.yaml")
 SEMA = json.loads((KOK / "radde" / "rapor.schema.json").read_text(encoding="utf-8"))
 ACIKLAR = yaml.safe_load((KOK / "demo-api" / "aciklar.yaml").read_text(encoding="utf-8"))["aciklar"]
 
-KAPSANAN = {"B-01", "B-02", "B-03", "B-04", "B-07", "F-04", "D-01", "D-02", "D-03", "D-04", "D-05", "D-06"}
-# Kullanıcı, ürün ve admin uçları: kural biçimiyle yazılamaz (docs/deneyler/deney1.md)
-KAPSAM_DISI = {"B-05", "B-06", "B-08", "F-01", "F-02", "F-03", "F-05", "F-06"}
+KAPSANAN = (
+    {f"B-0{i}" for i in range(1, 9)}
+    | {"F-01", "F-03", "F-04", "F-05", "F-06"}
+    | {f"D-0{i}" for i in range(1, 7)}
+)
+# F-02 (kullanıcı silme): kural bilerek yazılmadı; nedeni demo-tam.yaml başlığında ve deney1.md'de.
+KAPSAM_DISI = {"F-02"}
 
 # Eşleştirme tek yerde: deney ile test aynı ölçsün (deneyler/deney1.py).
 _spec = importlib.util.spec_from_file_location("deney1", KOK / "deneyler" / "deney1.py")
@@ -67,7 +71,7 @@ def test_kapsam_tanimi_tam():
 def test_raporlar_semaya_uyar(taramalar):
     for r in taramalar.values():
         jsonschema.validate(r, SEMA)
-        assert len(r["harita"]) == 294
+        assert len(r["harita"]) == 327
 
 
 def test_duzeltilmis_surumde_yanlis_alarm_yok(taramalar):

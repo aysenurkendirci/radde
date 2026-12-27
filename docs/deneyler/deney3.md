@@ -2,7 +2,7 @@
 
 > `python deneyler/deney3.py` ile üretildi; elle düzenlemeyin.
 
-**Ortam:** radde 0.1.0 · kurallar `ornekler/kurallar/demo-tam.yaml` · demo API düzeltilmiş mod, uygulamanın içinden (bellekte SQLite) · yöntem `kod+govde+okuma` · istek sayıları her çalıştırmada aynı · CI süreleri GitHub'da ölçülen `radde kapısı` adımlarından.
+**Ortam:** radde 0.1.0 · kurallar `ornekler/deney3/demo-tam.yaml` · demo API düzeltilmiş mod, uygulamanın içinden (bellekte SQLite) · yöntem `kod+govde+okuma` · istek sayıları her çalıştırmada aynı · CI süreleri GitHub'da ölçülen `radde kapısı` adımlarından.
 
 ## Sonuç
 

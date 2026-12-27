@@ -1,11 +1,14 @@
-# Demo API'nin sipariş ve iade uçlarının tamamı için kurallar (T39, Deney 1).
-# siparis.yaml'ın üstüne teslim, adres, fatura, iade görüntüleme ve iade reddetme eklenmiştir.
-# Uçlar ve yetkiler: docs/demo-api.md, biçim: docs/sozlesmeler.md.
+# Demo API'nin bütün uçları için kurallar (T39, Deney 1; #59 ile genişletildi).
+# siparis.yaml'ın üstüne teslim, adres, fatura, iade görüntüleme ve iade reddetme; #59 ile ürün (durumsuz
+# kaynak), kullanıcı (var olan kaynak) ve koleksiyon işlemleri (kullanıcı listesi, ürün ekleme, satış raporu)
+# eklenmiştir. Uçlar ve yetkiler: docs/demo-api.md, biçim: docs/sozlesmeler.md.
 #
-# Kapsam: 20 açığın 12'si (B-01..B-04, B-07, F-04, D-01..D-06). Kullanıcı, ürün ve admin uçlarındaki
-# açıklar (B-05, B-06, B-08, F-01, F-02, F-03, F-05, F-06) bu biçimle yazılamaz: kaynak API'den
-# oluşturulabilir ve bir durum alanı taşır olmalı. Ayrıntı: docs/deneyler/deney1.md.
-# "sahip": müşteri için siparişi (ya da iadeyi) açan, satıcı için siparişteki ürünün satıcısı.
+# Kapsam: 20 açığın 19'u. Dışarıda kalan F-02 (`DELETE /admin/kullanicilar/{id}`): silme yıkıcı işlemdir
+# (`--yikici-izin` ister) ve var olan kaynak modeli "aynı roldeki başkasının kaydı" ile çalıştığı için
+# satıcının kayıtları ürünlerine bağlıdır, silme iki sürümde de 409 döner. Ayrıntı: docs/deneyler/deney1.md.
+# "sahip": müşteri için siparişi (ya da iadeyi) açan, satıcı için siparişteki ürünün satıcısı; kullanıcı
+# kaydında kaydın kendisi (`var_olan: kimlik`).
+# Kullanıcı kaydını değiştiren kurallar (guncelle, rol_degistir) hedefte `sifirla` ister.
 
 roller: [musteri, satici, admin]
 
@@ -33,6 +36,15 @@ kaynaklar:
     gecisler:
       onaylandi: { onceki: acildi, uc: "POST /iadeler/{id}/onay", rol: satici, sahip: kendisi }
       reddedildi: { onceki: acildi, uc: "POST /iadeler/{id}/red", rol: satici, sahip: kendisi }
+
+  # Durumsuz kaynak (#59 1/3): ürünün yaşam döngüsü yok.
+  urun:
+    sahipler: { satici: "$.satici_id" }
+    olustur: { uc: "POST /urunler", rol: satici, id: "$.id", govde: { ad: "Radde test ürünü", fiyat: 100 } }
+
+  # Var olan kaynak (#59 2/3): kullanıcı kayıtları seed'de; kaydın id'si kullanıcının giriş kimliği.
+  kullanici:
+    var_olan: kimlik
 
 kurallar:
   # ---------------- sipariş ----------------
@@ -154,3 +166,64 @@ kurallar:
         durum: acildi
       - rol: admin
         durum: acildi
+
+  # ---------------- ürün ----------------
+
+  # Ürünü yalnızca kendi satıcısı günceller.
+  - kaynak: urun
+    islem: guncelle
+    uc: "PATCH /urunler/{id}"
+    govde: { fiyat: 150 }
+    basari: { kod: [200] }
+    izin: { rol: satici, sahip: kendisi }
+
+  # ---------------- kullanıcı ----------------
+
+  # Kullanıcı kaydını kendisi ve admin görür, kendisi ve admin günceller.
+  - kaynak: kullanici
+    islem: goruntule
+    uc: "GET /kullanicilar/{id}"
+    basari: { kod: [200] }
+    izin:
+      - rol: [musteri, satici]
+        sahip: kendisi
+      - rol: admin
+
+  - kaynak: kullanici
+    islem: guncelle
+    uc: "PATCH /kullanicilar/{id}"
+    govde: { adres: "Radde test adresi" }
+    basari: { kod: [200] }
+    izin:
+      - rol: [musteri, satici]
+        sahip: kendisi
+      - rol: admin
+
+  # Rolü yalnızca admin değiştirir; kullanıcı kendi rolünü de değiştiremez.
+  - kaynak: kullanici
+    islem: rol_degistir
+    uc: "PATCH /admin/kullanicilar/{id}/rol"
+    govde: { rol: admin }
+    basari: { kod: [200] }
+    izin: { rol: admin }
+
+  # ---------------- koleksiyon işlemleri (#59 3/3) ----------------
+
+  - koleksiyon: kullanici
+    islem: listele
+    uc: "GET /admin/kullanicilar"
+    basari: { kod: [200] }
+    izin: { rol: admin }
+
+  - koleksiyon: urun
+    islem: ekle
+    uc: "POST /urunler"
+    govde: { ad: "Radde test ürünü", fiyat: 100 }
+    basari: { kod: [201] }
+    izin: { rol: satici }
+
+  - koleksiyon: rapor
+    islem: satis
+    uc: "GET /admin/raporlar/satis"
+    basari: { kod: [200] }
+    izin: { rol: admin }

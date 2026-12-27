@@ -138,11 +138,12 @@ def test_kayitli_veriyle_sonuc():
         "F-01",
         "F-06",
     ]
-    assert s["karsilastirma"]["yalniz_hadrian"] == ["B-05", "B-06", "B-08"]
+    # #59 ile B-05, B-06, B-08'in kuralı yazıldı: Hadrian'ın bulup Radde'nin bulmadığı açık kalmadı.
+    assert s["karsilastirma"]["yalniz_hadrian"] == []
     assert s["hadrian"]["kesinlik_tum"]["bulgu"] == {"acikli": 179, "duzeltilmis": 50}
-    # Radde'nin yalnız keşifle bulduğu F-01 ve F-06'yı Hadrian da buluyor: birleşim iki sayıyla da aynı.
-    assert len(s["radde"]["bulunan"]) == 14 and len(s["radde"]["kuralla_bulunan"]) == 12
-    assert s["karsilastirma"]["birlesim_recall"] == s["karsilastirma"]["birlesim_recall_yalniz_kural"] == 0.85
+    # Keşfin bulduğu F-01 ve F-06'nın kuralı da artık var: kural + keşif ile yalnız kural aynı.
+    assert len(s["radde"]["bulunan"]) == len(s["radde"]["kuralla_bulunan"]) == 19
+    assert s["karsilastirma"]["birlesim_recall"] == s["karsilastirma"]["birlesim_recall_yalniz_kural"] == 0.95
     kayitli = json.loads((KOK / "docs" / "deneyler" / "deney5.json").read_text(encoding="utf-8"))
     assert kayitli == json.loads(json.dumps(s, ensure_ascii=False))
 

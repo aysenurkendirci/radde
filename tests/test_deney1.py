@@ -86,6 +86,8 @@ def test_neden_metni():
     assert "incelenmeli" in deney1.neden(acik, True)
     admin = {"kod": "F-02", "uc": "DELETE /admin/kullanicilar/{id}"}
     assert deney1.neden(admin, False).startswith("Admin ucu")
+    assert "roller arası erişim" in deney1.neden(admin, False)  # bilerek yazılmayan kuralın nedeni
+    assert "kural yok" in deney1.neden(acik, False)
 
 
 def test_ablasyon_nedensel_ve_bilesik_bulgu():
@@ -112,3 +114,12 @@ def test_ablasyon_bulgusuz_ya_da_baskasina_eslesen_acik_nedensel_degil():
     assert sonuc["aciklar"]["D-01"] == {"bulgu": 1, "kendisine": 0, "baska_ya_da_coklu": 1}
     assert sonuc["aciklar"]["B-01"]["bulgu"] == 0
     assert sonuc["yalniz_tekilde"] == [baskasinin["parmak_izi"]] and not sonuc["nedensel"]
+
+
+@pytest.mark.parametrize(
+    ("rol", "beklenen"),
+    [("musteri", {"F-03"}), ("admin", {"F-03"}), ("satici", set())],  # temsilci rol, EK_ROLLER, izinli rol
+)
+def test_bfla_ek_rollerle_eslesir(rol, beklenen):
+    b = bulgu("urun.ekle", rol, "-", "-")
+    assert deney1.eslesen_aciklar(b, "POST /urunler", ACIKLAR) == beklenen

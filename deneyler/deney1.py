@@ -28,6 +28,15 @@ SINIFLAR = ("BOLA", "BFLA", "DURUM")
 HEDEF_RECALL = 0.90  # docs/gereksinim-analizi/README.md: taslak hedef, ekipçe kesinleşecek
 
 
+# Açık listesi (demo-api/aciklar.yaml) her BFLA açığını tek temsilci rolle tanımlar. Aynı kusurun izin verdiği
+# diğer roller burada, kod satırıyla; ablasyon (her açık tek başına) bu hücrelerin o açıktan geldiğini doğrular.
+EK_ROLLER: dict[str, tuple[str, ...]] = {
+    "F-01": ("satici",),  # admin.py:26: yalnızca giriş yapılmış mı bakılıyor, admin dışındaki her rol
+    "F-03": ("admin",),  # urunler.py:38: satıcı denetimi tümden kalkmış, satıcı dışındaki her rol
+    "F-05": ("satici",),  # admin.py:55: "kendi kaydı mı" admin denetiminin yerine geçmiş, her rol kendisi
+}
+
+
 def _kalip(uc: str) -> str:
     from radde.openapi import kalip
 
@@ -37,7 +46,8 @@ def _kalip(uc: str) -> str:
 def eslesen_aciklar(bulgu: Mapping[str, Any], uc: str, aciklar: Iterable[Mapping[str, Any]]) -> set[str]:
     """Bulgunun açıklayabildiği açık kodları. ``uc``: bulgunun kuralının ucu.
 
-    BOLA sahiplikte (başkasının kaydı), BFLA rolde, DURUM aşamada eşleşir; uç aynı olmalı.
+    BOLA sahiplikte (başkasının kaydı), BFLA rolde (temsilci rol ya da ``EK_ROLLER``), DURUM aşamada eşleşir;
+    uç aynı olmalı.
     """
     k = _kalip(uc)
     kodlar = set()
@@ -46,7 +56,7 @@ def eslesen_aciklar(bulgu: Mapping[str, Any], uc: str, aciklar: Iterable[Mapping
             continue
         if (
             (a["sinif"] == "BOLA" and bulgu["sahip"] == "baskasi")
-            or (a["sinif"] == "BFLA" and a["rol"] == bulgu["rol"])
+            or (a["sinif"] == "BFLA" and bulgu["rol"] in (a["rol"], *EK_ROLLER.get(a["kod"], ())))
             or (a["sinif"] == "DURUM" and a["durum"] in ("*", bulgu["durum"]))
         ):
             kodlar.add(a["kod"])
@@ -298,10 +308,26 @@ def calistir() -> dict[str, Any]:
     return sonuc
 
 
-KAPSANAMAYAN = (
-    "kural yazılamıyor, çünkü kural biçimi kaynağın API'den oluşturulmasını ve bir durum alanı "
-    "taşımasını istiyor (T18'de biçim genişletmesi gerekir)"
-)
+# Kural dosyasına bilerek yazılmayan açıklar ve nedenleri (ornekler/kurallar/demo-tam.yaml başlığı).
+KAPSAM_DISI = {
+    "F-02": (
+        "kural yazılmadı: silme yıkıcı işlem (`--yikici-izin` ister) ve var olan kaynak modeli (#59) aynı roldeki "
+        "başka kullanıcının kaydını dener; satıcıların kayıtları ürünlerine bağlı olduğu için silme iki sürümde de "
+        "409 döner. Açık, satıcının başka roldeki (müşteri) bir kaydı silmesidir; roller arası erişim bu modelle "
+        "denenmez"
+    ),
+}
+KAPSANAMAYAN = "kural dosyasında bu uç için kural yok"
+
+# #59 (kural biçimine durumsuz kaynak, var olan kaynak ve kaynaksız işlem) öncesi çalıştırma; değişimi göstermek için.
+ONCEKI = {
+    "kombinasyon": 294,
+    "bulunan": 14,
+    "kuralla_bulunan": 12,
+    "kapsanabilir": 12,
+    "dogru_bulgu": 41,
+    "bulunamayan": ["B-05", "B-06", "B-08", "F-02", "F-03", "F-05"],
+}
 
 
 def neden(acik: Mapping[str, Any], kapsanabilir: bool) -> str:
@@ -319,7 +345,7 @@ def neden(acik: Mapping[str, Any], kapsanabilir: bool) -> str:
     baslik = {"admin": "Admin", "kullanıcı": "Kullanıcı", "ürün": "Ürün"}[
         kaynak
     ]  # capitalize() Türkçe İ'yi bilmez
-    return f"{baslik} ucu (`{acik['uc']}`): {KAPSANAMAYAN}. Keşif: {kesif}."
+    return f"{baslik} ucu (`{acik['uc']}`): {KAPSAM_DISI.get(acik['kod'], KAPSANAMAYAN)}. Keşif: {kesif}."
 
 
 def markdown(s: dict[str, Any]) -> str:
@@ -343,7 +369,7 @@ def markdown(s: dict[str, Any]) -> str:
         "|---|---|",
         f"| Recall (kural + keşif) | **{len(s['bulunan'])} / {s['acik_sayisi']} = {yuzde(s['recall'])}** |",
         f"| Recall (yalnız kural) | {len(s['kuralla_bulunan'])} / {s['acik_sayisi']} = {yuzde(s['recall_yalniz_kural'])} |",
-        f"| Recall (kural biçiminin kapsayabildiği {len(s.get('kapsanabilir', []))} açık) | "
+        f"| Recall (kural dosyasının kapsadığı {len(s.get('kapsanabilir', []))} açık) | "
         f"{yuzde(s.get('recall_kapsanabilir'))} |",
         f"| Precision | **{yuzde(s['precision'])}** ({s['dogru_bulgu']} doğru bulgu, "
         f"{len(s['yanlis_alarm']['acikli_aciklanamayan']) + len(s['yanlis_alarm']['duzeltilmis'])} yanlış alarm) |",
@@ -419,6 +445,27 @@ def markdown(s: dict[str, Any]) -> str:
             satirlar.append("Yok.")
         if ab["yalniz_tekilde"]:
             satirlar += ["", f"Yalnız tek başına taramada görülen: {', '.join(ab['yalniz_tekilde'])}."]
+    satirlar += [
+        "",
+        "## #59 ile değişim",
+        "",
+        "Kural biçimine durumsuz kaynak (ürün), var olan kaynak (kullanıcı) ve kaynaksız işlem (koleksiyon) "
+        "eklendi; `demo-tam.yaml` bu uçların kurallarıyla genişletildi.",
+        "",
+        "| Ölçü | #59 öncesi | Şimdi |",
+        "|---|---|---|",
+        f"| Kombinasyon | {ONCEKI['kombinasyon']} | {o['kombinasyon']} |",
+        f"| Kural dosyasının kapsadığı açık | {ONCEKI['kapsanabilir']} | {len(s.get('kapsanabilir', []))} |",
+        f"| Bulunan (kural + keşif) | {ONCEKI['bulunan']} / {s['acik_sayisi']} | {len(s['bulunan'])} / {s['acik_sayisi']} |",
+        f"| Bulunan (yalnız kural) | {ONCEKI['kuralla_bulunan']} / {s['acik_sayisi']} | "
+        f"{len(s['kuralla_bulunan'])} / {s['acik_sayisi']} |",
+        f"| Doğru bulgu | {ONCEKI['dogru_bulgu']} | {s['dogru_bulgu']} |",
+        f"| Bulunamayan | {', '.join(ONCEKI['bulunamayan'])} | {', '.join(s['bulunamayan']) or '—'} |",
+        "",
+        "Kullanıcı listesi (F-01), ürün ekleme (F-03) ve kendi rolünü değiştirme (F-05) açıklarında uygulama temsilci "
+        "rolün yanında başka rollere de izin veriyor (F-01'de satıcı, F-03'te admin, F-05'te satıcı). Bu hücreler "
+        "aynı açığa eşlenir (`EK_ROLLER`); ablasyon tablosu her birinin yalnızca o açık açıkken çıktığını gösterir.",
+    ]
     satirlar += ["", "## Bulunamayan açıklar", ""]
     kapsanabilir = set(s.get("kapsanabilir", []))
     if not s["bulunamayan"]:
@@ -431,12 +478,18 @@ def markdown(s: dict[str, Any]) -> str:
         "",
         "## Değerlendirme",
         "",
-        f"- Kural biçiminin yazılabildiği uçlarda tespit tam ({yuzde(s.get('recall_kapsanabilir'))}); "
+        f"- Kural dosyasının kapsadığı uçlarda recall {yuzde(s.get('recall_kapsanabilir'))}; "
         f"düzeltilmiş sürümde yanlış alarm oranı {yuzde(s['yanlis_alarm_orani'])}. DURUM açıklarının "
         f"tamamı bulundu ({s['sinif']['DURUM']['bulunan']} / {s['sinif']['DURUM']['toplam']}).",
-        f"- Toplam recall ({yuzde(s['recall'])}) %{HEDEF_RECALL * 100:.0f} hedefinin {hedefe_gore}. Eksik kısım "
-        "tespit yönteminden değil kural biçiminin kapsamından geliyor: API'den oluşturulamayan ya da durumu "
-        "olmayan kaynaklar (kullanıcı, ürün) için biçimin genişletilmesi gerekir.",
+        f"- Toplam recall ({yuzde(s['recall'])}) %{HEDEF_RECALL * 100:.0f} hedefinin {hedefe_gore}. "
+        + (
+            f"Bulunamayan açık(lar) ({', '.join(s['bulunamayan'])}) için kural yazılmadı; tespit yönteminden değil "
+            "kuralın kapsamından kaynaklanıyor, nedeni yukarıda."
+            if s["bulunamayan"] and not kapsanabilir & set(s["bulunamayan"])
+            else "Bulunamayan açıklar yukarıda; kural dosyasında olup bulunamayanlar incelenmeli."
+            if s["bulunamayan"]
+            else "Bütün açıklar bulundu."
+        ),
         "",
         "## Geçerlilik sınırları",
         "",

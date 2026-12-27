@@ -193,7 +193,7 @@ def test_deneyen_rolun_ilk_kullanicisi():
 
 def test_mevcut_kural_dosyalari_etkilenmez():
     assert len(tum_kombinasyonlar(yukle(KOK / "ornekler" / "kurallar" / "siparis.yaml"))) == 168
-    assert len(tum_kombinasyonlar(yukle(KOK / "ornekler" / "kurallar" / "demo-tam.yaml"))) == 294
+    assert len(tum_kombinasyonlar(yukle(KOK / "ornekler" / "deney3" / "demo-tam.yaml"))) == 294  # #59 öncesi
     v = copy.deepcopy(temel())
     v["kurallar"] = v["kurallar"][2:]
     assert not any(k.kaynaksiz for k in ayristir(v).kurallar)

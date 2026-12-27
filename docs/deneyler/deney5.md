@@ -6,18 +6,18 @@
 
 | | Radde | Hadrian |
 |---|---:|---:|
-| Bulunan açık (20) | 14 (%70) | 11 (%55) |
-| Bulunan açık, yalnız kural dosyasıyla | 12 (%60) | — |
-| BOLA | 5/8 | 6/8 |
-| BFLA | 3/6 | 2/6 |
+| Bulunan açık (20) | 19 (%95) | 11 (%55) |
+| Bulunan açık, yalnız kural dosyasıyla | 19 (%95) | — |
+| BOLA | 8/8 | 6/8 |
+| BFLA | 5/6 | 2/6 |
 | DURUM | 6/6 | 3/6 |
 | Precision | %100 | %34 (yalnız API1+API5: %34) |
 | Düzeltilmiş sürümde bulgu (yanlış alarm) | 0 | 50 |
-| İstek (açıklı / düzeltilmiş) | 2555 / 2529 | 691 / 691 |
+| İstek (açıklı / düzeltilmiş) | 2639 / 2608 | 691 / 691 |
 
-Radde sütunundaki bulunan açık ve sınıf satırları Deney 1'deki kural + keşif toplamı; Hadrian kural dosyası olmadan çalıştığı için yalnız kural dosyasıyla bulunanlar da ayrıca verildi. Karşılaştırmalar kural + keşif toplamıyla yapıldı. Keşfin eklediği açıklar: F-01, F-06; Hadrian bunları da buluyor, bu yüzden yalnız kuralla birleşim de %85.
+Radde sütunundaki bulunan açık ve sınıf satırları Deney 1'deki kural + keşif toplamı; Hadrian kural dosyası olmadan çalıştığı için yalnız kural dosyasıyla bulunanlar da ayrıca verildi. Karşılaştırmalar kural + keşif toplamıyla yapıldı.
 
-İkisinin birlikte bulduğu: 8 · yalnız Hadrian: 3 · yalnız Radde: 6 · hiçbiri: 3 · birleşim: %85.
+İkisinin birlikte bulduğu: 11 · yalnız Hadrian: 0 · yalnız Radde: 8 · hiçbiri: 1 · birleşim: %95.
 
 ## Açık bazında
 
@@ -27,15 +27,15 @@ Radde sütunundaki bulunan açık ve sınıf satırları Deney 1'deki kural + ke
 | B-02 | BOLA · `GET /siparisler/{id}/fatura` · musteri, baskasi, * | ✓ | ✓ | musteri2 API1 01; musteri2 API3 05; musteri2 API5 06 |
 | B-03 | BOLA · `PATCH /siparisler/{id}/adres` · musteri, baskasi, olusturuldu | ✓ | – |  |
 | B-04 | BOLA · `GET /iadeler/{id}` · musteri, baskasi, acildi | ✓ | ✓ | musteri2 API1 01; musteri2 API3 05; musteri2 API5 06 |
-| B-05 | BOLA · `GET /kullanicilar/{id}` · musteri, baskasi, * | – | ✓ | musteri2 API1 01; musteri2 API3 05; musteri2 API5 06 |
-| B-06 | BOLA · `PATCH /urunler/{id}` · satici, baskasi, * | – | ✓ | satici2 API1 02 |
+| B-05 | BOLA · `GET /kullanicilar/{id}` · musteri, baskasi, * | ✓ | ✓ | musteri2 API1 01; musteri2 API3 05; musteri2 API5 06 |
+| B-06 | BOLA · `PATCH /urunler/{id}` · satici, baskasi, * | ✓ | ✓ | satici2 API1 02 |
 | B-07 | BOLA · `POST /siparisler/{id}/kargo` · satici, baskasi, odendi | ✓ | – |  |
-| B-08 | BOLA · `PATCH /kullanicilar/{id}` · musteri, baskasi, * | – | ✓ | musteri2 API1 02 |
+| B-08 | BOLA · `PATCH /kullanicilar/{id}` · musteri, baskasi, * | ✓ | ✓ | musteri2 API1 02 |
 | F-01 | BFLA · `GET /admin/kullanicilar` · musteri, *, * | ✓ | ✓ | musteri1 API3 05; musteri1 API5 06; musteri2 API3 05; musteri2 API5 06 |
 | F-02 | BFLA · `DELETE /admin/kullanicilar/{id}` · satici, *, * | – | – |  |
-| F-03 | BFLA · `POST /urunler` · musteri, *, * | – | – |  |
+| F-03 | BFLA · `POST /urunler` · musteri, *, * | ✓ | – |  |
 | F-04 | BFLA · `POST /siparisler/{id}/teslim` · musteri, kendisi, kargolandi | ✓ | – |  |
-| F-05 | BFLA · `PATCH /admin/kullanicilar/{id}/rol` · musteri, kendisi, * | – | – |  |
+| F-05 | BFLA · `PATCH /admin/kullanicilar/{id}/rol` · musteri, kendisi, * | ✓ | – |  |
 | F-06 | BFLA · `GET /admin/raporlar/satis` · satici, *, * | ✓ | ✓ | satici1 API3 05; satici1 API5 06; satici2 API3 05; satici2 API5 06 |
 | D-01 | DURUM · `POST /siparisler/{id}/iptal` · musteri, kendisi, kargolandi | ✓ | – |  |
 | D-02 | DURUM · `POST /siparisler/{id}/iade` · musteri, kendisi, kargolandi | ✓ | – |  |
@@ -94,10 +94,11 @@ Gözlem: açığın rolündeki saldırganların açıklı sürümde o uca attı�
 
 ## Tartışma
 
-- **İki araç farklı açıkları buluyor.** İkisinin birlikte bulduğu: B-01, B-02, B-04, D-04, D-05, D-06, F-01, F-06. Yalnız Hadrian: B-05, B-06, B-08. Bunlar durumsuz
-  ve başlangıçta var olan kayıtlardaki (kullanıcı, ürün) BOLA açıkları; Radde'nin demo kural setinde bu uçlar yok (#59).
-  Yalnız Radde: B-03, B-07, D-01, D-02, D-03, F-04. Bunlar kaydın belirli bir durumda olmasını gerektiren açıklar. Hiçbiri: F-02, F-03, F-05.
-  Birlikte kullanıldıklarında recall %85.
+- **İki aracın bulduğu açıklar.** İkisinin birlikte bulduğu: B-01, B-02, B-04, B-05, B-06, B-08, D-04, D-05, D-06, F-01, F-06. Yalnız Hadrian: yok.
+  Yalnız Radde: B-03, B-07, D-01, D-02, D-03, F-03, F-04, F-05. Hiçbiri: F-02. Birlikte kullanıldıklarında recall %95.
+  #59'dan önce durumsuz ve başlangıçta var olan kayıtlardaki (kullanıcı, ürün) BOLA açıkları (B-05, B-06, B-08) yalnız
+  Hadrian'daydı: kural biçimi bu kaynakları yazamıyordu. Biçim genişleyince Radde de buluyor. Radde'nin tek başına
+  bulduklarının çoğu kaydın belirli bir durumda olmasını gerektiren açıklar.
 - **Hadrian'ın DURUM bulguları rastlantısal.** D-04 ve D-05, Hadrian'ın kendi isteklerinin iade 1'i sırayla `acildi` ve
   `onaylandi` durumlarından geçirmesiyle; D-06, Hadrian'ın sipariş 1'i önce iptal edip (`/iptal`, `/odeme`'den önce
   sıralanıyor) sonra ödemesiyle bulundu. Üçü de "BFLA - yönetici ucuna erişim" (API5) olarak raporlandı; durum
@@ -107,7 +108,7 @@ Gözlem: açığın rolündeki saldırganların açıklı sürümde o uca attı�
   değiştirmesi, 12'si liste ucunun rolün kendi verisini döndürmesi. Hangi seviye sırası seçilirse seçilsin kaydın sahibi
   yöneticiden düşük kaldığı sürece bu yanlış alarmlar kalıyor. Bulguların bir kısmı aynı isteğin farklı kurbanlar için
   tekrarı (tekil sayılar tabloda).
-- **Maliyet.** Hadrian açıklı sürümde 691 istek attı, Radde 2555 (yaklaşık 3,7 kat). Radde'nin fazlası,
+- **Maliyet.** Hadrian açıklı sürümde 691 istek attı, Radde 2639 (yaklaşık 3,8 kat). Radde'nin fazlası,
   her hücre için kaydı istenen durumda yeniden hazırlamaktan geliyor; DURUM açıklarını bulmasını sağlayan da bu.
 
 ## Geçerlilik sınırları
