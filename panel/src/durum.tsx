@@ -83,8 +83,18 @@ const Baglam = createContext<Durum | null>(null);
 export function DurumSaglayici({ children }: { children: ReactNode }) {
   const [rapor, setRapor] = useState<YukluRapor | null>(null);
   const [eski, setEski] = useState<YukluRapor | null>(null);
-  const [yukleniyor, setYukleniyor] = useState(false);
-  const [hata, setHata] = useState<YuklemeHatasi | null>(null);
+  // ?rapor=yol: statik barındırmada rapor adresle açılır. Adres açılışta bir kez denetlenir; sonucu ilk
+  // duruma yazılır, aşağıdaki etki yalnızca geçerli adresi indirir (etkide eşzamanlı setState yok).
+  const [acilisRaporu] = useState(() => {
+    const adres = new URLSearchParams(window.location.search).get("rapor");
+    return adres ? { adres, sorun: raporAdresiDenetle(adres, window.location.href) } : null;
+  });
+  const [yukleniyor, setYukleniyor] = useState(() => acilisRaporu !== null && !acilisRaporu.sorun);
+  const [hata, setHata] = useState<YuklemeHatasi | null>(() =>
+    acilisRaporu?.sorun
+      ? { ad: acilisRaporu.adres, anahtar: acilisRaporu.sorun, degisken: { adres: acilisRaporu.adres } }
+      : null,
+  );
   const [sayfa, setSayfa] = useState<Sayfa>(() => hashCoz(window.location.hash));
   const [tema, setTema] = useState<Tema>(kayitliTema);
   const [rehber, setRehber] = useState(() => !rehberGorulduMu());
@@ -164,16 +174,10 @@ export function DurumSaglayici({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // ?rapor=yol: statik barındırmada rapor adresle açılır. Yalnızca panelle aynı sunucudaki .json dosyası okunur.
+  // Yalnızca panelle aynı sunucudaki .json dosyası okunur (denetim yukarıda, acilisRaporu).
   useEffect(() => {
-    const adres = new URLSearchParams(window.location.search).get("rapor");
-    if (!adres) return;
-    const sorun = raporAdresiDenetle(adres, window.location.href);
-    if (sorun) {
-      setHata({ ad: adres, anahtar: sorun, degisken: { adres } });
-      return;
-    }
-    setYukleniyor(true);
+    if (!acilisRaporu || acilisRaporu.sorun) return;
+    const { adres } = acilisRaporu;
     fetch(adres)
       .then((r) => {
         if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
@@ -182,7 +186,7 @@ export function DurumSaglayici({ children }: { children: ReactNode }) {
       .then((metin) => metinYukle(metin, adres))
       .catch((e: Error) => setHata({ ad: adres, anahtar: "yukle.hataAdres", degisken: { adres, neden: e.message } }))
       .finally(() => setYukleniyor(false));
-  }, [metinYukle]);
+  }, [acilisRaporu, metinYukle]);
 
   return (
     <Baglam.Provider
