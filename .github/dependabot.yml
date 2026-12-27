@@ -38,6 +38,11 @@ updates:
     groups:
       docker:
         patterns: ["*"]
+    # Python 3.11'de kalır: testler (ci.yml) ve deneyler 3.11'de koşuyor; imaj başka sürümde
+    # çalışırsa test edilmemiş olur. Yalnızca 3.11.x yamaları gelir (#101).
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /

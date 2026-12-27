@@ -1,4 +1,5 @@
-FROM python:3.11-slim
+# Temel imaj özetle (digest) sabit; kökteki Dockerfile ile aynı imaj. Dependabot yalnızca 3.11.x yamalarını önerir.
+FROM python:3.11.18-slim-trixie@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /uygulama
