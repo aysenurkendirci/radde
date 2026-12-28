@@ -309,9 +309,9 @@ def _crapi_okuma_kurallari(kurallar):
     secilen = tuple(k for k in kurallar.kurallar if k.ad in CRAPI_OKUMA_KURALLARI)
     bulunan = {k.ad for k in secilen}
     if bulunan != set(CRAPI_OKUMA_KURALLARI):
-        raise RuntimeError(f"crAPI salt-okunur kuralları eksik: {', '.join(sorted(set(CRAPI_OKUMA_KURALLARI) - bulunan))}")
+        raise RuntimeError(f"crAPI okuma kuralları eksik: {', '.join(sorted(set(CRAPI_OKUMA_KURALLARI) - bulunan))}")
     if any(k.uc is None or k.uc.split(" ", 1)[0] != "GET" for k in secilen):
-        raise RuntimeError("crAPI salt-okunur tarama kapsamına GET dışı bir kural girdi")
+        raise RuntimeError("crAPI okuma taramasına GET dışı bir kural girdi")
     return replace(kurallar, kurallar=secilen)
 
 
@@ -322,6 +322,10 @@ def _crapi_adresini_dogrula(adres: str) -> None:
 
 
 def crapi_calistir() -> dict[str, Any]:
+    eksik = [d for d in CRAPI_PAROLALARI if not os.environ.get(d)]
+    if eksik:
+        raise SystemExit(f"Ortam değişkeni eksik: {', '.join(eksik)} (docs/deneyler/crapi-hazirlik.md)")
+
     from radde import __version__
     from radde.istemci import Istemci
     from radde.karsilastir import VARSAYILAN_YONTEM, YONTEMLER, karar_fonksiyonu
@@ -340,7 +344,7 @@ def crapi_calistir() -> dict[str, Any]:
     )
     _crapi_adresini_dogrula(yap.hedef.adres)
     if yap.hedef.sifirla:
-        raise RuntimeError("crAPI salt-okunur ölçümünde hedef sıfırlama ucu kullanılamaz")
+        raise RuntimeError("crAPI okuma ölçümünde hedef sıfırlama ucu kullanılamaz")
 
     oturumlar = Oturumlar(Istemci(yap.hedef), yap)
     oturumlar.hepsi_giris()
@@ -465,7 +469,7 @@ def markdown(s: Mapping[str, Any]) -> str:
 
 def crapi_markdown(s: Mapping[str, Any]) -> str:
     satirlar = [
-        "# Deney 4: OWASP crAPI (yerel, salt-okunur kontroller)",
+        "# Deney 4: OWASP crAPI (yerel, okuma kontrolleri)",
         "",
         "> Bu dosya `python deneyler/deney4.py --crapi` ile üretilir.",
         "",
@@ -505,6 +509,10 @@ def crapi_markdown(s: Mapping[str, Any]) -> str:
         "- Rapor kuralının 6 hücresini hazırlarken `contact_mechanic` POST ucu çağrılır; başarılı istekler "
         "yeni mekanik raporu kayıtları oluşturdu.",
         "- Bu kurulum için düzeltilmiş crAPI modu kullanılmadı; düzeltilmiş sürümle yanlış alarm ölçülmedi.",
+        "- crAPI giriş yanıtında kullanıcı kimliği olmadığı için sahiplik rol ayrımıyla (`sahip`, `diger`) "
+        "modellendi. Bu yüzden belgelenen sınıf BOLA iken motor ihlali rol farkı olarak BFLA raporluyor; "
+        "`diger` rolünün kendi kaydı olmadığından `diger/kendisi` hücresi de sahibin kaydına erişiyor "
+        "(her açıkta 2 ihlal hücresi, 1 tekil ihlal).",
         "",
         "## Bulgular",
         "",
@@ -590,14 +598,14 @@ yaklaşık 45 dakikada yazıldı (keşif dahil). Sürenin çoğu kodlamaya deği
 
 ## crAPI
 
-crAPI'nin yerel, salt-okunur ölçümleri ve bu deneyin kapsam sınırları ayrı rapordadır:
+crAPI'nin yerel okuma ölçümleri ve bu deneyin kapsam sınırları ayrı rapordadır:
 [`deney4-crapi.md`](./deney4-crapi.md).
 """
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Deney 4: yerel yetki ölçümleri")
-    parser.add_argument("--crapi", action="store_true", help="yerel crAPI'de salt-okunur kuralları çalıştır")
+    parser.add_argument("--crapi", action="store_true", help="yerel crAPI'de yalnızca okuma (GET) kurallarını çalıştır")
     args = parser.parse_args()
     sonuc = crapi_calistir() if args.crapi else vampi_calistir()
     klasor = KOK / "docs" / "deneyler"

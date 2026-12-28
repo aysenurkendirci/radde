@@ -6,11 +6,34 @@ Hedef `127.0.0.1:8888` olarak sabitlendi; hız sınırı saniyede 1 istekti.
 ## Sonuç
 
 - 44 OpenAPI işlemi incelendi; seçilen GET şablonu 4 ID'li uçta çalıştı.
-- 6 yüksek önem dereceli API1 bulgusu: araç konumu ve mağaza siparişini okuma uçlarında.
+- 6 yüksek önem dereceli API1 bulgu kaydı: araç konumu ve mağaza siparişini okuma uçlarında. Tekilleştirince 2 nesne (aşağıda).
 - JSON raporunda JWT'ler, kimlik doğrulama başlıkları ve seed kullanıcı/veri alanları maskelendi.
 - Token içermeyen Hadrian yapılandırmaları: [roles.yaml](../../ornekler/deney4/hadrian/roles.yaml) ve
   [auth.yaml](../../ornekler/deney4/hadrian/auth.yaml).
 - Ham sonuç: [hadrian-crapi.json](./hadrian-crapi.json).
+
+## Kayıtlar tekilleştirilince
+
+Hadrian her rol çiftini ayrı bulgu olarak yazıyor. Aynı uçtaki üç kaydın yanıt özeti (`body_hash`) birebir aynı;
+yani her rol çiftinde aynı nesne istendi:
+
+| Uç | Kayıtlar (saldırgan → kurban) | Dönen nesne | Yanıt özeti |
+|---|---|---|---|
+| `GET /identity/api/v2/vehicle/{vehicleId}/location` | user→admin, user2→admin, user2→user | aynı araç konumu (`vehicleLocation.id: 4`) | `e59dd25c…` |
+| `GET /workshop/api/shop/orders/{order_id}` | user→admin, user2→admin, user2→user | aynı sipariş (`order.id: 1`) | `1b8292ba…` |
+
+Bir nesnenin tek sahibi olduğu için aynı nesne hem admin'in hem user'ın kaydı olamaz: her uçta kayıtlardan en az biri
+kurbanı yanlış gösteriyor. 6 kayıt 2 nesneye, nesne başına en fazla 2 ayrı erişime (user ve user2) iniyor. Nesnelerin
+sahibi raporda maskeli olduğundan hangi kaydın gerçek ihlal olduğu bu çıktıdan kesinleşmiyor; bu yüzden Deney 5'teki
+gibi bir yanlış alarm oranı hesaplanmadı.
+
+## Radde ile karşılaştırma
+
+| Açık | Radde | Hadrian | Not |
+|---|---|---|---|
+| C-01 araç konumu | bulundu | uç bulundu | Kayıt–kurban eşleşmesi yukarıdaki nedenle doğrulanmadı |
+| C-02 mekanik raporu | bulundu | bulunamadı | Kimlik sorgu parametresinde (`?report_id=`); Hadrian'ın okuma şablonu yalnızca yoldaki kimliği deniyor |
+| Sipariş okuma | kural yok | kayıt var | `ornekler/deney4/crapi.yaml` başlığındaki belgelenmiş açık listesinde yok |
 
 ## Kapsam
 

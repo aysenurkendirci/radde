@@ -137,5 +137,5 @@ yaklaşık 45 dakikada yazıldı (keşif dahil). Sürenin çoğu kodlamaya deği
 
 ## crAPI
 
-crAPI'nin yerel, salt-okunur ölçümleri ve bu deneyin kapsam sınırları ayrı rapordadır:
+crAPI'nin yerel okuma ölçümleri ve bu deneyin kapsam sınırları ayrı rapordadır:
 [`deney4-crapi.md`](./deney4-crapi.md).

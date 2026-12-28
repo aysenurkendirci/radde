@@ -141,6 +141,15 @@ def test_crapi_dosyalari_yerel_ve_salt_okunur_kapsamda_yuklenir():
     assert sum(len(kombinasyonlar(salt_okunur, k)) for k in salt_okunur.kurallar) == 12
 
 
+def test_crapi_parolasi_eksikse_istek_atmadan_durur(monkeypatch):
+    import pytest
+
+    for ad in deney4.CRAPI_PAROLALARI:
+        monkeypatch.delenv(ad, raising=False)
+    with pytest.raises(SystemExit, match="CRAPI_KULLANICI1_PAROLA"):
+        deney4.crapi_calistir()
+
+
 def test_crapi_hedefi_uzak_adres_olamaz():
     import pytest
 
