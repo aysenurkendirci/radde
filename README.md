@@ -157,7 +157,7 @@ Demo API'ye bilerek 20 yetki açığı eklendi: 8 BOLA, 6 BFLA, 6 durum ihlali. 
 - **Kural dosyasının kapsadığı 19 açığın hepsi bulundu.** Kural biçimi artık durumsuz kaynakları (ürün), başlangıçta var olan kayıtları (kullanıcı) ve kaynağa bağlı olmayan işlemleri de yazabiliyor ([#59](https://github.com/aysenurkendirci/radde/issues/59)); recall %70'ten %95'e çıktı. Dışarıda kalan tek açık F-02 (kullanıcı silme): kuralı bilerek yazılmadı, nedeni [Deney 1](docs/deneyler/deney1.md)'de. Hadrian'ın bulup Radde'nin bulmadığı açık kalmadı ([Deney 5](docs/deneyler/deney5.md)).
 - **Yeniden okuma fark yaratıyor.** Reddi `200 {"hata": ...}` ile dönen bir API'de yalnız durum koduna bakmak precision'ı %11,2'ye düşürüyor; gövdeye de bakınca %100. İşlemi yapıp `403` dönen bir API'de yazma ihlallerini yalnız yeniden okuma yakalıyor: 19 açıktan 10 yerine 16'sı ([Deney 2](docs/deneyler/deney2.md)).
 - **Ayarsız başka bir API'de:** VAmPI'de kuralı yazılabilen 3 açıktan 2'si bulundu; düzeltilmiş modda 12 yasak hücreden 4'ü yanlış alarm verdi ([Deney 4](docs/deneyler/deney4.md)).
-- **crAPI'de yerel ölçüm:** iki BOLA okuma kuralı (GET) 42 istekle 2/2 buldu; mekanik raporu kuralının hazırlığı (POST) 6 test kaydı oluşturdu. Yıkıcı video silme C-07 çalıştırılmadı, C-14 ölçüm biçiminin dışında ([crAPI sonucu](docs/deneyler/deney4-crapi.md)).
+- **crAPI'de yerel ölçüm:** iki BOLA okuma kuralı (GET) 42 istekle 2/2 buldu; mekanik raporu kuralının hazırlığı (POST) 6 test kaydı oluşturdu. Bu iki açık kapatılmış yerel bir crAPI imajında aynı ölçüm 38 istekte 0 bulgu verdi. Yıkıcı video silme C-07 çalıştırılmadı, C-14 ölçüm biçiminin dışında ([crAPI sonucu](docs/deneyler/deney4-crapi.md)).
 - **Hadrian v1.0.0, crAPI:** yalnızca GET tabanlı BOLA şablonu çalıştı. 6 bulgu kaydı tekilleştirilince 2 nesneye iniyor (araç konumu, sipariş); C-01'in ucunu ikisi de buldu, C-02'yi (kimlik sorgu parametresinde) yalnız Radde buldu. OTP, yazma ve silme şablonları çalıştırılmadı ([yöntem ve sonuç](docs/deneyler/hadrian-crapi.md), [maskelenmiş JSON](docs/deneyler/hadrian-crapi.json)).
 
 > [!NOTE]
@@ -231,7 +231,7 @@ radde/
 
 ## Durum
 
-Motor, demo API, panel ve CI kapısı çalışıyor; Deney 1–5 tamamlandı (crAPI ölçümünün sınırları [sonuç raporunda](docs/deneyler/deney4-crapi.md)). Deney 1, 2 ve 5 genişleyen kural biçimiyle ([#59](https://github.com/aysenurkendirci/radde/issues/59)) yeniden ölçüldü.
+Planlanan işler tamamlandı; ilk sürüm [v0.1.0](https://github.com/aysenurkendirci/radde/releases/tag/v0.1.0). Motor, demo API, panel ve CI kapısı çalışıyor; Deney 1–5 tamamlandı (crAPI ölçümünün sınırları [sonuç raporunda](docs/deneyler/deney4-crapi.md)). Deney 1, 2 ve 5 genişleyen kural biçimiyle ([#59](https://github.com/aysenurkendirci/radde/issues/59)) yeniden ölçüldü.
 
 ## Ekip
 
