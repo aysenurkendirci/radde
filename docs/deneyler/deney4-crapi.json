@@ -74,5 +74,15 @@
     "acikli": {
       "BFLA": 4
     }
+  },
+  "kural_yazim_suresi": {
+    "tahmin": "1 saat 20 dakika",
+    "dayanak": "`feature/57-crapi` dalının açılması ile ilk crAPI ölçüm commit'i arasındaki Git zaman damgaları",
+    "sinir": "Aktif kural yazım süresi ayrıca ölçülmedi; aralık keşif ve ilk ölçüm hazırlığını da içerir"
+  },
+  "duzeltilmis_tekrar": {
+    "istek": 38,
+    "bulgu": 0,
+    "crapi_commit": "285ccc3"
   }
 }

@@ -45,3 +45,14 @@ sürümdeki yanlış alarm oranını ölçmez; tokenlar yalnızca makinede işle
 
 Hadrian v1.0.0 Windows x64 arşivi `e50e8b9073aa47cffbddd21def691975fd029357aa95a94e0aa2e69609bc69e8`
 SHA-256 ile doğrulandı; kaynak şablonları `9513d9ee8df9148d6db58060ff287e05bed882fb` commit'inden alındı.
+
+## crAPI düzeltmeleri sonrası tekrar ölçüm
+
+2026-12-27'de düzeltilmiş yerel crAPI imajında alınan ölçüm, Radde ile C-01 ve C-02 için 38 istekte
+hiç bulgu üretmedi. Hadrian v1.0.0'da aynı `01-api1-bola-read` şablonu 44 OpenAPI işlemini inceledi,
+4 GET işlemini ve 5 rolü denedi; çıkış kodu 0 ve bulgu sayısı 0 oldu. Bu, yalnızca salt-okunur BOLA
+şablonunun tekrar ölçümüdür; tam şablon paketi veya genel yanlış-alarm oranı değildir.
+
+Ölçülen yerel imaj, `285ccc3` commit'indeki düzeltmelerden oluşturulmuştu. Bu düzeltmeler daha sonra
+güncel `develop` üzerine port edilerek [Yagmurerol/crAPI commit `b1c4f06`](https://github.com/Yagmurerol/crAPI/commit/b1c4f065587a20bb92813b1a8511ffb900fbfc90)
+olarak saklandı. Ölçüm port commit'i üzerinde yeniden çalıştırılmadı.
