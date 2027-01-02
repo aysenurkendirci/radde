@@ -34,6 +34,29 @@
   </picture>
 </p>
 
+## English summary
+
+**Radde** is a testing tool that finds state-dependent authorization flaws in REST APIs. A customer may cancel their own order, but can they still cancel it after it has shipped? Radde tries each operation for every role, ownership and workflow state, compares the result with business rules written in YAML, and reports each mismatch with the request and response as evidence.
+
+- **Finds:** BOLA (OWASP API1:2023), BFLA (OWASP API5:2023) and state violations
+- **Stack:** Python 3.11 test engine and CLI, FastAPI demo API, React + TypeScript report panel, Docker, GitHub Actions
+- **CI gate:** fails a pull request that introduces an authorization regression and comments the summary on it
+- **Results:** found 19 of the 20 flaws planted in our demo API, with no false alarms on the fixed version. We wrote both the API and the rules, so read this as an upper bound; on VAmPI, which we did not write, it found 2 of 3 and raised 4 false alarms
+
+Built by a team of two. The rest of this README is in Turkish.
+
+### My contribution (Ayşe Nur Kendirci)
+
+I worked on the test engine, the CI gate, the experiments and the report panel.
+
+- **CI gate:** built the pass/fail decision, exit codes, severity threshold and new-findings-only mode, and partial reports for interrupted scans
+- **Rule format:** added resources that already exist before a scan and operations not tied to a resource
+- **Experiments:** measured scaling and CI time, compared verification methods, and benchmarked Radde against Hadrian
+- **Panel:** built the onboarding guide and the refreshed interface, and upgraded it to React 19 and Vite 8
+- **Maintenance:** set up the repository and its first rule engine, a 95% test coverage floor and grouped Dependabot updates
+
+---
+
 Bir müşteri kendi siparişini iptal edebilir. Peki sipariş kargoya verildikten sonra da edebiliyor mu? Böyle bir istekte kişi doğrudur, yalnızca aşama yanlıştır. Bu yüzden yalnızca *"kim erişebilir?"* sorusuna bakan araçlar bu açığı görmez.
 
 Radde, API'nin her işleme **kime**, **hangi kayıt üzerinde** ve **iş akışının hangi aşamasında** izin verdiğini tek tek dener. Sonucu YAML ile yazılmış iş kurallarıyla karşılaştırır ve uymayan her durumu kanıt isteği ve yanıtıyla raporlar.
@@ -245,3 +268,7 @@ Radde'yi [Ayşe Nur](https://github.com/aysenurkendirci) ve [Yağmur](https://gi
 - OWASP crAPI: https://github.com/OWASP/crAPI
 - OWASP Juice Shop: https://owasp.org/www-project-juice-shop/
 - VAmPI: https://github.com/erev0s/VAmPI
+
+## Lisans
+
+[MIT](LICENSE)
